@@ -7,6 +7,17 @@
 
 > 说明：本仓库是上游项目 [mee1080/umasim](https://github.com/mee1080/umasim) 的单提交快照（快照点为上游 `main` 的 `4a401f9`），历史已重置为单个快照提交。模拟参数来自社区整理与逆向推测，**不是官方判定数据**；结论请标注模拟口径，并与游戏主数据（master）及真实比赛数据对账后再使用。
 
+## 在线使用（链接）
+
+- 育成模拟 Web 版：https://xf8410.github.io/umasim/
+- 赛道模拟 Web 版：https://xf8410.github.io/umasim/race/
+- 技能 Web 版：https://xf8410.github.io/umasim/skill/
+
+## 翻译情况（说清楚）
+
+- 已翻译：本 README、15 个剧本文件夹各自的中文介绍（见下方对照表）。
+- 未翻译：程序界面、代码注释、`data/` 数据表仍是日文原文（上游没有多语言框架，界面文字写死在代码里）。程序内汉化需要改界面代码并重新构建，尚未做，不要当成已汉化版使用。
+
 ## 功能概览
 
 ### 育成模拟（`core/`）
@@ -17,27 +28,29 @@
 - **AI 选行动**：每个剧本有独立的手写启发式策略（权重因子式、看下一步状态式等），不是神经网络搜索。策略好坏取决于权重调校，批量跑局时用统计结果验证。
 - **批量评估**：对多局结果统计五维均值、上位分位（如上位 10%）、分段线性估值（不同属性区间的边际价值不同）与技能提示价值，并输出训练次数、友情训练次数、休息/外出/比赛次数等分布。`optimize/` 下的 Python 脚本在此基础上做参数优化。
 
-### 支持的剧本（共 15 个）
+### 剧本与文件夹对照表
 
-| 编号 | 剧本 |
-| --- | --- |
-| 1 | URA |
-| 2 | 青春杯 |
-| 3 | 大型 Live（偶像杯） |
-| 4 | 巅峰杯 |
-| 5 | 贤者（智者杯） |
-| 6 | L'Arc（凯旋门） |
-| 7 | UAF（运动会） |
-| 8 | 大豊食祭（种田） |
-| 9 | 机器杯 |
-| 10 | 传奇杯 |
-| 11 | 无人岛 |
-| 12 | 温泉杯 |
-| 13 | BC |
-| 14 | 拉面杯 |
-| 15 | 骏大祭 |
+15 个剧本各一个文件夹，点文件夹进去有单独的中文介绍文件（该文件夹的 `README.md`，逐个介绍里面的代码文件）。
 
-每个剧本有独立的计算器、状态、存储与事件四件套，挂进通用回合循环；训练数据、链接支援卡、回合数、训练升级回合（默认第 37–40、61–64 回合）按剧本配置。
+| 编号 | 剧本 | 进哪个文件夹 | 文件夹内介绍 |
+| --- | --- | --- | --- |
+| 1 | URA | [`core/src/commonMain/kotlin/io/github/mee1080/umasim/scenario/ura/`](core/src/commonMain/kotlin/io/github/mee1080/umasim/scenario/ura/) | [README.md](core/src/commonMain/kotlin/io/github/mee1080/umasim/scenario/ura/README.md) |
+| 2 | 青春杯 | [`core/src/commonMain/kotlin/io/github/mee1080/umasim/scenario/aoharu/`](core/src/commonMain/kotlin/io/github/mee1080/umasim/scenario/aoharu/) | [README.md](core/src/commonMain/kotlin/io/github/mee1080/umasim/scenario/aoharu/README.md) |
+| 3 | 大型 Live（偶像杯） | [`core/src/commonMain/kotlin/io/github/mee1080/umasim/scenario/live/`](core/src/commonMain/kotlin/io/github/mee1080/umasim/scenario/live/) | [README.md](core/src/commonMain/kotlin/io/github/mee1080/umasim/scenario/live/README.md) |
+| 4 | 巅峰杯 | [`core/src/commonMain/kotlin/io/github/mee1080/umasim/scenario/climax/`](core/src/commonMain/kotlin/io/github/mee1080/umasim/scenario/climax/) | [README.md](core/src/commonMain/kotlin/io/github/mee1080/umasim/scenario/climax/README.md) |
+| 5 | 贤者（智者杯 / Grand Masters） | [`core/src/commonMain/kotlin/io/github/mee1080/umasim/scenario/gm/`](core/src/commonMain/kotlin/io/github/mee1080/umasim/scenario/gm/) | [README.md](core/src/commonMain/kotlin/io/github/mee1080/umasim/scenario/gm/README.md) |
+| 6 | L'Arc（凯旋门） | [`core/src/commonMain/kotlin/io/github/mee1080/umasim/scenario/larc/`](core/src/commonMain/kotlin/io/github/mee1080/umasim/scenario/larc/) | [README.md](core/src/commonMain/kotlin/io/github/mee1080/umasim/scenario/larc/README.md) |
+| 7 | UAF（运动会） | [`core/src/commonMain/kotlin/io/github/mee1080/umasim/scenario/uaf/`](core/src/commonMain/kotlin/io/github/mee1080/umasim/scenario/uaf/) | [README.md](core/src/commonMain/kotlin/io/github/mee1080/umasim/scenario/uaf/README.md) |
+| 8 | 大豊食祭（种田） | [`core/src/commonMain/kotlin/io/github/mee1080/umasim/scenario/cook/`](core/src/commonMain/kotlin/io/github/mee1080/umasim/scenario/cook/) | [README.md](core/src/commonMain/kotlin/io/github/mee1080/umasim/scenario/cook/README.md) |
+| 9 | 机器杯 | [`core/src/commonMain/kotlin/io/github/mee1080/umasim/scenario/mecha/`](core/src/commonMain/kotlin/io/github/mee1080/umasim/scenario/mecha/) | [README.md](core/src/commonMain/kotlin/io/github/mee1080/umasim/scenario/mecha/README.md) |
+| 10 | 传奇杯 | [`core/src/commonMain/kotlin/io/github/mee1080/umasim/scenario/legend/`](core/src/commonMain/kotlin/io/github/mee1080/umasim/scenario/legend/) | [README.md](core/src/commonMain/kotlin/io/github/mee1080/umasim/scenario/legend/README.md) |
+| 11 | 无人岛 | [`core/src/commonMain/kotlin/io/github/mee1080/umasim/scenario/mujinto/`](core/src/commonMain/kotlin/io/github/mee1080/umasim/scenario/mujinto/) | [README.md](core/src/commonMain/kotlin/io/github/mee1080/umasim/scenario/mujinto/README.md) |
+| 12 | 温泉杯 | [`core/src/commonMain/kotlin/io/github/mee1080/umasim/scenario/onsen/`](core/src/commonMain/kotlin/io/github/mee1080/umasim/scenario/onsen/) | [README.md](core/src/commonMain/kotlin/io/github/mee1080/umasim/scenario/onsen/README.md) |
+| 13 | BC（Beyond Dreams） | [`core/src/commonMain/kotlin/io/github/mee1080/umasim/scenario/bc/`](core/src/commonMain/kotlin/io/github/mee1080/umasim/scenario/bc/) | [README.md](core/src/commonMain/kotlin/io/github/mee1080/umasim/scenario/bc/README.md) |
+| 14 | 拉面杯 | [`core/src/commonMain/kotlin/io/github/mee1080/umasim/scenario/ramen/`](core/src/commonMain/kotlin/io/github/mee1080/umasim/scenario/ramen/) | [README.md](core/src/commonMain/kotlin/io/github/mee1080/umasim/scenario/ramen/README.md) |
+| 15 | 骏大祭 | [`core/src/commonMain/kotlin/io/github/mee1080/umasim/scenario/shuntaisai/`](core/src/commonMain/kotlin/io/github/mee1080/umasim/scenario/shuntaisai/) | [README.md](core/src/commonMain/kotlin/io/github/mee1080/umasim/scenario/shuntaisai/README.md) |
+
+每个剧本文件夹内一般是计算器（Calculator）、状态（Status）、静态数据（Store）、事件（ScenarioEvents）四件套，挂进通用回合循环；AI 选行动策略在同级 `ai/` 文件夹，数据备忘在仓库根 `data/`，各剧本介绍里都给了链接。剧本注册表是 [`Scenario.kt`](core/src/commonMain/kotlin/io/github/mee1080/umasim/scenario/Scenario.kt)。
 
 ### 赛道模拟（`race/`）
 
