@@ -55,7 +55,7 @@ class GmScenarioEvents : CommonScenarioEvents() {
 
             72 -> base.applyRace(SpecialRace.SWBC)
 
-            // スキル獲得イベント（ステ上昇のみ反映）
+            // 技能获得事件（仅反映属性提升）
             77 -> if (state.gmStatus!!.wisdomLevel.maxOf { it.value } >= 4) {
                 base.addStatus(Status(10, 10, 10, 10, 10, 40))
             } else base
@@ -82,7 +82,7 @@ class GmScenarioEvents : CommonScenarioEvents() {
 
     private fun SimulationState.applyRace(race: SpecialRace): SimulationState {
         val gmStatus = gmStatus ?: return this
-        // 青叡智のスキル獲得は未反映
+        // 蓝睿智的技能获得未反映
         val baseStatus = race.baseStatus
             .applyIf(gmStatus.wisdomLevel[Founder.Red]!! > race.updateLevel) {
                 copy(skillPt = skillPt + race.updateSkillPt)
@@ -102,7 +102,7 @@ class GmScenarioEvents : CommonScenarioEvents() {
     }
 
     override fun afterSimulation(state: SimulationState): SimulationState {
-        // エンディング、良鬼は未反映
+        // 结局、良鬼未反映
         return super.afterSimulation(state).addStatus(Status(20, 20, 20, 20, 20, 60))
     }
 }

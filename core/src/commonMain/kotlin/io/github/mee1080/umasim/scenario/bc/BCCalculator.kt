@@ -56,7 +56,7 @@ object BCCalculator : ScenarioCalculator {
         raw: ExpectedStatus,
         friendTraining: Boolean,
     ): Status {
-        // サブ基礎能力倍率は最終結果に対して反映
+        // 副基础能力倍率反映到最终结果上
         return applyLimitOrSubParameterRate(info, base)
     }
 
@@ -203,7 +203,7 @@ object BCCalculator : ScenarioCalculator {
     }
 
     override fun updateScenarioTurn(state: SimulationState): SimulationState {
-        // チームメンバーをランダムなトレーニングに配置
+        // 将队伍成员配置到随机训练
         return state.updateBCStatus {
             copy(
                 teamMember = teamMember.map { it.copy(position = trainingType.random()) },
@@ -216,8 +216,8 @@ object BCCalculator : ScenarioCalculator {
         state: SimulationState,
         member: List<MemberState>
     ): List<MemberState> {
-        // シナリオリンクサポカ不在時はチームメンバーの位置に配置
-        // チームメンバーをサポカと同じ位置に配置する処理はBCScenarioEvents
+        // 剧本联动支援卡不在时配置到队伍成员的位置
+        // 将队伍成员配置到与支援卡相同位置的处理是BCScenarioEvents
         val bcStatus = state.bcStatus ?: return member
         val teamMemberPosition = bcStatus.teamMember.associate { it.charaName to it.position }
         return member.map {

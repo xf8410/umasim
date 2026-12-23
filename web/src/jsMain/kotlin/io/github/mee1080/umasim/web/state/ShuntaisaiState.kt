@@ -39,9 +39,9 @@ data class ShuntaisaiState(
     }
 
     /**
-     * 練習に参加するゲスト（編成外の演目担当）
+     * 参加练习的客人（编成外的演目负责人）
      *
-     * 担当演目のシナリオリンクキャラが未編成ならそのキャラを優先し、それ以外は同タイプのキャラから選ぶ
+     * 若负责演目的剧本关联角色未编成则优先该角色，其他情况从同类型角色中选取
      */
     fun createGuests(supportCharaNames: Set<String>, startIndex: Int): List<MemberState> {
         val guests = mutableListOf<MemberState>()

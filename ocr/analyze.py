@@ -5,7 +5,7 @@ import glob
 import os
 
 def extract_training_status(image_path, reader, debug_mode=True):
-    # 画像の読み込み
+    # 读取图像
     img = cv2.imread(image_path)
     if img is None:
         print(f"Error: 画像ファイル {image_path} が見つかりません。")
@@ -13,7 +13,7 @@ def extract_training_status(image_path, reader, debug_mode=True):
     
     h, w, _ = img.shape
     
-    # 割合によるROIの定義（画像サイズに合わせて調整してください）
+    # 按比例定义ROI（请根据图像尺寸调整）
     roi_definitions = {
         "speed": [int(h * 0.63), int(w * 0.05), int(h * 0.66), int(w * 0.20)],
         "stamina": [int(h * 0.63), int(w * 0.20), int(h * 0.66), int(w * 0.36)],
@@ -37,11 +37,11 @@ def extract_training_status(image_path, reader, debug_mode=True):
         ymin, xmin, ymax, xmax = coords
         cropped = img[ymin:ymax, xmin:xmax]
         
-        # OCR用の前処理（グレースケール化・3倍に拡大）
+        # OCR用的预处理（灰度化・放大3倍）
         gray = cv2.cvtColor(cropped, cv2.COLOR_BGR2GRAY)
         resized = cv2.resize(gray, (0, 0), fx=3, fy=3, interpolation=cv2.INTER_CUBIC)
         
-        # デバッグ画像保存
+        # 保存调试图像
         if debug_mode:
             name_without_ext = os.path.splitext(base_filename)[0]
             debug_filename = f"temp_{name_without_ext}_{stat_name}.png"
@@ -54,7 +54,7 @@ def extract_training_status(image_path, reader, debug_mode=True):
         if debug_mode:
             print(f"read {stat_name} {text}")
         
-        # 2文字目以降のみを採用
+        # 仅采用第2个字符及之后的部分
         if len(text) >= 2:
             text = text[1:]
         
@@ -63,12 +63,12 @@ def extract_training_status(image_path, reader, debug_mode=True):
 
     return results
 
-# --- メイン処理 ---
+# --- 主处理 ---
 if __name__ == "__main__":
     print("EasyOCRを初期化中...")
     reader = easyocr.Reader(['en'], gpu=True)
     
-    # "WS*.png" のファイルを全取得
+    # 获取全部 "WS*.png" 文件
     image_files = sorted(glob.glob("WS*.png"))
     
     if not image_files:
@@ -77,7 +77,7 @@ if __name__ == "__main__":
         output_file = "result.txt"
         print(f"{len(image_files)} 件の画像ファイルを解析し、{output_file} に書き出します...")
         
-        # ファイルを書き込みモードで開く
+        # 以写入模式打开文件
         with open(output_file, "w", encoding="utf-8") as f:
             for image_file in image_files:
                 filename = os.path.basename(image_file)
@@ -85,7 +85,7 @@ if __name__ == "__main__":
                 status_data = extract_training_status(image_file, reader, debug_mode=False)
                 
                 if status_data:
-                    # テキストファイルにフォーマット通り書き出し
+                    # 按格式写入文本文件
                     type = "SPEED"
                     if status_data['wisdom'] > 0:
                         type = "WISDOM"

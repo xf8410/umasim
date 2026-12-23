@@ -15,8 +15,35 @@
 
 ## 翻译情况（说清楚）
 
-- 已翻译：本 README、15 个剧本文件夹各自的中文介绍（见下方对照表）。
-- 未翻译：程序界面、代码注释、`data/` 数据表仍是日文原文（上游没有多语言框架，界面文字写死在代码里）。程序内汉化需要改界面代码并重新构建，尚未做，不要当成已汉化版使用。
+- 已翻译：本 README、全部文件夹各自的中文介绍（每个文件夹里都有 `README.md`，见下方文件夹索引）、代码注释（含 `.github/workflows` 的日文注释）。
+- 未翻译：程序界面文字与 `data/` 数据表仍是日文原文（上游没有多语言框架，界面文字写死在代码里，数据表是游戏数据本身）。程序界面汉化需要改界面代码并重新构建，尚未做，不要当成已汉化版使用。
+- 例外：`docs/` 是 Web 版构建产物（自动生成），不加介绍、不改内容。
+
+## 文件夹索引（点进去看机制介绍）
+
+每个文件夹里都有单独的中文介绍文件 `README.md`，写清该文件夹干什么、里面每个文件干什么、子文件夹链接。从这里点顶层文件夹，进去后顺着子文件夹链接往下走。
+
+| 文件夹 | 干什么 | 介绍 |
+| --- | --- | --- |
+| [`core/`](core/) | 育成模拟核心 | [README.md](core/README.md) |
+| [`race/`](race/) | 赛道逐帧模拟 | [README.md](race/README.md) |
+| [`compose/`](compose/) | Compose 界面 | [README.md](compose/README.md) |
+| [`web/`](web/) | Web 版界面 | [README.md](web/README.md) |
+| [`desktop/`](desktop/) | 桌面端 GUI | [README.md](desktop/README.md) |
+| [`cli/`](cli/) | 命令行批跑 | [README.md](cli/README.md) |
+| [`jvm/`](jvm/) | JVM 入口 | [README.md](jvm/README.md) |
+| [`mcp/`](mcp/) | MCP 服务 | [README.md](mcp/README.md) |
+| [`data/`](data/) | 数据表与备忘 | [README.md](data/README.md) |
+| [`optimize/`](optimize/) | 参数优化脚本 | [README.md](optimize/README.md) |
+| [`ocr/`](ocr/) | OCR 辅助 | [README.md](ocr/README.md) |
+| [`chat/`](chat/) | 聊天辅助 | [README.md](chat/README.md) |
+| [`utility/`](utility/) | 工具库 | [README.md](utility/README.md) |
+| [`Library/`](Library/) | 旧版库模块 | [README.md](Library/README.md) |
+| [`.github/`](.github/) | GitHub Actions | [README.md](.github/README.md) |
+| [`gradle/`](gradle/) | Gradle Wrapper | [README.md](gradle/README.md) |
+| [`kotlin-js-store/`](kotlin-js-store/) | JS 依赖锁 | [README.md](kotlin-js-store/README.md) |
+
+剧本文件夹单独见下方「剧本与文件夹对照表」。
 
 ## 功能概览
 

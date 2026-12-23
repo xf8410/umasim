@@ -19,9 +19,9 @@ class ShuntaisaiTrainingTest4 : ShuntaisaiTrainingTestBase(
 
     @Test
     fun test() {
-        // WS000000～WS000005.png: サポカ詳細
-        // 全て友人サポカのため、演目担当は全てゲスト（R吾妻のため演目Lv上限は6）
-        // ジュニア: 流鏑馬=得意率、神旗争奪戦=助力、納舞=絆、大曳神輿=体力、飛駆=ヒント
+        // WS000000～WS000005.png: 支援卡详情
+        // 因全部为友人支援卡，节目担当全部为嘉宾（因R吾妻，节目Lv上限为6）
+        // 青少年级: 流鏑馬=得意率、神旗争奪戦=助力、納舞=羁绊、大曳神輿=体力、飛駆=提示
         var baseCalcInfo = state.baseCalcInfo.initShuntaisaiStatus()
             .copy(motivation = 2)
             .setTeaching(SPEED, TOKUI)
@@ -31,14 +31,14 @@ class ShuntaisaiTrainingTest4 : ShuntaisaiTrainingTestBase(
             .setTeaching(WISDOM, HINT)
             .setTurn(11)
 
-        // WS000006.png: ジュニア デビュー前
+        // WS000006.png: 青年期 出道前
         testTraining(
             baseCalcInfo, SPEED, 2, listOf(SPEED), 1,
             base = Status(19, 0, 3, 0, 0, 10),
             scenario = Status(0, 0, 0, 0, 0, 0),
         )
 
-        // ジュニア10月前半
+        // 青少年级10月前半
         baseCalcInfo = baseCalcInfo
             .setTurn(19)
             .setShuntaisaiLevels(2, 2, 2, 2, 2)
@@ -50,7 +50,7 @@ class ShuntaisaiTrainingTest4 : ShuntaisaiTrainingTestBase(
             scenario = Status(0, 3, 0, 1, 0, 1),
         )
 
-        // ジュニア11月前半
+        // 青少年级11月前半
         baseCalcInfo = baseCalcInfo
             .setTurn(21)
 
@@ -61,9 +61,9 @@ class ShuntaisaiTrainingTest4 : ShuntaisaiTrainingTestBase(
             scenario = Status(0, 0, 0, 0, 2, 1),
         )
 
-        // WS000009～WS000011.png: 教え転成（得意率→研鑽、体力→特化）
-        // クラシック: 流鏑馬=研鑽(得意率)、神旗争奪戦=助力、納舞=絆、大曳神輿=特化(体力)、飛駆=ヒント
-        // クラシック3月後半
+        // WS000009～WS000011.png: 教诲转化（得意率→钻研、体力→特化）
+        // 经典期: 流鏑馬=钻研(得意率)、神旗争奪戦=助力、納舞=羁绊、大曳神輿=特化(体力)、飛駆=提示
+        // 经典期3月后半
         baseCalcInfo = baseCalcInfo
             .setTurn(30)
             .setTeaching(SPEED, KENSAN, TOKUI)
@@ -77,7 +77,7 @@ class ShuntaisaiTrainingTest4 : ShuntaisaiTrainingTestBase(
             scenario = Status(0, 0, 0, 0, 0, 0),
         )
 
-        // クラシック9月前半
+        // 经典期9月前半
         baseCalcInfo = baseCalcInfo
             .setTurn(41)
             .setShuntaisaiLevels(4, 3, 3, 3, 3)
@@ -96,10 +96,10 @@ class ShuntaisaiTrainingTest4 : ShuntaisaiTrainingTestBase(
             scenario = Status(0, 0, 0, 0, 0, 0),
         )
 
-        // クラシック12月後半
+        // 经典期12月后半
         baseCalcInfo = baseCalcInfo
             .setTurn(48)
-            // カジノドライヴは固有効果の発動条件（絆60以上）を満たしている
+            // カジノドライヴ满足固有效果发动条件（羁绊60以上）
             .setRelation(1, 80)
 
         // WS000015.png
@@ -117,8 +117,8 @@ class ShuntaisaiTrainingTest4 : ShuntaisaiTrainingTestBase(
         )
 
         // WS000017～WS000020.png
-        // シニア: 流鏑馬=研鑽(得意率)、神旗争奪戦=両道(助力)、納舞=協力(絆)、大曳神輿=特化(体力)、飛駆=不屈(ヒント)
-        // シニア6月後半
+        // 资深级: 流鏑馬=研鑽(得意率)、神旗争奪戦=両道(助力)、納舞=協力(羁绊)、大曳神輿=特化(体力)、飛駆=不屈(提示)
+        // 资深级6月后半
         baseCalcInfo = baseCalcInfo
             .setTurn(60)
             .setTeaching(STAMINA, RYODO, JORYOKU)
@@ -133,7 +133,7 @@ class ShuntaisaiTrainingTest4 : ShuntaisaiTrainingTestBase(
             scenario = Status(0, 0, 0, 0, 0, 0),
         )
 
-        // シニア10月後半
+        // 资深级10月后半
         baseCalcInfo = baseCalcInfo
             .setTurn(68)
             .setShuntaisaiLevels(6, 5, 4, 4, 5)
@@ -145,7 +145,7 @@ class ShuntaisaiTrainingTest4 : ShuntaisaiTrainingTestBase(
             scenario = Status(0, 4, 0, 2, 0, 2),
         )
 
-        // シニア11月後半
+        // 资深级11月后半
         baseCalcInfo = baseCalcInfo
             .setTurn(70)
 

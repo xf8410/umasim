@@ -24,16 +24,16 @@ data class RamenBaseEffect(
 }
 
 val ramenBaseEffect = listOf(
-    // ジュニア
+    // 青少年级
     RamenBaseEffect(trainingEffect = 15, failureRateDown = 30, relationGauge = 10),
-    // クラシック
+    // 经典期
     RamenBaseEffect(trainingEffect = 15, friendBonus = 30, failureRateDown = 50, statusLimitOver = 20),
-    // シニア
+    // 资深级
     RamenBaseEffect(
         trainingEffect = 15, friendBonus = 45, failureRateDown = 100,
         statusLimitOver = 40, allHintEvent = true,
     ),
-    // ファイナルズ
+    // 决赛
     RamenBaseEffect(friendBonus = 150, skillPtTrainingEffect = 100),
 )
 
@@ -272,7 +272,7 @@ data class RamenBaseBonus(
 )
 
 fun ramenExcitePtBonus(excitePt: Int): RamenBaseBonus {
-    // トレ効果,得意率,ヒント発生率
+    // 训练效果,得意率,提示发生率
     return when {
         excitePt < 250 -> RamenBaseBonus(0, 0, 50, 0)
         excitePt < 500 -> RamenBaseBonus(3, 0, 55, 30)
@@ -288,19 +288,19 @@ fun ramenExcitePtBonus(excitePt: Int): RamenBaseBonus {
     }
 }
 
-// 友情,得意率,ヒント発生率
+// 友情,得意率,技能提示发生率
 val ramenRmjBonus = listOf(
-    // ジュニア12月
+    // 青少年级12月
     listOf(
         RamenBaseBonus(0, 3, 30, 15),
         RamenBaseBonus(0, 5, 80, 30),
     ),
-    // クラシック12月
+    // 经典期12月
     listOf(
         RamenBaseBonus(0, 5, 60, 30),
         RamenBaseBonus(0, 10, 120, 75),
     ),
-    // シニア12月
+    // 资深级12月
     listOf(
         RamenBaseBonus(0, 15, 150, 75),
         RamenBaseBonus(0, 25, 250, 125),

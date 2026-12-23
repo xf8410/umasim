@@ -17,15 +17,15 @@ class GrandLiveScenarioEvents : CommonScenarioEvents() {
                 .addStatus(Status(performance = Performance()))
                 .addMember("[トレセン学園]スマートファルコン").purchaseLesson(specialSongs[0])
 
-            // ジュニア9月：スマートファルコン編成時加入
+            // 青少年级9月：编成スマートファルコン时加入
             18 -> base.addMember(1)
 
-            // グランドライブ楽曲決定
+            // Grand Live乐曲决定
             71 -> base.addLesson(
                 if (base.liveStatus!!.learnedSongs.size >= 18) specialSongs[2] else specialSongs[1]
             )
 
-            // ライブ
+            // 现场演出
             24 -> base.applyLive(selector)
                 .addMember("[トレセン学園]サイレンススズカ")
                 .addMember("[トレセン学園]アグネスタキオン")

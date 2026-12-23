@@ -27,18 +27,18 @@ class LArcScenarioEvents : ScenarioEvents {
     override suspend fun beforeAction(state: SimulationState, selector: ActionSelector): SimulationState {
         val base = state.turnUpdate()
         return when (base.turn) {
-            // 3T行動前 メイちゃん/理事長参加、L'Arcメンバー加入
+            // 3T行动前 メイちゃん/理事长参加、L'Arc成员加入
             3 -> base.createLArcStatus()
 
-            // クラシック継承
+            // 经典级继承
             31 -> state
                 .updateFactor()
 
-            // クラシック新年
+            // 经典级新年
             49 -> state
                 .addStatus(Status(hp = 30))
 
-            // シニア継承
+            // 资深级继承
             55 -> state
                 .updateFactor()
 
@@ -60,18 +60,18 @@ class LArcScenarioEvents : ScenarioEvents {
             // J10前行動後 適性Pt+100
             19 -> base.addAptitudePt(100)
 
-            // J12後行動後 全ステ+3スキルPt20、L'Arc代表交流戦（勝利前提）
+            // J12后行动后 全属性+3技能Pt20、L'Arc代表交流战（以胜利为前提）
             24 -> base
                 .addStatus(Status(3, 3, 3, 3, 3, 20))
                 .friendlyMatch(50, 3, 10, 5)
 
-            // C3前行動後 選択目標キャラに応じたステ上昇（単純化のためメイちゃん固定）
+            // C3前行动后 根据所选目标角色的属性上升（为简化，固定为メイちゃん）
             29 -> base.addStatus(Status(speed = 10, motivation = 1))
 
             // C6後行動後 L'Arc代表交流戦（勝利前提）
             36 -> base.friendlyMatch(50, 5, 20, 5)
 
-            // ニエル賞後 適性Pt+50（勝利前提）、海外適性獲得
+            // ニエル賞后 适性Pt+50（以获胜为前提）、获得海外适性
             41 -> base
                 .addAptitudePt(50)
                 .updateLArcStatus {
@@ -81,25 +81,25 @@ class LArcScenarioEvents : ScenarioEvents {
                     )
                 }
 
-            // クラシック凱旋門賞後 適性Pt80（勝利前提）
+            // 经典期凯旋门赏后 适性Pt80（以胜利为前提）
             43 -> base
                 .addAptitudePt(80)
                 .updateLArcStatus {
                     copy(consecutiveVictories = 1)
                 }
 
-            // クラシック10後行動後 やる気-2
+            // 经典期10后行动后 干劲-2
             44 -> base.addStatus(Status(motivation = -2))
 
-            // クラシック11前行動後 適性Pt+30やる気+3
+            // 经典期11前行动后 适性Pt+30干劲+3
             45 -> base.addStatus(Status(motivation = 3)).addAptitudePt(30)
 
-            // シニア3後行動後 （イベント）、L'Arc代表交流戦（勝利前提）
+            // 资深级3后行动后 （事件）、L'Arc代表交流赛（以获胜为前提）
             54 -> base
                 .addStatus(Status(3, 3, 3, 3, 3, 20))
                 .friendlyMatch(80, 7, 30, 6)
 
-            // シニア6後行動後 L'Arc代表交流戦（勝利前提）、選択目標キャラに応じたステ上昇（単純化のためヒント無視）、海外適性獲得
+            // 资深级6后行动后 L'Arc代表交流赛（以获胜为前提）、根据所选目标角色提升属性（为简化忽略提示）、获得海外适性
             60 -> base
                 .friendlyMatch(130, 10, 40, 7)
                 .addStatus(Status(10, 10, 10, 10, 10, motivation = 1))
@@ -109,7 +109,7 @@ class LArcScenarioEvents : ScenarioEvents {
                     }
                 }
 
-            // フォワ賞後 適性Pt+100、想いを背負ってLv1（勝利前提、単純化のためヒント無視）
+            // フォワ賞后 适性Pt+100、想いを背負ってLv1（以获胜为前提，为简化忽略提示）
             65 -> base.addAptitudePt(100)
 
             else -> base
@@ -237,7 +237,7 @@ class LArcScenarioEvents : ScenarioEvents {
             .shuffled()
             .take(4)
             .mapIndexed { index, memberState ->
-                // ジュニアとクラシックは2～5位、シニア3月以降は3～5位に入る想定
+                // 假设青少年级与经典级进入2～5名、资深级3月以后进入3～5名
                 val rank = index + if (memberCount >= 6) 3 else 2
                 val supporterPt = when (rank) {
                     2 -> 900

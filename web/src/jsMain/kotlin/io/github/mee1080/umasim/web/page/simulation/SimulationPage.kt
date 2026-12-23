@@ -176,7 +176,7 @@ fun SimulationPage(state: State) {
 }
 
 /**
- * 駿大祭のAI判定の評価基準と、対応するShuntaisaiActionSelectorの設定
+ * 駿大祭的AI判定评估基准与对应的ShuntaisaiActionSelector设定
  */
 private val shuntaisaiAiTypes = listOf(
     "標準" to ShuntaisaiActionSelector.defaultOptions,

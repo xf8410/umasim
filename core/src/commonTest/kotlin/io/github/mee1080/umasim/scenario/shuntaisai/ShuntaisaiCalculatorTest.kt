@@ -78,7 +78,7 @@ class ShuntaisaiCalculatorTest {
         )
         val base = Status(40, 0, 20, 0, 0, 20)
         val result = ShuntaisaiCalculator.calcScenarioStatus(info, base, ExpectedStatus(), false)
-        // 特化Lv1: メイン基礎能力のみ5%アップ
+        // 特化Lv1: 仅主基础能力提升5%
         assertEquals(2, result.speed)
         assertEquals(0, result.power)
     }
@@ -88,13 +88,13 @@ class ShuntaisaiCalculatorTest {
         val summary = simulator.simulateWithHistory(ActionSelector.Random)
         val state = summary.second.last().afterTurnState
         val shuntaisaiStatus = assertNotNull(state.shuntaisaiStatus)
-        // ジュニア、クラシックの進捗発表会と本番
+        // 青少年级、经典级的进度发表会与正式演出
         assertEquals(3, shuntaisaiStatus.presentationResults.size)
-        // 2回目の発表会後は全ての教えが転成済み
+        // 第2次发表会后，所有教导均已转成
         assertEquals(5, shuntaisaiStatus.teachings.size)
         assertTrue(trainingType.all { shuntaisaiStatus.teachings[it]?.transformedFrom != null })
         assertTrue(shuntaisaiStatus.teachings.values.all { it.teaching.period >= 1 })
-        // ゲスト（友人なしのため5人、第2回進捗発表会大成功で5人追加）
+        // 嘉宾（因无友人共5人，第2次进度发表会大成功时追加5人）
         val guestCount = if (shuntaisaiStatus.presentationResults[1] == ShuntaisaiPresentationResult.GREAT_SUCCESS) 10 else 5
         assertEquals(guestCount, state.member.count { it.guest })
     }

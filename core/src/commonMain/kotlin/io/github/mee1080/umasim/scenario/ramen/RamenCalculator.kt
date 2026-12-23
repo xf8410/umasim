@@ -237,12 +237,12 @@ object RamenCalculator : ScenarioCalculator {
             newState = newState.addRelationAll(baseEffect.relationGauge)
         }
 
-        // hintCount: targetTypesのサポカのヒント獲得
+        // hintCount: targetTypes支援卡的提示获得
         repeat(region.hintCount) {
             newState = newState.addRandomSupportHint(region.targetTypes)
         }
 
-        // addMember: targetTypesのトレーニングに、未参加のサポートカードを1種追加で参加させる
+        // addMember: 让未参加的支援卡1种追加参加targetTypes的训练
         repeat(region.addMember) {
             newState = newState.copy(
                 member = addSupportToTrainings(

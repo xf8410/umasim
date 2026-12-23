@@ -33,11 +33,11 @@ val shuntaisaiTrainingData: List<TrainingBase> = listOf(
 )
 
 /**
- * 演目稽古の基本上昇量（時期ごと）
+ * 演目练习的基本上升量（按时期）
  *
- * * ジュニアは通常トレーニングLv5と同じ
- * * クラシック以降は演目Lv・トレーニングLvによらず同じ値（シニアはクラシックと同じ）
- * * 体力消費は未確認のため通常トレーニングLv5と同じ
+ * * 初级年与通常训练Lv5相同
+ * * 经典年以后不论节目Lv・训练Lv均为相同值（资深年与经典年相同）
+ * * 体力消耗未经确认，因此与通常训练Lv5相同
  */
 val shuntaisaiPracticeTrainingData: Map<StatusType, List<TrainingBase>> = listOf(
     StatusType.SPEED to listOf(
@@ -68,10 +68,10 @@ val shuntaisaiPracticeTrainingData: Map<StatusType, List<TrainingBase>> = listOf
 }
 
 /**
- * 演目稽古の基本上昇量
+ * 演目练习的基本上升量
  *
- * @param period 時期（0:ジュニア、1:クラシック、2:シニア以降）
- * @param performanceLevel 演目Lv（表示上のトレーニングLv）
+ * @param period 时期（0:初级、1:经典、2:高级以后）
+ * @param performanceLevel 节目Lv（显示上的训练Lv）
  */
 fun shuntaisaiPracticeTraining(type: StatusType, period: Int, performanceLevel: Int): TrainingBase {
     val list = shuntaisaiPracticeTrainingData.getValue(type)

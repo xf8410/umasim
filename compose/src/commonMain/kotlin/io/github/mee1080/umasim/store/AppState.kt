@@ -180,7 +180,7 @@ data class SimulationSkillInfo(
 }
 
 /**
- * n回目の発動に関する集計
+ * 关于第n次发动的统计
  */
 data class SimulationSkillTriggerSummary(
     val rate: Double,
@@ -191,7 +191,7 @@ data class SimulationSkillTriggerSummary(
 data class SimulationSkillSummary(
     val count: Int,
     val triggerRate: Double,
-    /** index番目がindex+1回目の発動の集計 */
+    /** index处为第index+1次发动的统计 */
     val triggerSummaries: List<SimulationSkillTriggerSummary>,
     val phase0TriggeredRate: Double,
     val phase1ConnectionRate: Double,

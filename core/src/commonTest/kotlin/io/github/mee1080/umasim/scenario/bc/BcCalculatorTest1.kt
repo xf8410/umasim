@@ -659,7 +659,7 @@ class BcCalculatorTest1 : BCCalculatorTest(
             .setMemberRank("C", "A", "B")
 
         // WS000104.png
-        // スピード2000超のため補正
+        // 因速度超过2000进行修正
         testDreamsTraining(
             baseCalcInfo, StatusType.SPEED, 5,
             scenario = Status(135, 0, 34, 0, 0, 160),
@@ -743,7 +743,7 @@ class BcCalculatorTest1 : BCCalculatorTest(
             .setMemberRank("S", "S", "A")
 
         // WS000115.png
-        // スピード上限補正
+        // 速度上限修正
         testBcTraining(
             baseCalcInfo, StatusType.SPEED, 4,
             support = listOf(0, 2), guest = listOf(0, 2),
@@ -752,7 +752,7 @@ class BcCalculatorTest1 : BCCalculatorTest(
         )
 
         // WS000116.png
-        // スタミナ上限補正
+        // 耐力上限修正
         testBcTraining(
             baseCalcInfo, StatusType.STAMINA, 4,
             support = listOf(1), guest = listOf(),
@@ -777,7 +777,7 @@ class BcCalculatorTest1 : BCCalculatorTest(
         )
 
         // WS000119.png
-        // スピード賢さ上限補正
+        // 速度智力上限修正
         testBcTraining(
             baseCalcInfo, StatusType.WISDOM, 5,
             support = listOf(3, 4), guest = listOf(1),
@@ -789,7 +789,7 @@ class BcCalculatorTest1 : BCCalculatorTest(
             .setMemberGaugeMax(true, false, true)
 
         // WS000120.png
-        // スピード上限補正
+        // 速度上限修正
         testDreamsTraining(
             baseCalcInfo, StatusType.SPEED, 4,
             scenario = Status(150, 0, 41, 0, 0, 210),
@@ -797,7 +797,7 @@ class BcCalculatorTest1 : BCCalculatorTest(
         )
 
         // WS000121.png
-        // スタミナ上限補正
+        // 耐力上限修正
         testDreamsTraining(
             baseCalcInfo, StatusType.STAMINA, 4,
             scenario = Status(0, 150, 0, 50, 0, 210),
@@ -805,7 +805,7 @@ class BcCalculatorTest1 : BCCalculatorTest(
         )
 
         // WS000122.png
-        // スタミナパワー上限補正
+        // 耐力力量上限修正
         testDreamsTraining(
             baseCalcInfo, StatusType.POWER, 4,
             scenario = Status(0, 46, 150, 0, 0, 210),
@@ -813,7 +813,7 @@ class BcCalculatorTest1 : BCCalculatorTest(
         )
 
         // WS000123.png
-        // スピード上限補正
+        // 速度上限修正
         testDreamsTraining(
             baseCalcInfo, StatusType.GUTS, 4,
             scenario = Status(11, 0, 9, 57, 0, 73),
@@ -821,7 +821,7 @@ class BcCalculatorTest1 : BCCalculatorTest(
         )
 
         // WS000124.png
-        // スピード賢さ上限補正
+        // 速度智力上限修正
         testDreamsTraining(
             baseCalcInfo, StatusType.WISDOM, 5,
             scenario = Status(50, 0, 0, 0, 150, 210),
@@ -829,7 +829,7 @@ class BcCalculatorTest1 : BCCalculatorTest(
         )
 
         // WS000125.png
-        // スピード上限補正
+        // 速度上限修正
         testBcTraining(
             baseCalcInfo, StatusType.SPEED, 5,
             support = listOf(), guest = listOf(),

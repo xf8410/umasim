@@ -98,8 +98,8 @@ fun mujintoIslandTrainingRate(support: StatusType, position: StatusType, target:
 }
 
 /**
- * 島トレのスピ～賢さの倍率
- * 配置→ステータス→倍率
+ * 岛训练的速度～智力倍率
+ * 配置→属性→倍率
  */
 private val mujintoIslandTrainingRateStatus = mapOf(
     StatusType.SPEED to mapOf(
@@ -145,8 +145,8 @@ private val mujintoIslandTrainingRateStatus = mapOf(
 )
 
 /**
- * 島トレの海の家の倍率
- * サポカタイプ→ステータス→倍率
+ * 岛训练的海之家倍率
+ * 支援卡类型→属性→倍率
  */
 private val mujintoIslandTrainingRateHouse = mapOf(
     StatusType.SPEED to mapOf(

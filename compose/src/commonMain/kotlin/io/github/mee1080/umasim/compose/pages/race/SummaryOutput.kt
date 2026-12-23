@@ -175,7 +175,7 @@ private fun SkillTable(summary: SimulationSummary) {
     Column {
         val summaries = summary.skillSummaries
         if (summaries.isEmpty()) return
-        // 複数回発動の列は最低2回分表示する
+        // 多次发动的列至少显示2次的量
         val maxTriggerCount = max(2, summaries.maxOf { it.second.triggerSummaries.size })
         val tableData = buildList {
             add(
@@ -199,7 +199,7 @@ private fun SkillTable(summary: SimulationSummary) {
             )
             summaries.forEach { add(toTableData(summary.setting, it.second, maxTriggerCount)) }
         }
-        // 平均発動位置の列（2, 4, 6, ...）は左寄せ
+        // 平均发动位置的列（2, 4, 6, ...）左对齐
         val positionColumns = (0 until maxTriggerCount).map { 2 + it * 2 }.toSet()
         var calcSp by remember { mutableStateOf(true) }
         var kire by remember { mutableStateOf(false) }

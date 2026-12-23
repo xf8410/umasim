@@ -68,7 +68,7 @@ class UafScenarioEvents : CommonScenarioEvents() {
                 15, 60, 2000, "バーニングソウル",
             )
 
-            // S9後行動後：やる気+1、決死の覚悟1
+            // S9后行动后：干劲+1、決死の覚悟1
             66 -> base.addStatus(
                 Status(motivation = 1, skillHint = mapOf("決死の覚悟" to 1))
             )

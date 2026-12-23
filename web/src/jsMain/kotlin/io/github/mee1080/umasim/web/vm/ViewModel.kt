@@ -525,7 +525,7 @@ class ViewModel(val scope: CoroutineScope, initialPage: String?) {
                     *Calculator.calcCardPositionSelection(
                         trainingCalcInfo,
                         memberState,
-                        // TODO ScenarioCalculatorで計算
+                        // TODO 在ScenarioCalculator中计算
                         state.specialityRateUp,
                         0,
                     )
@@ -539,7 +539,7 @@ class ViewModel(val scope: CoroutineScope, initialPage: String?) {
                 *Calculator.calcCardPositionSelection(
                     trainingCalcInfo.copy(member = allSupportList),
                     memberState,
-                    // TODO ScenarioCalculatorで計算
+                    // TODO 在ScenarioCalculator中计算
                     state.specialityRateUp,
                     0,
                 )

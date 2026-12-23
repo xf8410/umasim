@@ -99,7 +99,7 @@ class MujintoActionSelector(
             return selectWithScore(context, selection, ::calcFriendActionScore).convert()
         }
 
-        // 島トレ強制判定
+        // 岛训练强制判定
         val islandTraining = selection.firstOrNull { it is MujintoTraining }
         val threeFacility = mujintoStatus.facilities.count { entry ->
             state.support.any {
@@ -114,17 +114,17 @@ class MujintoActionSelector(
             // 島合宿
             selectWithScoreCamp(context, selection)
         } else if (state.turn <= 2 || state.turn >= 65 || mujintoStatus.pioneerPoint >= mujintoStatus.requiredPoint2) {
-            // 最序盤 or シニア後半 or 2枚目島トレ券獲得済み（島トレ券獲得の考慮が不要）
+            // 最序盘 or 资深后半 or 已获得第2张岛训练券（无需考虑获得岛训练券）
             selectWithScoreTicketCompleted(context, selection)
         } else if (mujintoStatus.islandTrainingTicket >= 1) {
-            // 島トレ券キープ中
+            // 岛训练券保留中
             selectWithScoreKeepTicket(context, selection)
         } else {
-            // 島トレ券なし
+            // 无岛训练券
             selectWithScoreGetTicket(context, selection)
         }
 
-        // 3施設友情不可、島トレ可能で、選択した行動の評価が一定以下なら島トレ
+        // 3个设施无法触发友情、可进行岛训练，且所选行动的评价在一定值以下时，进行岛训练
         if (!threeFacility && islandTraining != null && result.first.second < context.option.baseIslandTraining) {
             val selected = result.second.firstOrNull { it.first is MujintoTraining }
             if (selected != null) {
@@ -167,7 +167,7 @@ class MujintoActionSelector(
         context: Context,
         selection: List<Action>,
     ): Pair<Pair<Action, Double>, List<Pair<Action, Double>>> {
-        // 島合宿ではスキルPtが最も高いトレーニングを選択
+        // 岛合宿中选择技能Pt最高的训练
         return selectWithScore(context, selection) { context, action ->
             if (action !is Training) return@selectWithScore 0.0
             context.option.training * calcActionScore(context, action)
@@ -191,7 +191,7 @@ class MujintoActionSelector(
         context: Context,
         selection: List<Action>
     ): Pair<Pair<Action, Double>, List<Pair<Action, Double>>> {
-        // 島トレ券獲得の考慮が不要の場合、スキルPtが高いトレーニングまたはレースを選択
+        // 无需考虑获得岛训练券时，选择技能Pt高的训练或比赛
         val (option, state) = context
         var (selected, list) = selectWithScore(context, selection) { context, action ->
             val factor = when (action) {
@@ -201,7 +201,7 @@ class MujintoActionSelector(
             }
             factor * calcActionScore(context, action)
         }
-        // レースor失敗率の高いトレーニング選択時は体力一定以下でお休み
+        // 选择比赛或失败率高的训练时，若体力在一定值以下则休息
         if (
             (selected.first is Race && state.status.maxHp - state.status.hp >= option.sleepHp)
             || ((selected.first as? Training)?.failureRate ?: 0) > option.ignoreFailureRate
@@ -217,20 +217,20 @@ class MujintoActionSelector(
         context: Context,
         selection: List<Action>
     ): Pair<Pair<Action, Double>, List<Pair<Action, Double>>> {
-        // 島トレ券キープ中の場合
+        // 岛训练券保留中的情况
         val (option, state) = context
         val mujintoStatus = state.mujintoStatus!!
         val restPoint = calcRestPoint(mujintoStatus)
 
-        // 次の島トレ券が遠い場合、島トレ券が無い場合と同じ
+        // 下一张岛训练券还远时，与没有岛训练券的情况相同
         if (restPoint >= option.keepRestPoint) {
             return selectWithScoreGetTicket(context, selection)
         }
 
-        // 次の島トレ券が近い場合、島トレ券獲得の考慮が不要の場合と同じ
+        // 下一张岛训练券临近时，与无需考虑获得岛训练券的情况相同
         var (selected, list) = selectWithScoreTicketCompleted(context, selection)
 
-        // 選択した行動で島トレ券を獲得する場合は島トレorレース
+        // 所选行动能获得岛训练券时为岛训练or比赛
         val maxPioneerPoint = selected.first.candidates.maxOf {
             (it.first.scenarioActionParam as? MujintoActionParam)?.pioneerPoint ?: 0
         }
@@ -263,12 +263,12 @@ class MujintoActionSelector(
         context: Context,
         selection: List<Action>
     ): Pair<Pair<Action, Double>, List<Pair<Action, Double>>> {
-        // 島トレ券未獲得の場合、トレーニングを優先
+        // 未获得岛训练券时，优先训练
         var (selected, list) = selectWithScore(context, selection) { context, action ->
             if (action !is Training) return@selectWithScore 0.0
             context.option.training * calcActionScore(context, action)
         }
-        // レースor失敗率の高いトレーニング選択時は体力一定以下でお休み
+        // 选择比赛或失败率高的训练时，若体力在一定值以下则休息
         val (option, state) = context
         if (
             (selected.first is Race && state.status.maxHp - state.status.hp >= option.sleepHp)
@@ -305,7 +305,7 @@ class MujintoActionSelector(
         val facility = (action as? MujintoAddPlan)?.result?.facility ?: return 0.0
         return when (context.state.turn) {
             2 -> {
-                // ジュニア前半：海/スピスタ
+                // 青少年级前半：海/速耐
                 when (facility.type) {
                     StatusType.FRIEND -> 2.0
                     StatusType.SPEED, StatusType.STAMINA -> 1.0
@@ -314,7 +314,7 @@ class MujintoActionSelector(
             }
 
             12 -> {
-                // ジュニア後半：パワ賢さ/根性スピスタ
+                // 青少年级后半：力智/根性速耐
                 when (facility.type) {
                     StatusType.POWER, StatusType.WISDOM -> 2.0
                     StatusType.SPEED, StatusType.STAMINA, StatusType.GUTS -> 1.0
@@ -323,7 +323,7 @@ class MujintoActionSelector(
             }
 
             24 -> {
-                // クラシック前半：スピパワ/スタ根性
+                // 经典期前半：速度力量/耐力根性
                 when (facility.type) {
                     StatusType.SPEED if (!facility.jukuren) -> 2.0
                     StatusType.POWER -> 2.0
@@ -334,7 +334,7 @@ class MujintoActionSelector(
             }
 
             36 -> {
-                // クラシック後半：スピ/スタパワ
+                // 经典级后半：速/耐・力
                 when (facility.type) {
                     StatusType.SPEED -> 2.0
                     StatusType.STAMINA -> 1.0
@@ -344,7 +344,7 @@ class MujintoActionSelector(
             }
 
             48 -> {
-                // クラシック後半：スピ/スタ根性
+                // 经典级后半：速/耐・根性
                 when (facility.type) {
                     StatusType.SPEED -> 2.0
                     StatusType.STAMINA -> 1.0
@@ -367,7 +367,7 @@ class MujintoActionSelector(
         val (option, state) = context
         val mujintoStatus = state.mujintoStatus ?: return false
 
-        // クラシック合宿直前で島トレ券がある場合は島トレ
+        // 经典期合宿前若有岛训练券则岛训练
         if (state.turn >= 34 && state.turn <= 36) {
             val restTurn = 37 - state.turn - state.goalRace.count { it.turn <= 36 && it.turn >= state.turn }
             if (DEBUG) println("check islandTraining restTurn: $restTurn")
@@ -376,7 +376,7 @@ class MujintoActionSelector(
             }
         }
 
-        // ファイナルズ直前で島トレ券が残る場合は島トレ
+        // 决赛前若还剩海岛训练券则进行海岛训练
         if (state.turn >= 64) {
             val restTurn = 73 - state.turn - (state.goalRace.count { it.turn >= state.turn } - 3)
             if (DEBUG) println("check islandTraining restTurn: $restTurn")
@@ -385,7 +385,7 @@ class MujintoActionSelector(
             }
         }
 
-        // 3施設以上友情が可能な場合、3施設以上友情なら実行、それ以外は待つ
+        // 3个设施以上可触发友情时，若3个设施以上触发友情则执行，否则等待
         if (
             mujintoStatus.getFacilityLevel(StatusType.FRIEND) >= 1 &&
             mujintoStatus.facilities.count {
@@ -405,7 +405,7 @@ class MujintoActionSelector(
     }
 
     /**
-     * 次の島トレ券までに必要な発展Pt
+     * 到下一张岛训练券所需的发展Pt
      */
     private fun calcRestPoint(status: MujintoStatus): Int {
         return if (status.pioneerPoint >= status.requiredPoint2) {

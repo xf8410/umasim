@@ -206,7 +206,7 @@ class MdSysTypeScale private constructor(
         scope.fontFamily(fontFamilyName.stringValue)
         // FIXME 設定方法確認
 //        scope.fontStyle(fontFamilyStyle.stringValue)
-        // FIXME 不正な値が入っている(400px等)
+        // FIXME 填入了非法值（400px等）
 //        scope.fontWeight(fontWeight.intValue)
         scope.fontSize(fontSize.value)
         scope.lineHeight(lineHeight.value)

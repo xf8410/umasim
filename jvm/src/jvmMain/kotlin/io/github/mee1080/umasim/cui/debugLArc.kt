@@ -106,7 +106,7 @@ fun lArcSingleSimulation() {
 //            .sortedByDescending { (it.scenarioState as LArcMemberState).supporterPt }
 //            .applyIf(index != 2 && index != 66) { take(3) }
 //            .forEach {
-//                println("  ${it.charaName}${if (it.guest) "(ゲスト)" else ""} ${it.scenarioState.toShortString()}")
+//                println("  ${it.charaName}${if (it.guest) "(客人)" else ""} ${it.scenarioState.toShortString()}")
 //            }
         println("  スターゲージ: " + history.afterTurnState.member.map { it.scenarioState as LArcMemberState }
             .joinToString("/") { "${it.starLevel}:${it.starGauge}" })

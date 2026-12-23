@@ -35,7 +35,7 @@ object ClimaxCalculator : ScenarioCalculator {
             RaceGrade.FINALS -> state.raceStatus(5, 10, 30)
             else -> throw IllegalArgumentException()
         } else {
-            // HP:通常-15との差分
+            // HP:与通常-15的差值
             Status(hp = -5) + when (race.grade) {
                 RaceGrade.PRE_OPEN -> state.raceStatus(1, 5, 20)
                 RaceGrade.OPEN -> state.raceStatus(1, 5, 20)

@@ -20,7 +20,7 @@ import org.jetbrains.compose.web.dom.Div
 import org.jetbrains.compose.web.dom.Text
 
 /**
- * 演目Lvとゲージ、教えを、ステータス表と同じ列幅で1行ずつ表示する
+ * 以与属性表相同的列宽逐行显示演目Lv与量表、教导
  */
 @Composable
 fun ShuntaisaiStateBlock(shuntaisaiStatus: ShuntaisaiStatus) {
@@ -107,7 +107,7 @@ private fun ShuntaisaiTeachingCells(teachings: Map<StatusType, ShuntaisaiTeachin
 }
 
 /**
- * トレーニング参加メンバーの担当演目と、その演目の教え
+ * 训练参加成员负责的节目，及其节目的教诲
  */
 fun ShuntaisaiStatus.memberLabel(member: MemberState): String? {
     val type = member.shuntaisaiPerformance ?: return null
@@ -139,7 +139,7 @@ fun ShuntaisaiParamInfo(state: SimulationState, action: Action) {
 }
 
 /**
- * 吾妻のお出かけ（2～6段階目）で演目Lvが上がる演目
+ * 吾妻的外出（第2～6阶段）中演目Lv上升的演目
  */
 @Composable
 private fun ShuntaisaiOutingInfo(shuntaisaiStatus: ShuntaisaiStatus, action: Action) {

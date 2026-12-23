@@ -30,12 +30,12 @@ class RamenScenarioEvents : BaseScenarioEvents() {
     override suspend fun afterAction(state: SimulationState, selector: ActionSelector): SimulationState {
         var base = super.afterAction(state, selector)
 
-        // ターン終了時に試食会効果をクリア
+        // 回合结束时清除试吃会效果
         if (state.turn <= 72) {
             base = base.updateRamenStatus { copy(activeTastingRegion = null) }
         }
 
-        // RMJイベント
+        // RMJ事件
         base = when (base.turn) {
             24, 48, 72 -> {
                 val period = (base.turn - 1) / 24
@@ -55,7 +55,7 @@ class RamenScenarioEvents : BaseScenarioEvents() {
         val target = ramenStatus.targetExcitePt
         val success = ramenStatus.excitementPt >= target
         val hpPlus = when (ramenStatus.tips.values.sum()) {
-            // TODO コツ溢れ回復量調査中
+            // TODO 诀窍溢出恢复量调查中
             0 -> 0
             1, 2 -> 3
             3, 4 -> 5
@@ -140,7 +140,7 @@ class RamenScenarioEvents : BaseScenarioEvents() {
                 state = RamenCalculator.applyScenarioAction(state, action.result)
             }
         }
-        // コツ全て+2（たづな前提）
+        // 全部诀窍+2（以たづな为前提）
         state = state.updateRamenStatus {
             copy(
                 tips = tips.mapValues { 2 },

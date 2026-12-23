@@ -22,9 +22,9 @@ import kotlinx.serialization.json.*
 import kotlin.math.roundToInt
 
 /**
- * 駿大祭AIの評価（--settingの評価設定のスコア上位20%の平均を標準出力に出力）
+ * 駿大祭AI的评估（将--setting的评估设定分数上位20%的平均输出到标准输出）
  *
- * AIの設定は評価設定に対応する設定（または--option-file）を、--paramで上書きする
+ * AI的设置以评价设置对应的设置（或--option-file）为基础，用--param覆盖
  */
 class ShuntaisaiCli : CliktCommand() {
 
@@ -91,7 +91,7 @@ class ShuntaisaiCli : CliktCommand() {
             val targets = if (period == null) periods else listOf(periods[period])
             targets.forEach { target ->
                 val current = target[name] as? JsonPrimitive ?: error("unknown param: $name")
-                // Int型のパラメータは整数に丸める
+                // Int型参数四舍五入为整数
                 target[name] = if (current.intOrNull != null) {
                     JsonPrimitive(value.toDouble().roundToInt())
                 } else {

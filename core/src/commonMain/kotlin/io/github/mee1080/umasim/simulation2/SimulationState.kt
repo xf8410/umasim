@@ -184,21 +184,21 @@ data class SimulationState(
 
     val baseCalcInfo = Calculator.CalcInfo(
         chara = chara,
-        // 必要に応じて利用側で変更する
+        // 根据需要由使用方修改
         training = training[0].current,
         motivation = status.motivation,
-        // 必要に応じて利用側で変更する
+        // 根据需要由使用方修改
         member = support,
         scenario = scenario,
         supportCount = supportCount,
         fanCount = status.fanCount,
         currentStatus = status,
         totalRelation = totalRelation,
-        // スキルPt140ごとに速度スキル1つ取る想定。ヒント取れるかは知らん。
+        // 假设每140技能Pt取得1个速度技能。能否取得提示不清楚。
         speedSkillCount = min(5, status.skillPt / 140),
-        // スキルPt140ごとに回復スキル1つ取る想定。ヒント取れるかは知らん。速度と両方編成するとおかしくなる
+        // 假设每140技能Pt取得1个回复技能。能否取得提示不清楚。同时编成速度会出问题
         healSkillCount = min(3, status.skillPt / 140),
-        // スキルPt140ごとに加速スキル1つ取る想定。ヒント取れるかは知らん。速度と回復と両方編成するとおかしくなる
+        // 假设每140技能Pt取得1个加速技能。能否取得提示不清楚。同时编成速度与回复会出问题
         accelSkillCount = min(3, status.skillPt / 140),
         totalTrainingLevel = totalTrainingLevel,
         isLevelUpTurn = isLevelUpTurn,

@@ -44,7 +44,7 @@ fun SimulationState.predictNormal(): List<Action> {
         *(predictTrainingResult()),
         *(predictSleep()),
         *(if (scenario.calculator.normalRaceBlocked(this)) emptyArray() else {
-            // レースは高速化のため最初の1件のみ
+            // 为加速，比赛仅取第1件
             Store.raceMap.getOrNull(turn)?.firstOrNull()?.let {
                 arrayOf(predictRace(it, false))
             } ?: emptyArray()
@@ -164,7 +164,7 @@ fun SimulationState.predictSleep(): Array<Action> {
 }
 
 /**
- * 夏合宿以外のお休み、お出かけ
+ * 夏合宿以外的休息、外出
  */
 fun SimulationState.predictNormalSleep(): Array<Action> {
     return arrayOf(
@@ -201,7 +201,7 @@ fun SimulationState.predictRace(race: RaceEntry, goal: Boolean = true): Race {
         ?: defaultBaseRaceStatus(race, goal)
     status += Status(
         hp = if (goal) 0 else -15,
-        // やる気は3連続出走以上で強制低下扱い
+        // 干劲在连续出走3次以上时按强制下降处理
         motivation = if (!goal && continuousRace) -1 else 0,
         fanCount = raceFanCount(race.getFan),
     )

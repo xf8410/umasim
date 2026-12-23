@@ -10,7 +10,7 @@ import kotlin.reflect.KClass
 /**
  * Operation
  *
- * 画面でのユーザ操作に対する一連の処理を実装する。
+ * 实现针对画面上用户操作的一系列处理。
  */
 sealed interface Operation<S>
 
@@ -24,7 +24,7 @@ class ActionContext<S>(appContext: AppContext, collector: ProducerScope<Reducer<
     ProducerScope<Reducer<S>> by collector
 
 /**
- * 二重起動時の処理
+ * 重复启动时的处理
  */
 sealed interface OnRunning {
 
@@ -37,7 +37,7 @@ sealed interface OnRunning {
     val cancelOnStartClasses: List<KClass<*>>
 
     /**
-     * 並列で処理を実行する
+     * 并行执行处理
      */
     class Parallel(
         override val cancelOnStartTags: List<Tag> = emptyList(),
@@ -47,7 +47,7 @@ sealed interface OnRunning {
     }
 
     /**
-     * 実行中の処理をキャンセルし、新たに実行する
+     * 取消正在执行的处理，并重新执行
      */
     class CancelAndRun(
         override val tag: Tag,
@@ -56,7 +56,7 @@ sealed interface OnRunning {
     ) : OnRunning
 
     /**
-     * 実行中の処理を継続し、新たに実行しない
+     * 继续正在执行的处理，不重新执行
      */
     class Ignore(
         override val tag: Tag,
@@ -72,15 +72,15 @@ sealed interface OnRunning {
 /**
  * AsyncOperation
  *
- * Operationの中で、非同期処理を行うもの。
- * 処理開始時のStateを引数で受け取る。
- * 処理結果は、その時点のStateを新たなStateに変換するラムダ式を返す。
- * 処理結果の反映は並列で行われないよう、StateHolderで制御される。
+ * Operation中进行异步处理者。
+ * 通过参数接收处理开始时的State。
+ * 处理结果返回一个lambda表达式，用于将该时点的State转换为新的State。
+ * 通过StateHolder控制，避免并行反映处理结果。
  */
 interface AsyncOperation<S> : Operation<S> {
 
     /**
-     * 二重起動時の処理
+     * 重复启动时的处理
      */
     val onRunningPolicy: OnRunning
 
@@ -105,9 +105,9 @@ fun <S> AsyncOperation(
 /**
  * DirectOperation
  *
- * Operationの中で、非同期処理が不要なもの。
- * Stateを引数として、新たなStateを返す。
- * 処理が並列で行われないよう、StateHolderで制御される。
+ * Operation中不需要异步处理者。
+ * 以State为参数，返回新的State。
+ * 为避免处理并行进行，由StateHolder控制。
  */
 interface DirectOperation<S> : Operation<S> {
     fun reduce(state: S): S

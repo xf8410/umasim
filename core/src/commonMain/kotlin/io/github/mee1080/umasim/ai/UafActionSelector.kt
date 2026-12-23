@@ -176,7 +176,7 @@ class UafActionSelector(private val options: List<Option>) : ActionSelector {
         }
         val actionScores = selectionWithScore.map { it.second }
         val consultMax = selectionWithScore.filter { it.first is UafConsult }.maxByOrNull { it.second }
-        // 半年の最終ターンでは相談を選ぶ
+        // 在半年的最终回合选择咨询
         val consultMinScore = if (state.turn % 12 == 0) 0.0 else option.consultMinScore
         if (consultMax != null && consultMax.second >= consultMinScore) {
             return Triple(consultMax.first, actionScores, 0.0)
@@ -267,11 +267,11 @@ class UafActionSelector(private val options: List<Option>) : ActionSelector {
             val consultResult = consultResults[action.result.from to action.result.to]!!
             val noConsultResult = consultResults[action.result.from to action.result.from]!!
             val reverseResult = consultResults[action.result.to to action.result.from]!!
-            // 基本競技Lvスコア：相談による競技Lv上昇量（色が逆のパターンと比較して小さい方）×係数
+            // 基本竞技Lv分数：咨询带来的竞技Lv上升量（与颜色相反的模式比较后较小的一方）×系数
             val baseScore = min(consultResult.first, reverseResult.first) * option.athleticBaseFactor
-            // 必要競技Lvスコア：相談によって得られる次回大会までの不足分（相談しないパターンとの差）×係数
+            // 必要竞技Lv分数：通过咨询可获得的到下次大会为止的不足部分（与不咨询模式的差）×系数
             val requiredScore = (consultResult.second - noConsultResult.second) * option.consultAthleticRequiredFactor
-            // 赤ヒートアップステータススコア
+            // 红热度提升属性分数
             val statusScore = if (heatUpRed) {
                 val newState = state.applySelectedUafAction(action.result)
                 trainingType.maxOf { type ->
@@ -295,9 +295,9 @@ class UafActionSelector(private val options: List<Option>) : ActionSelector {
         val levelUp = uafStatus.athleticsLevelUp.filter {
             uafStatus.trainingAthletics[it.key]!!.genre == from
         }
-        // 相談による競技Lv上昇量合計
+        // 咨询带来的竞技Lv上升量合计
         val total = levelUp.entries.sumOf { (_, value) -> value }
-        // 上昇量のうち次回大会までの不足分
+        // 提升量中距下次大会的不足部分
         val required = levelUp.entries.sumOf { (type, value) ->
             val athletic = UafAthletic.get(to, type)
             val level = uafStatus.athleticsLevel[athletic]!!

@@ -298,20 +298,20 @@ fun OnsenDigState.calc(): OnsenDigState {
         val setting = turns[index]
         val turn = index + 3
         when (turn) {
-            // ジュニア後半開始
+            // 青少年级后半开始
             13 -> {
                 status = schedule.laterHalfStatus
                 trainingHp = (schedule.laterHalfTrainingLevel - 1) * 5
             }
 
-            // クラシック/シニア後半開始（夏合宿）
+            // 经典期/古马期后半开始（夏合宿）
             37, 61 -> {
                 status = schedule.laterHalfStatus
                 trainingHp = (schedule.laterHalfTrainingLevel - 1) * 5
                 ticket = min(3, ticket + 2)
             }
 
-            // クラシック/シニア前半開始
+            // 经典期/古马期前半开始
             25, 49 -> {
                 schedule = schedules[turn / 24]
                 gensenList = schedule.gensenList.toMutableList()
@@ -323,7 +323,7 @@ fun OnsenDigState.calc(): OnsenDigState {
                 }
             }
 
-            // 伝説の秘湯掘削開始
+            // 开始挖掘传说秘汤
             66 -> {
                 selectGensen(onsenStatus, gensenList).let {
                     onsenStatus = it.first
@@ -331,7 +331,7 @@ fun OnsenDigState.calc(): OnsenDigState {
                 }
             }
 
-            // ファイナルズ期間開始
+            // 决赛期间开始
             73 -> {
                 ticket = min(3, ticket + 2)
             }

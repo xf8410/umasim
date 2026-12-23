@@ -670,11 +670,11 @@ data class RamenTasting(
 }
 
 /**
- * @param training トレーニングかどうか（助力の支えを消費する）
- * @param joryokuSupport 助力の支えを獲得するか
- * @param relationUp 全編成サポカの絆ゲージ上昇量（絆の教え）
- * @param additionalPracticeTarget 追加の稽古の対象ステータス（研鑽の教え）
- * @param additionalPracticeRate 追加の稽古の発生率
+ * @param training 是否为训练（消耗助力之援）
+ * @param joryokuSupport 是否获得助力之援
+ * @param relationUp 全部编成支援卡的羁绊槽上升量（羁绊的教导）
+ * @param additionalPracticeTarget 额外练习的对象属性（研钻的教导）
+ * @param additionalPracticeRate 额外练习的发生率
  */
 data class ShuntaisaiActionParam(
     val gaugeUp: Map<StatusType, Int> = emptyMap(),
@@ -711,8 +711,8 @@ data class ShuntaisaiAssignTeachingResult(
 ) : ShuntaisaiActionResult
 
 /**
- * @param transformedFrom 付け替え時、転成済みの教えの転成元
- * @param reassign 付け替えかどうか
+ * @param transformedFrom 更换时，已转成教导的转成源
+ * @param reassign 是否为更换
  */
 data class ShuntaisaiAssignTeaching(
     val teaching: ShuntaisaiTeaching,

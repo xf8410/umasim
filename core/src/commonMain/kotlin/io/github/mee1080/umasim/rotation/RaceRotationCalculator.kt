@@ -167,7 +167,7 @@ class RaceRotationCalculator(
                         option.rank(ground[raceEntry.ground]) + option.rank(distance[raceEntry.distanceType])
                     val nextRotation = rotation + raceEntry
                     val nextAchievement = nextRotation.checkAchievement(availableAchievement)
-                    // 動作速度が大幅に遅くなるため、達成できなくなる称号の判定は除外
+                    // 由于运行速度会大幅变慢，排除无法达成的称号判定
 //                    val nextCannotAchieve =
 //                        checkCanAchieve(availableAchievement, raceSelections, nextRotation.selectedRace)
                     val diff = nextAchievement.mapNotNull { (name, count) ->
@@ -218,7 +218,7 @@ class RaceRotationCalculator(
                     }
 
                     is RaceNameEndCondition -> {
-                        // 同一ターンに複数は無しのため、該当名称数をカウント
+                        // 由于同一回合不会有多个，因此统计相应名称的数量
                         condition.count > restRaceNames.count { it.endsWith(condition.raceNameEnd) }
                     }
 

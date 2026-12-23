@@ -82,11 +82,11 @@ class CookActionSelector(private val options: List<Option>) : ActionSelector {
         }
 
         /**
-         * トレーニングターン
-         * GIプレート必要量×(残ターン数÷2)-収穫量×(残ターン数-2)
+         * 训练回合
+         * GIプレート需求量×(剩余回合数÷2)-收获量×(剩余回合数-2)
          * Lv2:180/130/80、Lv3:152/116/80、Lv4:120/100/80
-         * レースターン
-         * GIプレート必要量×残ターン数-収穫量×(残ターン数-2)
+         * 比赛回合
+         * GIプレート需求量×剩余回合数-收获量×(剩余回合数-2)
          * Lv2:340/210/80、Lv3:312/196/80、Lv4:280/180/80
          */
         val finalsNeedMaterial = listOf(
@@ -310,12 +310,12 @@ class CookActionSelector(private val options: List<Option>) : ActionSelector {
         val dish = action.result.dish
         if (DEBUG) println("cook ${dish.toShortString()}")
         return if (dish.phase != context.phase) {
-            // 時期のあわない料理は無視
+            // 忽略时期不合的料理
             ignoreScore
         } else if (state.turn >= 73) {
-            // ファイナルズ期間
-            // 野菜Lv42444、必要量80、毎回友情踏める前提でGIプレート回数を計算
-            // GIプレート以外は作らない
+            // 决赛期间
+            // 蔬菜Lv42444、必要量80，以每次都能踩友情为前提计算GI餐盘次数
+            // 不制作GIプレート以外的东西
             if (dish.phase == 3) {
                 val finalsTurn = state.turn - 73
                 if (cookStatus.materialCount.all {
@@ -328,7 +328,7 @@ class CookActionSelector(private val options: List<Option>) : ActionSelector {
                     }) cookScore else ignoreScore
             } else ignoreScore
         } else if (cookStatus.cookPoint >= option.cookPtLimit) {
-            // お料理Pt上限
+            // 料理Pt上限
             ignoreScore
         } else {
             val (maxAction, score) = context.maxTurnChangeAction ?: (null to 0.0)
@@ -351,9 +351,9 @@ class CookActionSelector(private val options: List<Option>) : ActionSelector {
         if (DEBUG) println("MaterialLevelUp ${action.result} ${context.materialLevels} ${maxAction?.toShortString()}")
         return when {
             context.materialLevels[3] == 1 -> {
-                // Lv21222まで
+                // 到Lv21222为止
                 if (lastTurn && material != CookMaterial.Garlic) {
-                    // 4ターン目ににんにく以外で最も獲得量を増やせる野菜、同数の場合最も保管数が少ない野菜
+                    // 第4回合时，除大蒜外最能增加获得量的蔬菜；数量相同时为库存数最少的蔬菜
                     context.pendingMaterials[material]!! * materialLevelUpScore + (1000 - cookStatus.materialCount[material]!!)
                 } else ignoreScore
             }
@@ -361,27 +361,27 @@ class CookActionSelector(private val options: List<Option>) : ActionSelector {
             context.materialLevels[3] == 2 -> {
                 // Lv21222->Lv31333
                 if (material == CookMaterial.Garlic) {
-                    // にんにくは上げない
+                    // 不提升大蒜
                     ignoreScore
                 } else if (state.status.maxHp - state.status.hp >= 15 && material.statusType == dish?.mainTrainingTarget) {
-                    // 体力が減っており料理を作る予定の場合はその野菜
+                    // 若体力减少且计划制作料理则提升该蔬菜
                     10.0 * materialLevelUpScore
                 } else if (lastTurn) {
-                    // 4ターン目に優先度の高い野菜
+                    // 第4回合时优先级高的蔬菜
                     option.materialPriority[material]!! * materialLevelUpScore
                 } else ignoreScore
             }
 
             context.materialLevels[4] == 1 -> {
                 // Lv31333->Lv32333
-                // にんにくをLv2
+                // 大蒜升至Lv2
                 if (level == 2) materialLevelUpScore else ignoreScore
             }
 
             context.materialLevels[1] == 3 -> {
                 // Lv32333->Lv42433
                 if (level == 4 && lastTurn && option.materialPriority[material]!! > 1.5) {
-                    // 4ターン目にニンジンとじゃがいもで最も獲得量を増やせる野菜、同数の場合最も保管数が少ない野菜
+                    // 第4回合时，胡萝卜和土豆中最能增加获得量的蔬菜；数量相同时为库存数最少的蔬菜
                     context.pendingMaterials[material]!! * materialLevelUpScore + (1000 - cookStatus.materialCount[material]!!)
                 } else ignoreScore
             }
@@ -389,13 +389,13 @@ class CookActionSelector(private val options: List<Option>) : ActionSelector {
             context.materialLevels[1] == 4 -> {
                 // Lv42433->Lv52444orLv42444
                 if (material == CookMaterial.Garlic || material == CookMaterial.Potato) {
-                    // にんにくとじゃがいもは上げない
+                    // 不提升大蒜和土豆
                     ignoreScore
                 } else if (material == CookMaterial.Carrot && dish?.mainTrainingTarget == StatusType.SPEED) {
-                    // スピード料理を作る場合ニンジンを上げる
+                    // 制作速度料理时提升胡萝卜
                     materialLevelUpScore
                 } else if (level == 4 && lastTurn) {
-                    // 4ターン目に唐辛子といちごで最も獲得量を増やせる野菜、同数の場合最も保管数が少ない野菜
+                    // 第4回合时，辣椒和草莓中最能增加获得量的蔬菜；数量相同时为库存数最少的蔬菜
                     context.pendingMaterials[material]!! * materialLevelUpScore + (1000 - cookStatus.materialCount[material]!!)
                 } else ignoreScore
             }
@@ -403,13 +403,13 @@ class CookActionSelector(private val options: List<Option>) : ActionSelector {
             else -> {
                 // LvLv52444orLv42444以降
                 if (material == CookMaterial.Garlic) {
-                    // にんにくは上げない
+                    // 不提升大蒜
                     ignoreScore
                 } else if (state.turn >= 73) {
-                    // ファイナルズ期間中はすぐに上げる
+                    // 决赛期间立即提升
                     materialLevelUpScore
                 } else if (material.statusType == dish?.mainTrainingTarget) {
-                    // 作る料理に応じた野菜を上げる
+                    // 根据要制作的料理提升蔬菜
                     materialLevelUpScore
                 } else ignoreScore
             }

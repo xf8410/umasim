@@ -3,8 +3,8 @@ import os
 import cv2
 import easyocr
 
-# メインスクリプト（例: main.py）から関数をインポート
-# ※もしメインのスクリプト名が異なる場合は、各自書き換えてください。
+# 从主脚本（例: main.py）导入函数
+# ※若主脚本名不同，请各自改写。
 try:
     from analyze import extract_training_status
 except ImportError:
@@ -13,7 +13,7 @@ except ImportError:
     sys.exit(1)
 
 def main():
-    # 引数のチェック（第1引数に画像パスが必要）
+    # 参数检查（第1个参数需要图像路径）
     if len(sys.argv) < 2:
         print("Usage: uv run test.py <画像ファイルのパス>")
         print("Example: uv run test.py WS000002.png")
@@ -21,7 +21,7 @@ def main():
         
     image_path = sys.argv[1]
     
-    # ファイルの存在確認
+    # 确认文件是否存在
     if not os.path.exists(image_path):
         print(f"Error: 指定されたファイルが見つかりません: {image_path}")
         sys.exit(1)
@@ -30,7 +30,7 @@ def main():
     print("EasyOCRを初期化中...")
     reader = easyocr.Reader(['en'], gpu=False)
     
-    # 解析実行（debug_mode=True で temp_xxx.png を生成）
+    # 执行解析（debug_mode=True 时生成 temp_xxx.png）
     status_data = extract_training_status(image_path, reader, debug_mode=True)
     
     if status_data:

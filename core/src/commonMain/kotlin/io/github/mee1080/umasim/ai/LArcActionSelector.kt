@@ -193,22 +193,22 @@ class LArcActionSelector(
         val aptitudePt = status.aptitudePt
         val aptitude = when {
 
-            // 上4つは取れる時に取る
+            // 上面4个能在取得时取得
             status.overseasTurfAptitude == 1 -> LArcAptitude.OverseasTurfAptitude
             status.longchampAptitude == 1 -> LArcAptitude.LongchampAptitude
             status.nutritionManagement == 1 -> LArcAptitude.NutritionManagement
 
-            // 固定でスピ+50%を取る
+            // 固定选取速度+50%
             turn in 37..40 && status.nutritionManagement == 2 -> LArcAptitude.NutritionManagement
 
-            // スキルPt+10を取る
+            // 取得技能Pt+10
             status.overseasExpedition in 1..2 -> LArcAptitude.OverseasExpedition
 
-            // クラシック凱旋門賞前、余裕があれば友情+20%を取る
+            // 经典期凯旋门赏前，若有余裕则取友情+20%
             turn == 42 && status.mentalStrength == 1 && aptitudePt >= 700 -> LArcAptitude.MentalStrength
             turn == 42 && status.mentalStrength == 2 && aptitudePt >= 500 -> LArcAptitude.MentalStrength
 
-            // クラシック凱旋門賞、残り220Pt（+80Ptで友情+20%）までデバフ解除
+            // 经典期凯旋门赏，解除减益至剩余220Pt（+80Pt时友情+20%）
             turn == 43 -> {
                 when {
                     status.mentalStrength == 1 -> LArcAptitude.MentalStrength
@@ -219,25 +219,25 @@ class LArcActionSelector(
                 }
             }
 
-            // 帰国後、友情+20%を取る
+            // 回国后，选取友情+20%
             turn >= 44 && status.mentalStrength < 3 -> LArcAptitude.MentalStrength
 
-            // シニア遠征中、体力軽減を取る
+            // 资深级远征中，取得体力减轻
             turn in 61..63 && status.strongHeart == 2 -> LArcAptitude.StrongHeart
 
-            // 固定でスピ→賢さ→パワ→スタ→根性の順で取る
+            // 固定按速度→智力→力量→耐力→根性的顺序选取
             turn in 61..63 && status.nutritionManagement == 2 -> LArcAptitude.NutritionManagement
             turn in 61..63 && status.frenchSkill == 2 -> LArcAptitude.FrenchSkill
             turn in 61..63 && status.lifeRhythm == 2 -> LArcAptitude.LifeRhythm
             turn in 61..63 && status.longchampAptitude == 2 -> LArcAptitude.LongchampAptitude
             turn in 61..63 && status.overseasTurfAptitude == 2 -> LArcAptitude.OverseasTurfAptitude
 
-            // デバフ未解除の場合
+            // 减益未解除时
             turn in 61..63 && status.lifeRhythm == 1 -> LArcAptitude.LifeRhythm
             turn in 61..63 && status.frenchSkill == 1 -> LArcAptitude.FrenchSkill
             turn in 61..63 && status.strongHeart == 1 -> LArcAptitude.StrongHeart
 
-            // シニア凱旋門賞、デバフ解除、凱旋門賞の夢を取る
+            // 资深级凯旋门赏、解除减益、取得凯旋门赏之梦
             turn == 67 -> {
                 when {
                     status.hopeOfLArc == 1 -> LArcAptitude.HopeOfLArc

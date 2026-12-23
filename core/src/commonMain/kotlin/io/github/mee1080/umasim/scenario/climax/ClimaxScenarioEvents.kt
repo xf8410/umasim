@@ -25,13 +25,13 @@ class ClimaxScenarioEvents : ScenarioEvents {
 
     override suspend fun beforeAction(state: SimulationState, selector: ActionSelector): SimulationState {
         return when (state.turn) {
-            // クラシック継承
+            // 经典级继承
             31 -> state
                 .updateFactor()
-            // クラシック夏合宿
+            // 经典级夏季集训
             40 -> state
                 .addStatus(Status(guts = 10))
-            // シニア継承
+            // 资深级继承
             55 -> state
                 .updateFactor()
 
@@ -40,7 +40,7 @@ class ClimaxScenarioEvents : ScenarioEvents {
     }
 
     override fun afterSimulation(state: SimulationState): SimulationState {
-        // 余ったコインを秘伝書換算でステータスに加算
+        // 将剩余金币按秘传书换算加算到属性
         val coinToStatus = state.shopCoin / 10
         return state.addStatus(
             Status(

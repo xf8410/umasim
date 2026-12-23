@@ -23,23 +23,23 @@ import kotlin.properties.ReadWriteProperty
 import kotlin.reflect.KProperty
 
 /**
- * CSS変数クラス
+ * CSS变量类
  *
  * 実装経緯
- * 1. Compose HTML 標準での、CSS変数の設定方法
- *   1. 変数名を文字列で指定し、StyleScope.variableメソッドを呼び出す
- *   2. CSSStyleVariableオブジェクトを生成し、StyleScope内で、CSSStyleVariable.invokeメソッドを呼び出す
- *      内部では、CSSStyleVariableオブジェクトに保存された変数名で、1.のメソッドを呼び出している
- * 2. CSSStyleVariableオブジェクトの生成方法
- *   1. 変数名を文字列で指定し、CSSStyleVariableクラスのコンストラクタを呼び出す
- *   2. トップレベルのvariableメソッドで、CSSStyleVariableオブジェクトを取得する移譲プロパティを作成する
- *      内部では、プロパティ名の文字列を変数名として、1.のコンストラクタを呼び出している
- * 3. StyleScope.variableメソッドの不具合
- *   1. Elementのstyleブロック内で呼び出す場合、変数名の先頭に"--"が必要、ないと設定されない
- *   2. StyleSheetのstyleブロック内で呼び出す場合、変数名の先頭に"--"が不要、あると設定されない
- * 4. CSSStyleVariableオブジェクトを使用する場合の課題
- *   1. 変数名の先頭に"--"が必要なので、variableメソッドは使用不可
- *   2. 3.の不具合により、ElementとStyleSheet両方で動作させることができない
+ * 1. Compose HTML 标准下CSS变量的设置方法
+ *   1. 以字符串指定变量名，调用StyleScope.variable方法
+ *   2. 生成CSSStyleVariable对象，在StyleScope内调用CSSStyleVariable.invoke方法
+ *      内部使用保存在CSSStyleVariable对象中的变量名，调用1.的方法
+ * 2. CSSStyleVariable对象的生成方法
+ *   1. 以字符串指定变量名，调用CSSStyleVariable类的构造器
+ *   2. 用顶层variable方法创建获取CSSStyleVariable对象的委托属性
+ *      内部以属性名字符串为变量名，调用1.的构造函数
+ * 3. StyleScope.variable方法的缺陷
+ *   1. 在Element的style块内调用时，变量名开头需要"--"，没有则不会被设置
+ *   2. 在StyleSheet的style块内调用时，变量名开头不需要"--"，有则不会被设置
+ * 4. 使用CSSStyleVariable对象时的课题
+ *   1. 由于变量名开头需要"--"，不能使用variable方法
+ *   2. 由于3.的缺陷，无法让其在Element与StyleSheet两者中都工作
  *
  * Issue
  * https://github.com/JetBrains/compose-multiplatform/issues/3762

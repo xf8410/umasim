@@ -99,7 +99,7 @@ fun openCui(args: Array<String>) {
 //        )
 //    )
 
-    // 短距離スピパワ
+    // 短距离速度力量
 //    optimizeAI(
 //        Store.getChara("ハルウララ", 5, 5), Store.getSupportByName(
 //            *(speed(4, 3)),
@@ -119,7 +119,7 @@ fun openCui(args: Array<String>) {
 //        100000, FactorBasedActionSelector.speedPower
 //    )
 //    (1..31 step 10).forEach { charm ->
-//        println("愛嬌ターン $charm")
+//        println("爱娇回合 $charm")
 //        doShortSimulation(
 //            StatusType.SPEED, 4..4, 4, false,
 //            100000, FactorBasedActionSelector.speedPower
@@ -129,7 +129,7 @@ fun openCui(args: Array<String>) {
 //            }
 //        }
 //    }
-    // 中距離スピパワ
+    // 中距离速力
 //    optimizeAI(
 //        Store.getChara("[ぶっとび☆さまーナイト]マルゼンスキー", 5, 5), Store.getSupportByName(
 //            *(speed(4, 3)),
@@ -150,7 +150,7 @@ fun openCui(args: Array<String>) {
 //        chara = Store.getChara("[ぶっとび☆さまーナイト]マルゼンスキー", 5, 5),
 //    )
 
-    // 短距離スピ賢
+    // 短距离速度智力
 //    optimizeAI(
 //        Store.getChara("ハルウララ", 5, 5),
 //        Store.getSupportByName(
@@ -175,7 +175,7 @@ fun openCui(args: Array<String>) {
 //        100000, FactorBasedActionSelector.speedWisdomPower
 //    )
 //    (1..31 step 10).forEach { charm ->
-//        println("愛嬌ターン $charm")
+//        println("爱娇回合 $charm")
 //        doShortSimulation(
 //            StatusType.SPEED, 4..4, 4, true,
 //            100000, FactorBasedActionSelector.speedWisdom
@@ -186,7 +186,7 @@ fun openCui(args: Array<String>) {
 //        }
 //    }
 
-    // 長距離スピスタ
+    // 长距离速度耐力
 //    optimizeAI(
 //        Store.getChara("ゴールドシップ", 5, 5), Store.getSupportByName(
 //            *(speed(4, 3)),
@@ -205,7 +205,7 @@ fun openCui(args: Array<String>) {
 //        100000, option = FactorBasedActionSelector.speedStamina
 //    )
 
-    // パワ賢
+    // 力智
 //    optimizeAI(
 //        Scenario.AOHARU,
 //        Store.getChara("[超特急！フルカラー特殊PP]アグネスデジタル", 5, 5),
@@ -277,7 +277,7 @@ fun openCui(args: Array<String>) {
 //        100000, FactorBasedActionSelector.speedGuts
 //    )
 
-    // スピパワ賢
+    // 速力智
 //    optimizeAI(
 //        Scenario.AOHARU,
 //        Store.getChara("[超特急！フルカラー特殊PP]アグネスデジタル", 5, 5),
@@ -328,7 +328,7 @@ fun openCui(args: Array<String>) {
 //        FactorBasedActionSelector2.speed2Power3Wisdom1,
 //    )
 
-    // スピ2賢2ライス代理
+    // 速2智2ライス代理
 //    optimizeAI(
 //        Scenario.AOHARU,
 //        Store.getChara("[超特急！フルカラー特殊PP]アグネスデジタル", 5, 5),
@@ -382,7 +382,7 @@ fun openCui(args: Array<String>) {
 //        )
 //    )
 
-    // スピ2スタ1賢3
+    // 速2耐1智3
 //    optimizeAI(
 //        Scenario.AOHARU,
 //        Store.getChara("[レッドストライフ]ゴールドシップ", 5, 5),
@@ -546,7 +546,7 @@ fun openCui(args: Array<String>) {
 //        Runner.mileEvaluateSetting,
 //    )
 
-    // クライマックススピ3賢さ2代理
+    // 巅峰杯速度3智力2代理
 //    doSimulation2(
 //        Scenario.CLIMAX,
 //        Store.getChara("[秋桜ダンツァトリーチェ]ゴールドシチー", 5, 5),
@@ -566,7 +566,7 @@ fun openCui(args: Array<String>) {
 //        Runner.mileEvaluateSetting,
 //    )
 
-    // クライマックススピ2根性2賢さ2
+    // 巅峰杯速度2根性2智力2
 //    doSimulation2(
 //        Scenario.CLIMAX,
 //        Store.getChara("[秋桜ダンツァトリーチェ]ゴールドシチー", 5, 5),
@@ -604,7 +604,7 @@ fun openCui(args: Array<String>) {
 //        Runner.mileEvaluateSetting,
 //    )
 
-    // スピ2賢さ2ルビーハロー
+    // 速2智力2ルビーハロー
 //    doSimulation2(
 //        Scenario.GRAND_LIVE,
 //        Store.getChara("[初うらら♪さくさくら]ハルウララ", 5, 5),
@@ -642,7 +642,7 @@ fun openCui(args: Array<String>) {
 //        Runner.grandLiveMileEvaluateSetting,
 //    )
 
-    // スピ3賢さ2ハロー
+    // 速3智力2ハロー
 //    doSimulation2(
 //        Scenario.GRAND_LIVE,
 //        Store.getChara("[初うらら♪さくさくら]ハルウララ", 5, 5),
@@ -698,7 +698,7 @@ fun openCui(args: Array<String>) {
 //        evaluateSetting = Runner.mileEvaluateSetting,
 //    )
 
-    // スピ3スタ1賢さ1ハロー
+    // 速3耐1智力1ハロー
 //    doSimulation2(
 //        Scenario.GRAND_LIVE,
 //        Store.getChara("[プラタナス・ウィッチ]スイープトウショウ", 5, 5),
@@ -718,7 +718,7 @@ fun openCui(args: Array<String>) {
 //        evaluateSetting = Runner.grandLiveLongEvaluateSetting,
 //    )
 
-    // スピ2スタ2賢さ1ハロー
+    // 速2耐2智力1ハロー
 //    doSimulation2(
 //        Scenario.GRAND_LIVE,
 //        Store.getChara("[プラタナス・ウィッチ]スイープトウショウ", 5, 5),
@@ -738,7 +738,7 @@ fun openCui(args: Array<String>) {
 //        evaluateSetting = Runner.grandLiveLongEvaluateSetting,
 //    )
 
-    // GMスピ2パワ1根性1賢さ2
+    // GM速度2力量1根性1智力2
 //    doSimulation2(
 //        Scenario.GM,
 //        Store.getChara("[初うらら♪さくさくら]ハルウララ", 5, 5),
@@ -776,7 +776,7 @@ fun openCui(args: Array<String>) {
 //        evaluateSetting = Runner.gmMileEvaluateSetting,
 //    )
 
-    // GMスピ2パワ1根性1賢さ1三女神
+    // GM速度2力量1根性1智力1三女神
 //    doSimulation2(
 //        Scenario.GM,
 //        Store.getChara("[初うらら♪さくさくら]ハルウララ", 5, 5),
@@ -814,7 +814,7 @@ fun openCui(args: Array<String>) {
 //        evaluateSetting = Runner.gmMileEvaluateSetting,
 //    )
 
-    // GMスピ2スタ1パワ1賢さ1三女神
+    // GM速度2耐力1力量1智力1三女神
 //    doSimulation2(
 //        Scenario.GM,
 //        Store.getChara("[餓狼]ナリタブライアン", 5, 5),
@@ -870,7 +870,7 @@ fun openCui(args: Array<String>) {
 //        evaluateSetting = Runner.gmLongEvaluateSetting,
 //    )
 
-    // スピ2根性2賢さ1三女神
+    // 速2根性2智力1三女神
 //    doSimulation2(
 //        Scenario.GM,
 //        Store.getChara("[超特急！フルカラー特殊PP]アグネスデジタル", 5, 5),
@@ -909,7 +909,7 @@ fun openCui(args: Array<String>) {
 //        evaluateSetting = Runner.gmMiddleEvaluateSetting,
 //    )
 
-    // スピ1根性2賢さ2三女神
+    // 速1根性2智力2三女神
 //    doSimulation2(
 //        Scenario.GM,
 //        Store.getChara("[プラタナス・ウィッチ]スイープトウショウ", 5, 5),

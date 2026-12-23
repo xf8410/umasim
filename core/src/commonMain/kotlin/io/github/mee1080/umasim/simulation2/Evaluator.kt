@@ -25,12 +25,12 @@ import io.github.mee1080.umasim.data.trainingType
 import io.github.mee1080.umasim.data.trainingTypeOrSkill
 
 /**
- * ステータスごとに区分線形で評価する設定
+ * 按属性分段线性评价的设置
  *
- * @param segments ステータスごとの区間リスト。(区間の上限値, 区間内の1あたりの評価値)を上限値の昇順で並べる。最後の区間の上限を超えた分は評価しない
- * @param skillHint 合計スキルヒントLv1あたりの評価値
- * @param hintSkill hintSkillsのうちヒントを獲得したスキル1つあたりの評価値
- * @param hintSkills hintSkillの評価対象のスキル（withHintSkillsで設定する）
+ * @param segments 每种属性的区间列表。将（区间的上限值, 区间内每1点的评价价值）按上限值升序排列。超过最后区间上限的部分不评价
+ * @param skillHint 每1级合计技能提示Lv的评价价值
+ * @param hintSkill hintSkills中每获得1个技能提示时的评价价值
+ * @param hintSkills hintSkill的评价对象技能（用withHintSkills设置）
  */
 class PiecewiseEvaluateSetting(
     val segments: Map<StatusType, List<Pair<Int, Double>>>,
@@ -46,7 +46,7 @@ class PiecewiseEvaluateSetting(
     ) : this(segments.toMap(), skillHint, hintSkill)
 
     /**
-     * サポートカードのヒントスキルをhintSkillの評価対象に設定する
+     * 将支援卡的提示技能设为hintSkill的评价对象
      */
     fun withHintSkills(support: List<SupportCard>) =
         PiecewiseEvaluateSetting(segments, skillHint, hintSkill, support.flatMap { it.skills }.toSet())
@@ -68,7 +68,7 @@ class PiecewiseEvaluateSetting(
 }
 
 /**
- * (1あたりの評価値, 上限値)形式の評価設定を区分線形の評価設定に変換
+ * 将(每1点的评价值, 上限值)形式的评价设置转换为分段线性的评价设置
  */
 fun Map<StatusType, Pair<Double, Int>>.toPiecewise() =
     PiecewiseEvaluateSetting(mapValues { listOf(it.value.second to it.value.first) })
@@ -173,7 +173,7 @@ class Evaluator(val summaries: List<Summary>) {
     fun toSummaryString(separator: String = ","): String {
         val skillFactor = 1.0
         return arrayOf<Any>(
-            // ステータス
+            // 属性
             average(StatusType.SPEED),
             average(StatusType.STAMINA),
             average(StatusType.POWER),
@@ -182,20 +182,20 @@ class Evaluator(val summaries: List<Summary>) {
             average(StatusType.SKILL),
             averageSkillHint,
 
-            // トレーニング
+            // 训练
             trainingType.joinToString(separator) { type ->
                 val averageTrainingCount = averageTrainingCount(type)
                 val friendTrainingCount = averageFriendTrainingCount(type)
                 "$averageTrainingCount$separator${friendTrainingCount.joinToString(separator)}"
             },
 
-            // スピード評価
+            // 速度评价
             averageSum(StatusType.SPEED to 1.0, StatusType.POWER to 1.0, StatusType.SKILL to skillFactor),
 
-            // スタミナ評価
+            // 耐力评价
             averageSum(StatusType.STAMINA to 1.0, StatusType.GUTS to 1.0, StatusType.SKILL to skillFactor),
 
-            // パワー評価
+            // 力量评价
             averageSum(StatusType.STAMINA to 1.0, StatusType.POWER to 1.0, StatusType.SKILL to skillFactor),
 
             // 根性評価
@@ -206,7 +206,7 @@ class Evaluator(val summaries: List<Summary>) {
                 StatusType.SKILL to skillFactor
             ),
 
-            // 賢さ評価
+            // 智力评估
             averageSum(StatusType.SPEED to 1.0, StatusType.WISDOM to 1.0, StatusType.SKILL to skillFactor),
 
             // 全合計
@@ -219,7 +219,7 @@ class Evaluator(val summaries: List<Summary>) {
                 StatusType.SKILL to skillFactor
             ),
 
-            // お休み・お出かけ・レース
+            // 休息・外出・比赛
             averageSleepCount(),
             averageOutingCount(),
             averageRaceCount(),

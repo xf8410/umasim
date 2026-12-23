@@ -43,11 +43,11 @@ class GmActionSelector(val option: Option = Option()) : ActionSelector {
 //        }
 
         fun targetFounderSetting(r: Int, b: Int, y: Int): DoubleArray {
-            // 初手青（他色になった場合も青獲得まで青狙い）
+            // 第一手蓝（即使变成其他颜色，也在获得蓝之前一直瞄准蓝）
             if (b == 0) return doubleArrayOf(-0.5, 1.0, -0.5)
-            // 初手青→2手目黄（赤は年末狙い）
+            // 第一手蓝→第二手黄（红瞄准年末）
             if (y == 0) return doubleArrayOf(-0.5, -0.5, 1.0)
-            // まず3種1にする
+            // 先将3种升至1
             if (r == 0) return doubleArrayOf(1.0, -0.5, -0.5)
 
             return doubleArrayOf(0.0, 0.0, 0.0)

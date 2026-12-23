@@ -44,53 +44,53 @@ class ResultWriter {
 //            val evaluator = Evaluator(summaries)
 //            writer.println(
 //                """
-//                ウマ娘育成シミュレータ
-//                シミュレーション実行結果
+//                赛马娘育成模拟器
+//                模拟执行结果
 //
-//                プログラムバージョン: ${Constants.VERSION}
+//                程序版本: ${Constants.VERSION}
 //                実行日時: ${SimpleDateFormat("yyyy/MM/dd HH:mm:ss").format(date)}
-//                シミュレーション回数: $count
+//                模拟次数: $count
 //
-//                育成キャラ:
+//                育成角色:
 //                ${chara.name} (☆${chara.rarity} 覚醒${chara.rank})
 //
-//                サポートカード:
-//                ${support.getOrNull(0)?.let { "${it.name} (上限解放${it.talent})" } ?: "なし"}
-//                ${support.getOrNull(1)?.let { "${it.name} (上限解放${it.talent})" } ?: "なし"}
-//                ${support.getOrNull(2)?.let { "${it.name} (上限解放${it.talent})" } ?: "なし"}
-//                ${support.getOrNull(3)?.let { "${it.name} (上限解放${it.talent})" } ?: "なし"}
-//                ${support.getOrNull(4)?.let { "${it.name} (上限解放${it.talent})" } ?: "なし"}
-//                ${support.getOrNull(5)?.let { "${it.name} (上限解放${it.talent})" } ?: "なし"}
+//                支援卡:
+//                ${support.getOrNull(0)?.let { "${it.name} (上限解放${it.talent})" } ?: "无"}
+//                ${support.getOrNull(1)?.let { "${it.name} (上限解放${it.talent})" } ?: "无"}
+//                ${support.getOrNull(2)?.let { "${it.name} (上限解放${it.talent})" } ?: "无"}
+//                ${support.getOrNull(3)?.let { "${it.name} (上限解放${it.talent})" } ?: "无"}
+//                ${support.getOrNull(4)?.let { "${it.name} (上限解放${it.talent})" } ?: "无"}
+//                ${support.getOrNull(5)?.let { "${it.name} (上限解放${it.talent})" } ?: "无"}
 //
-//                ターン数:
+//                回合数:
 //                $turn
 //
 //                AI設定:
-//                  スピード ${option.speedFactor}
-//                  スタミナ ${option.staminaFactor}
-//                  パワー　 ${option.powerFactor}
+//                  速度 ${option.speedFactor}
+//                  耐力 ${option.staminaFactor}
+//                  力量　 ${option.powerFactor}
 //                  根性　　 ${option.gutsFactor}
-//                  賢さ　　 ${option.wisdomFactor}
-//                  スキルPt ${option.skillPtFactor}
+//                  智力　　 ${option.wisdomFactor}
+//                  技能Pt ${option.skillPtFactor}
 //                  体力　　 ${option.hpFactor}
-//                  やる気　 ${option.motivationFactor}
+//                  干劲　 ${option.motivationFactor}
 //
 //                実行結果:
-//                　,スピード,スタミナ,パワー,根性,賢さ,スキルPt,合計
+//                　,速度,耐力,力量,根性,智力,技能Pt,合计
 //                平均, ${evaluator.average().joinToString(", ")}, ${evaluator.averageSum()}
-//                50%上振れ平均, ${evaluator.upper(0.5).joinToString(", ")}, ${evaluator.upperSum(0.5)}
-//                20%上振れ平均, ${evaluator.upper(0.2).joinToString(", ")}, ${evaluator.upperSum(0.2)}
-//                5%上振れ平均, ${evaluator.upper(0.05).joinToString(", ")}, ${evaluator.upperSum(0.05)}
+//                50%上侧平均, ${evaluator.upper(0.5).joinToString(", ")}, ${evaluator.upperSum(0.5)}
+//                前20%平均, ${evaluator.upper(0.2).joinToString(", ")}, ${evaluator.upperSum(0.2)}
+//                5%上侧平均, ${evaluator.upper(0.05).joinToString(", ")}, ${evaluator.upperSum(0.05)}
 //
 //                行動回数平均:
 //                　,合計,友情0,友情1,友情2,友情3,友情4,友情5
-//                スピード, ${evaluator.trainingCount(StatusType.SPEED).joinToString(", ")}
-//                スタミナ, ${evaluator.trainingCount(StatusType.STAMINA).joinToString(", ")}
-//                パワー, ${evaluator.trainingCount(StatusType.POWER).joinToString(", ")}
+//                速度, ${evaluator.trainingCount(StatusType.SPEED).joinToString(", ")}
+//                耐力, ${evaluator.trainingCount(StatusType.STAMINA).joinToString(", ")}
+//                力量, ${evaluator.trainingCount(StatusType.POWER).joinToString(", ")}
 //                根性, ${evaluator.trainingCount(StatusType.GUTS).joinToString(", ")}
-//                賢さ, ${evaluator.trainingCount(StatusType.WISDOM).joinToString(", ")}
-//                お休み, ${evaluator.averageSleepCount()}
-//                お出かけ, ${evaluator.averageOutingCount()}
+//                智力, ${evaluator.trainingCount(StatusType.WISDOM).joinToString(", ")}
+//                休息, ${evaluator.averageSleepCount()}
+//                外出, ${evaluator.averageOutingCount()}
 //            """.trimIndent()
 //            )
 //        }

@@ -26,8 +26,8 @@ allprojects {
     }
 }
 
-// JDK 19以降、パイプ出力時の System.out は stdout.encoding（Windowsでは MS932）になり、
-// UTF-8 で読む Gradle / IntelliJ の実行ペインで文字化けするため UTF-8 に固定する
+// JDK 19以后，管道输出时 System.out 变为 stdout.encoding（Windows上为 MS932），
+// 以UTF-8读取 在Gradle / IntelliJ的运行窗格中会乱码，因此固定为UTF-8
 subprojects {
     tasks.withType<JavaExec>().configureEach {
         jvmArgs("-Dstdout.encoding=UTF-8", "-Dstderr.encoding=UTF-8")

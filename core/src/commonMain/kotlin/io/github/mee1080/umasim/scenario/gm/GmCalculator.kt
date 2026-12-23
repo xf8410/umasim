@@ -51,7 +51,7 @@ object GmCalculator : ScenarioCalculator {
         val hintSupportList = member.filter { !it.outingType }
         val hintStatus = hintSupportList.map { hintSupport ->
             val base = hintSupport.card.hintStatus
-            // ヒント全潰しは無視
+            // 忽略提示全清
             if (hintSupport.card.skills.isNotEmpty()) base else base + base
         }.fold(Status()) { acc, status ->
             acc + status

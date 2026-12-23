@@ -185,7 +185,7 @@ class BCActionSelector(
         }
 
         if (dream != null) {
-            // 夢トレ回数が溢れるなら夢トレ
+            // 梦训练次数溢出则梦训练
             if (DEBUG) println("turn=${state.turn} dreamsTrainingCount=${bcStatus.dreamsTrainingCount}")
             if (state.turn >= 69 - bcStatus.dreamsTrainingCount) return dream to FORCE
 
@@ -196,7 +196,7 @@ class BCActionSelector(
             if (DEBUG) println("phaseLastTurn=$phaseLastTurn restTurn=$restTurn")
             if (restTurn <= bcStatus.dreamsTrainingCount) return dream to FORCE
 
-            // レース選択するほどの下振れの場合は夢トレ
+            // 若下振到需要选择比赛的程度则进行梦训练
             if (DEBUG) println("isRace=${selectedAction is Race}")
             if (selectedAction is Race) return dream to FORCE
 
@@ -207,51 +207,51 @@ class BCActionSelector(
                 if (DEBUG) println("totalMemberCount: $totalMemberCount dreamGaugeMaxCount=${context.dreamGaugeMaxCount}")
 
                 if (state.turn <= 12) {
-                    // ジュニア前半
+                    // 青少年级前半
                     val canFriend = state.support.any { !it.outingType && it.friendTrainingEnabled }
                     if (DEBUG) println("canFriend: $canFriend")
 
-                    // 友情可能で3人未満の非友情の場合は夢トレ
+                    // 可友情但非友情且不足3人的情况下为梦训练
                     if (canFriend && !selectedAction.friendTraining && totalMemberCount < 3) return dream to FORCE
 
-                    // 友情可能で2人以上ゲージMAXの場合は夢トレ
+                    // 可友情且2人以上量表MAX的情况下为梦训练
                     if (canFriend && context.dreamGaugeMaxCount >= 2) return dream to FORCE
 
                 } else if (state.turn <= 24) {
-                    // ジュニア後半、W友情可能判定
+                    // 青少年级后半、双友情可能判定
                     val hasDoubleFriend = state.support.filter { it.friendTrainingEnabled }
                         .groupBy { it.card.type }.any { it.value.count() >= 2 }
                     if (hasDoubleFriend) {
-                        // 非友情で5人未満の場合は夢トレ
+                        // 非友情且不足5人时为梦训练
                         if (!selectedAction.friendTraining && totalMemberCount < 5) return dream to FORCE
 
-                        // 友情で3人未満の場合は夢トレ
+                        // 友情时不足3人的情况下为梦训练
                         if (totalMemberCount < 3) return dream to FORCE
                     }
 
                 } else {
-                    // クラシック以降
-                    // ゲージMAX1人以下、非友情で5人未満の場合は夢トレ
+                    // 经典期以后
+                    // 槽MAX在1人以下、非友情时不足5人的情况下进行梦训练
                     if (context.dreamGaugeMaxCount <= 1 && !selectedAction.friendTraining && totalMemberCount < 5) return dream to FORCE
 
-                    // ゲージMAX1人以下、友情で3人未満の場合は夢トレ
+                    // 槽MAX在1人以下、友情时不足3人的情况下进行梦训练
                     if (context.dreamGaugeMaxCount <= 1 && totalMemberCount < 3) return dream to FORCE
                 }
             }
 
             if (state.turn >= 25 && selectedAction is Sleep && restGauge <= 2) {
-                // クラシック以降お休みでお出かけ分のDREAMSゲージが空いていない場合は夢トレ
+                // 经典期以后休息时若外出份的DREAMS计量条未空则梦训练
                 return dream to FORCE
             }
         }
         if (friend != null && restGauge >= 2) {
-            // お休みで友人お出かけが可能な場合は友人お出かけ
+            // 休息时可进行友人外出时则友人外出
             if (selectedAction is Sleep) return friend to FORCE
 
-            // 体力が減っていてレース選択するほどの下振れの場合は友人お出かけ
+            // 若体力减少且下振到需要选择比赛的程度则进行友人外出
             if (state.status.hp <= 70 && selectedAction is Race) return friend to FORCE
 
-            // 体力が減っていてランクが最も低いキャラのゲージが2以上上がるならお出かけ
+            // 若体力减少且等级最低的角色的槽提升2以上则外出
             if (restGauge >= 3) {
 //                val outingStep = state.member.first { it.outingType }.supportState?.outingStep ?: Int.MAX_VALUE
 //                val requiredStep = when {
@@ -280,7 +280,7 @@ class BCActionSelector(
         context: Context,
         action: Action
     ): Double? {
-        // レースは基本的に選ばない
+        // 基本不选择比赛
         if (action is Race) return 1.0
         if (action is BCTeamParameterUp) {
             return if (action.parameter == context.nextTeamParameter) FORCE else 0.0

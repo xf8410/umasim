@@ -40,10 +40,10 @@ class MechaScenarioEvents : CommonScenarioEvents() {
         val mechaStatus = base.mechaStatus ?: return base
         return when (base.turn) {
 
-            // 1T: 研究メンバー参加
+            // 1T: 研究成员参加
             1 -> base.addGuest(11, Scenario.MECHA)
 
-            // スーパーオーバードライブ
+            // スーパーオーバード现场演出
             73, 74, 75, 76, 77, 78 -> base.applyIf(mechaStatus.ugeHistory.all { it == 2 }) {
                 applyMechaOverdrive().updateMechaStatus { copy(overdriveGauge = 6) }
             }
@@ -56,7 +56,7 @@ class MechaScenarioEvents : CommonScenarioEvents() {
         var result = super.beforePredict(state)
         val mechaStatus = result.mechaStatus ?: return result
 
-        // ギア配置
+        // 齿轮配置
         val newGearExists = if (mechaStatus.overdrive && mechaStatus.odGearAll) {
             trainingType.associateWith { true }
         } else {
@@ -70,7 +70,7 @@ class MechaScenarioEvents : CommonScenarioEvents() {
 
         if (!mechaStatus.overdrive) return result
 
-        // ODヒント全員
+        // OD提示全员
         if (mechaStatus.odHintAll) {
             val newMember = state.member.mapIf({ !it.guest && !it.outingType }) {
                 it.copy(supportState = it.supportState?.copy(hintIcon = true))
@@ -108,7 +108,7 @@ class MechaScenarioEvents : CommonScenarioEvents() {
         val base = super.afterAction(state, selector)
         return when (base.turn) {
 
-            // 2T: メカEN追加、チューニング（本来は3T開始時だが、実装の都合上、2T終了時に実行）
+            // 2T: メカEN追加、调校（本来应在3T开始时，但因实现方便，在2T结束时执行）
             2 -> base.setMechaEnergy(5)
                 .tuning(selector)
 
@@ -135,7 +135,7 @@ class MechaScenarioEvents : CommonScenarioEvents() {
             72 -> base.upgradeExam(2400, 30, 65, 35, true, hint = true)
                 .tuning(selector)
 
-            // F1T後: 選択スキル（シミュレーションに影響がないのでライツ博士固定）
+            // F1T后: 选择技能（对模拟没有影响，因此固定为ライツ博士）
             73 -> base.addStatus(Status(skillHint = mapOf("キラーチューン" to 1)))
 
             else -> base
@@ -145,7 +145,7 @@ class MechaScenarioEvents : CommonScenarioEvents() {
     override fun afterSimulation(state: SimulationState): SimulationState {
         val base = super.afterSimulation(state)
         val mechaStatus = base.mechaStatus ?: return base
-        // 正確な分岐条件は未調査、全てS/全てA以上/Bあり、で実装
+        // 准确的分支条件未调查，按全部S/全部A以上/有B实现
         return if (mechaStatus.ugeHistory.all { it == 2 }) {
             base.addStatus(
                 Status(

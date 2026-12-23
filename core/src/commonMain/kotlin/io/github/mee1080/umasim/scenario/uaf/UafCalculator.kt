@@ -56,7 +56,7 @@ object UafCalculator : ScenarioCalculator {
         val uafStatus = info.uafStatus ?: return 0
         val trainingType = info.training.type
         val targetLink = linkAthletics[target]
-        // リンク先の基本値上昇：各リンク先について、FLOOR((リンク先トレLv+1)/2)？
+        // 联动对象的基本值提升：对每个联动对象，FLOOR((联动对象训练Lv+1)/2)？
         val linkBonus = when (target) {
             trainingType -> 0
             StatusType.SKILL -> linkAthletics.size
@@ -68,7 +68,7 @@ object UafCalculator : ScenarioCalculator {
         val scenarioInfo = info.copy(training = training)
         val baseInt = baseValue.toInt()
         var total = Calculator.calcTrainingStatus(scenarioInfo, target, isFriendTraining, baseInt == 0)
-        // リンク数によって基本上昇量(切り捨て前)に倍率がかかる
+        // 根据联动数对基本提升量(截断前)乘以倍率
         if (target == trainingType && linkAthletics.isNotEmpty()) {
             val baseFactor = when (linkAthletics.size) {
                 4 -> 1.3
@@ -78,10 +78,10 @@ object UafCalculator : ScenarioCalculator {
             }
             total *= baseFactor + if (info.isLevelUpTurn) 0.1 else 0.0
         }
-        // 大会ボーナス
+        // 大会奖励
         val festivalFactor = 1.0 + uafStatus.festivalBonus / 100.0
         total *= festivalFactor
-        // ヒートアップ効果
+        // 升温效果
         if (uafStatus.heatUp[UafGenre.Red]!! > 0 && target == trainingType) {
             val heatUpRedFactor = when (linkAthletics.size) {
                 4 -> 1.6
@@ -94,10 +94,10 @@ object UafCalculator : ScenarioCalculator {
         }
         if (uafStatus.heatUp[UafGenre.Blue]!! > 0) {
             total += if (target == StatusType.SKILL) {
-                // スキルPt：20
+                // 技能Pt：20
                 20
             } else {
-                // 5ステ：対応する箇所のトレーニングの競技Lv上昇量÷2+1（切り捨て）
+                // 5种属性：对应位置的训练的竞技Lv上升量÷2+1（向下取整）
                 uafStatus.athleticsLevelUp[target]!! / 2 + 1
             }
         }

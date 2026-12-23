@@ -103,7 +103,7 @@ const val defaultCompeteFightRate = 0.4
 const val defaultSecureLeadRate = 0.3
 
 /**
- * やる気->ステータス補正倍率
+ * 干劲->属性补正倍率
  */
 internal val condCoef = mapOf(
     Condition.BEST to 1.04,
@@ -114,7 +114,7 @@ internal val condCoef = mapOf(
 )
 
 /**
- * バ場->バ場状態->スピード補正値
+ * 场地->场地状态->速度修正值
  */
 internal val surfaceSpeedModify = mapOf(
     1 to mapOf(
@@ -132,7 +132,7 @@ internal val surfaceSpeedModify = mapOf(
 )
 
 /**
- * バ場->バ場状態->パワー補正値
+ * 场地->场地状态->力量修正值
  */
 internal val surfacePowerModify = mapOf(
     1 to mapOf(
@@ -150,7 +150,7 @@ internal val surfacePowerModify = mapOf(
 )
 
 /**
- * 脚質適性->賢さ補正倍率
+ * 脚质适应性->智力修正倍率
  */
 internal val styleFitCoef = mapOf(
     FitRank.S to 1.1,
@@ -164,7 +164,7 @@ internal val styleFitCoef = mapOf(
 )
 
 /**
- * 距離適性->スパート速度補正倍率
+ * 距离适应性->冲刺速度修正倍率
  */
 internal val distanceFitSpeedCoef = mapOf(
     FitRank.S to 1.05,
@@ -192,7 +192,7 @@ internal val distanceFitAccelerateCoef = mapOf(
 )
 
 /**
- * バ場適性->加速度補正倍率
+ * 场地适性->加速度修正倍率
  */
 internal val surfaceFitAccelerateCoef = mapOf(
     FitRank.S to 1.05,
@@ -219,7 +219,7 @@ private val styleSpCoefData = mapOf(
 val Style.styleSpCoef get() = styleSpCoefData[this]!!
 
 /**
- * 脚質->フェーズ->目標速度補正倍率
+ * 脚质->阶段->目标速度修正倍率
  */
 private val styleSpeedCoefData = mapOf(
     Style.NIGE to mapOf(
@@ -262,7 +262,7 @@ private val styleSpeedCoefData = mapOf(
 val Style.styleSpeedCoef get() = styleSpeedCoefData[this]!!
 
 /**
- * 脚質->フェーズ->加速度補正倍率
+ * 脚质->阶段->加速度修正倍率
  */
 private val styleAccelerateCoefData = mapOf(
     Style.NIGE to mapOf(
@@ -305,7 +305,7 @@ private val styleAccelerateCoefData = mapOf(
 val Style.styleAccelerateCoef get() = styleAccelerateCoefData[this]!!
 
 /**
- * バ場->バ場状態->体力消費補正値
+ * 场地->场地状态->体力消耗修正值
  */
 internal val spConsumptionCoef = mapOf(
     1 to mapOf(
@@ -329,7 +329,7 @@ internal val skillLevelValueSpeed = listOf(1.0, 1.0, 1.01, 1.04, 1.07, 1.1, 1.13
 internal val skillLevelValueFixed = listOf(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0)
 
 /**
- * ベース脚質->距離->脚色十分加速度補正倍率
+ * 基础跑法->距离->脚色十分加速度修正倍率
  */
 internal val conservePowerAccelerationCoef = mapOf(
     Style.NIGE to mapOf(
@@ -374,7 +374,7 @@ internal val conservePowerTimeCoef = mapOf(
 )
 
 /**
- * 脚質->位置取り調整速度補正倍率
+ * 脚质->位置调整速度修正倍率
  */
 internal val positionCompetitionSpeedCoef = mapOf(
     Style.OONIGE to 0.2,
@@ -385,7 +385,7 @@ internal val positionCompetitionSpeedCoef = mapOf(
 )
 
 /**
- * 脚質->位置取り調整体力消費補正倍率
+ * 脚质->位置调整体力消耗修正倍率
  */
 internal val positionCompetitionStaminaCoef = mapOf(
     Style.OONIGE to 1.5,
@@ -396,7 +396,7 @@ internal val positionCompetitionStaminaCoef = mapOf(
 )
 
 /**
- * 距離->位置取り調整体力消費補正倍率
+ * 距离->位置调整体力消耗修正倍率
  */
 internal fun positionCompetitionDistanceCoef(distance: Int) = when {
     distance < 1401 -> 0.3
@@ -409,7 +409,7 @@ internal fun positionCompetitionDistanceCoef(distance: Int) = when {
 }
 
 /**
- * 脚質->リード確保速度補正倍率
+ * 脚质->确保领先速度修正倍率
  */
 internal val secureLeadSpeedCoef = mapOf(
     Style.OONIGE to 0.2,
@@ -420,7 +420,7 @@ internal val secureLeadSpeedCoef = mapOf(
 )
 
 /**
- * 脚質->逃げリード確保追加係数
+ * 脚质->逃马确保领先追加系数
  */
 internal val secureLeadNigeBoost = mapOf(
     Style.OONIGE to 7.0,
@@ -428,7 +428,7 @@ internal val secureLeadNigeBoost = mapOf(
 )
 
 /**
- * 脚質->リード確保体力消費補正倍率
+ * 脚质->确保领先体力消耗修正倍率
  */
 internal val secureLeadStaminaCoef = mapOf(
     Style.OONIGE to 1.2,
@@ -439,7 +439,7 @@ internal val secureLeadStaminaCoef = mapOf(
 )
 
 /**
- * 距離->リード確保体力消費補正倍率
+ * 距离->确保领先体力消耗修正倍率
  */
 internal fun secureLeadDistanceCoef(distance: Int) = when {
     distance < 1401 -> 0.3
@@ -452,7 +452,7 @@ internal fun secureLeadDistanceCoef(distance: Int) = when {
 }
 
 /**
- * 距離->スタミナ勝負補正倍率
+ * 距离->耐力胜负修正倍率
  */
 internal fun staminaLimitBreakDistanceCoef(distance: Int) = when {
     distance < 2101 -> 0.0
@@ -493,7 +493,7 @@ enum class PositionKeepState(val label: String) {
 }
 
 /**
- * 脚質->フェーズ->賢さスキル強化倍率
+ * 脚质->阶段->智力技能强化倍率
  */
 val styleWisdomSkillBuffData = mapOf(
     Style.NIGE to listOf(0.26, 0.23, 0.19, 0.16),

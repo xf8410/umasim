@@ -121,7 +121,7 @@ suspend fun SimulationState.applyAfterTrainingEvent(target: MemberState, selecto
         }
 
         "駿川たづな" -> {
-            // 新サポカ前提
+            // 以新支援卡为前提
             if (isFirst) {
                 applyFriendEvent(target, Status(power = 5, guts = 5, skillPt = 5, motivation = 1, maxHp = 4), 15, 1)
             } else if (Random.nextDouble() < 0.4) {
@@ -208,7 +208,7 @@ suspend fun SimulationState.applyOutingEvent(support: MemberState, selector: Act
                     .updateLegendStatus { addBuffGauge(3) }
                     .startPassion(support)
 
-                // スピードシンボリ（本来は順番選択可能）
+                // スピードシンボリ（本来可选择顺序）
                 2 -> applyFriendEvent(
                     support,
                     Status(
@@ -456,7 +456,7 @@ suspend fun SimulationState.applyOutingEvent(support: MemberState, selector: Act
         }
 
         "駿川たづな" -> {
-            //  新サポカ前提
+            //  以新支援卡为前提
             when (step) {
                 1 -> applyFriendEvent(
                     support,
@@ -527,7 +527,7 @@ suspend fun SimulationState.applyOutingEvent(support: MemberState, selector: Act
                         skillHint = mapOf("弧を描いて" to 5),
                     ),
                     5, 2,
-                ) // TODO 疲労回復（体力49以下で一度だけ15回復）
+                ) // TODO 疲劳恢复（体力49以下时仅一次恢复15）
 
                 2 -> applyFriendEvent(
                     support,
@@ -700,7 +700,7 @@ fun SimulationState.applyOutingFinalEvent(): SimulationState {
 
             "吾妻" -> state.applyFriendEvent(
                 support,
-                // お出かけ5回（outingStep=7）でSP+50、4回以下でSP+40
+                // 外出5次（outingStep=7）时SP+50，4次以下时SP+40
                 Status(
                     speed = 15, guts = 15, wisdom = 15,
                     skillPt = if ((support.supportState?.outingStep ?: 0) >= 7) 50 else 40,

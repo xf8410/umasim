@@ -16,13 +16,13 @@ import java.io.File
 import kotlin.time.measureTime
 
 /**
- * 駿大祭の動作確認・AI評価
+ * 駿大祭的运行确认・AI评估
  *
- * * 引数なし: 1回のシミュレーション結果を詳細表示
- * * `eval [回数] [setting=default|hint|param] [factor=スピ,スタ,パワ,根性,賢さ...] [Optionの配列のJSONファイル...]`: 評価設定で評価（上位20%の平均）
- *   * settingは評価設定（default: Runner.shuntaisaiSetting、hint: shuntaisaiHintSetting、param: shuntaisaiParamSetting）、JSONファイル省略時は対応するAI設定を使用
- *   * factorは各ステータスの☆3因子の数（複数指定で全組み合わせを評価）
- * * `dump [default|hint|param]`: AI設定をJSONで出力
+ * * 无参数: 详细显示1次模拟结果
+ * * `eval [次数] [setting=default|hint|param] [factor=速度,耐力,力量,根性,智力...] [Option数组的JSON文件...]`: 用评价设置进行评价（前20%的平均）
+ *   * setting是评价设置（default: Runner.shuntaisaiSetting、hint: shuntaisaiHintSetting、param: shuntaisaiParamSetting），省略JSON文件时使用对应的AI设置
+ *   * factor是各属性的☆3因子数量（指定多个时评价全部组合）
+ * * `dump [default|hint|param]`: 以JSON输出AI设置
  */
 fun debugShuntaisai(args: Array<String> = emptyArray()) {
     val time = measureTime {
@@ -56,7 +56,7 @@ fun debugShuntaisai(args: Array<String> = emptyArray()) {
 }
 
 /**
- * 評価設定と対応するAI設定
+ * 评估设定与对应的AI设定
  */
 private fun shuntaisaiEvaluation(name: String?) = when (name) {
     null, "default" -> Runner.shuntaisaiSetting to ShuntaisaiActionSelector.defaultOptions
@@ -67,7 +67,7 @@ private fun shuntaisaiEvaluation(name: String?) = when (name) {
 
 private val shuntaisaiDebugChara get() = Store.getChara("[初うらら♪さくさくら]ハルウララ", 5, 5)
 
-// simulateShuntaisai.kt の doShuntaisaiSimulationS2 と同じ編成（全て完凸）
+// 与simulateShuntaisai.kt的doShuntaisaiSimulationS2相同的编成（全部满破）
 private val shuntaisaiDebugSupport
     get() = Store.getSupportByName(
         "[時に交わる海と空]ミスターシービー" to 4,
@@ -99,7 +99,7 @@ fun evaluateShuntaisai(
     val chara = shuntaisaiDebugChara
     val support = shuntaisaiDebugSupport
     val setting = baseSetting.withHintSkills(support)
-    // 並列スレッド数は最大4
+    // 并行线程数最多4
     val chunk = 4
     val results = runBlocking {
         (0 until chunk).map { index ->
@@ -144,7 +144,7 @@ fun evaluateShuntaisai(
             card.skills.size,
         )
     })
-    // 最初の区間の上限を必達ラインとして達成率を出力
+    // 以最初区间的上限为必达线输出达成率
     val required = setting.segments.mapNotNull { (type, segments) ->
         segments.first().first.takeIf { it < Int.MAX_VALUE }?.let { type to it }
     }

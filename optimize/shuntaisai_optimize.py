@@ -2,13 +2,13 @@ import subprocess
 import sys
 import optuna
 
-# 使い方: uv run ./shuntaisai_optimize.py [実行時間（時間）] [評価設定（default/hint/param）]
+# 用法: uv run ./shuntaisai_optimize.py [执行时间（小时）] [评价设置（default/hint/param）]
 setting = sys.argv[2] if len(sys.argv) > 2 else 'default'
 index = {'default': 3, 'hint': 2, 'param': 2}[setting]
 study_name = f'shuntaisai_{index}' if setting == 'default' else f'shuntaisai_{setting}_{index}'
 sampler = optuna.samplers.CmaEsSampler()
 
-# 現在のデフォルト設定（ShuntaisaiActionSelector.defaultOptions、shuntaisai_2のtrial 1315）
+# 当前的默认设定（ShuntaisaiActionSelector.defaultOptions、shuntaisai_2的trial 1315）
 default_params = {
     "speed@0": 0.94,
     "stamina@0": 1.66,
@@ -44,7 +44,7 @@ default_params = {
     "skillHint": 7.0,
 }
 
-# 現在のhintOptions（shuntaisai_hint_1の上位20試行の中央値）
+# 当前的hintOptions（shuntaisai_hint_1的上位20次试行的中位数）
 hint_params = {
     "speed@0": 1.61, "stamina@0": 1.25, "power@0": 2.34, "guts@0": 2.93, "wisdom@0": 1.16,
     "hp@0": 4.3, "level@0": 14.25, "levelUrgency@0": 208.0, "hintSkill@0": 44.5,
@@ -60,7 +60,7 @@ hint_params = {
     "skillHint": 6.5,
 }
 
-# 現在のparamOptions（shuntaisai_param_1の上位20試行の中央値）
+# 当前的paramOptions（shuntaisai_param_1的上位20次试行的中位数）
 param_params = {
     "speed@0": 0.91, "stamina@0": 1.805, "power@0": 1.92, "guts@0": 3.5, "wisdom@0": 1.12,
     "hp@0": 3.7, "level@0": 11.0, "levelUrgency@0": 92.0, "hintSkill@0": 21.5,
@@ -165,6 +165,6 @@ if len(study.get_trials(deepcopy=False)) == 0:
     print('enque initial trial')
     study.enqueue_trial(initial_params)
 
-# 引数で実行時間（時間）を指定可能
+# 可通过参数指定执行时间（小时）
 timeout = float(sys.argv[1]) * 3600 if len(sys.argv) > 1 else None
 study.optimize(objective, n_trials=100000, timeout=timeout)

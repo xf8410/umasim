@@ -12,10 +12,10 @@ class ShuntaisaiScenarioEvents : BaseScenarioEvents() {
     override suspend fun beforeAction(state: SimulationState, selector: ActionSelector): SimulationState {
         val base = super.beforeAction(state, selector)
         return when (base.turn) {
-            // ゲスト加入、教え伝受
+            // 嘉宾加入、教诲传授
             3 -> base.initShuntaisaiStatus().assignTeachings(selector, 0)
 
-            // 合宿直前の教え付け替え
+            // 合宿前的教导更换
             in shuntaisaiCampStartTurns -> base
                 .addStatus(Status(hp = 15, motivation = 1))
                 .reassignTeachings(selector)
@@ -31,11 +31,11 @@ class ShuntaisaiScenarioEvents : BaseScenarioEvents() {
             return base.updateShuntaisaiStatus { levelUpAll() }
         }
         return when (base.turn) {
-            // 進捗発表会、教え伝受・転成、付け替え
+            // 进度发表会、教导传授・转成、更换
             24 -> base.applyPresentation(0).transformTeachings(selector, 1).reassignTeachings(selector)
             48 -> base.applyPresentation(1).transformTeachings(selector, 2).reassignTeachings(selector)
 
-            // シナリオリンクキャラのイベント
+            // 剧本联动角色的事件
             67 -> base.applyLinkEvent()
 
             // 午式駿大祭本番
@@ -46,10 +46,10 @@ class ShuntaisaiScenarioEvents : BaseScenarioEvents() {
     }
 
     /**
-     * 育成終了イベント
+     * 育成结束事件
      *
-     * 全て大成功以外は全て成功の効果とする
-     * TODO 大成功と成功が混在する場合の効果は未確認
+     * 除大成功外全部按成功的效果处理
+     * TODO 大成功与成功混合时的效果未确认
      */
     override fun afterSimulation(state: SimulationState): SimulationState {
         val base = super.afterSimulation(state)
@@ -84,16 +84,16 @@ class ShuntaisaiScenarioEvents : BaseScenarioEvents() {
     }
 
     /**
-     * 編成外の演目担当が加わる
+     * 编成外的演目负责人加入
      */
     private fun SimulationState.addGuests(types: List<StatusType>): SimulationState {
         return types.fold(this) { state, type -> state.addGuest(type) }
     }
 
     /**
-     * 編成外の演目担当を1人追加
+     * 追加1名编成外的演目负责人
      *
-     * 担当演目のシナリオリンクキャラが未加入ならそのキャラ、それ以外はシナリオリンク以外の同タイプのキャラからランダム
+     * 若负责演目的剧本关联角色未加入则为该角色，其他情况从剧本关联以外的同类型角色中随机选取
      */
     private fun SimulationState.addGuest(type: StatusType): SimulationState {
         val names = member.map { it.charaName }.toSet()
@@ -119,9 +119,9 @@ class ShuntaisaiScenarioEvents : BaseScenarioEvents() {
     }
 
     /**
-     * 教えの付け替え
+     * 教导的更换
      *
-     * 割り当て済みの教え（転成効果を含む）を、各演目に1つずつ割り当て直す
+     * 将已分配的教导（包括转成效果）重新逐一分配到各演目
      */
     private suspend fun SimulationState.reassignTeachings(selector: ActionSelector): SimulationState {
         val slots = shuntaisaiStatus?.teachings ?: return this
@@ -130,7 +130,7 @@ class ShuntaisaiScenarioEvents : BaseScenarioEvents() {
         trainingType.forEach { current ->
             val slot = slots[current] ?: return@forEach
             val shuntaisaiStatus = state.shuntaisaiStatus ?: return state
-            // 現在の割り当て先を先頭にする
+            // 将当前的分配目标设为最前面
             val targets = trainingType.filter { !shuntaisaiStatus.teachings.containsKey(it) }
                 .sortedBy { if (it == current) 0 else 1 }
             val action = selector.select(state, targets.map {
@@ -142,7 +142,7 @@ class ShuntaisaiScenarioEvents : BaseScenarioEvents() {
     }
 
     /**
-     * 新しい教えを伝受し、古い教えを消費して転成
+     * 传授新的教导，消耗旧教导进行转成
      */
     private suspend fun SimulationState.transformTeachings(selector: ActionSelector, period: Int): SimulationState {
         var state = this
@@ -161,7 +161,7 @@ class ShuntaisaiScenarioEvents : BaseScenarioEvents() {
     /**
      * 進捗発表会
      *
-     * 理事長絆は無視する
+     * 忽略理事长羁绊
      */
     private fun SimulationState.applyPresentation(index: Int): SimulationState {
         val shuntaisaiStatus = shuntaisaiStatus ?: return this
@@ -194,7 +194,7 @@ class ShuntaisaiScenarioEvents : BaseScenarioEvents() {
         val great = result == ShuntaisaiPresentationResult.GREAT_SUCCESS
         return addStatus(eventStatus)
             .let { if (great) it.allTrainingLevelUp() else it }
-            // 第2回大成功で各演目に演目担当が1人ずつ追加
+            // 第2回大成功时各演目各追加1名演目负责人
             .let { if (great && index == 1) it.addGuests(trainingType.toList()) else it }
             .updateShuntaisaiStatus {
                 copy(
@@ -205,9 +205,9 @@ class ShuntaisaiScenarioEvents : BaseScenarioEvents() {
     }
 
     /**
-     * シナリオリンクキャラのイベント（シニア10月前半）
+     * 剧本联动角色的事件（资深级10月前半）
      *
-     * シミュレーション上は吾妻の螺旋のエキスパートLv1のみ反映する
+     * 模拟上仅反映吾妻的螺旋专家Lv1
      */
     private fun SimulationState.applyLinkEvent(): SimulationState {
         if (support.none { it.charaName == "吾妻" }) return this
@@ -217,7 +217,7 @@ class ShuntaisaiScenarioEvents : BaseScenarioEvents() {
     /**
      * 午式駿大祭本番
      *
-     * 理事長絆は無視する、ハヤテ一文字は全て大成功の場合のみ
+     * 忽略理事长羁绊，ハヤテ一文字仅在全部大成功时
      */
     private fun SimulationState.applyFinalPerformance(): SimulationState {
         val shuntaisaiStatus = shuntaisaiStatus ?: return this

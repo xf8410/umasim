@@ -20,7 +20,7 @@ class ShuntaisaiTrainingTest1 : ShuntaisaiTrainingTestBase(
 
     @Test
     fun test() {
-        // ジュニア2ターン目（教え伝受前）
+        // 青少年级第2回合（教诲传授前）
         var baseCalcInfo = state.baseCalcInfo.initShuntaisaiStatus()
 
         // WS000000.png
@@ -58,7 +58,7 @@ class ShuntaisaiTrainingTest1 : ShuntaisaiTrainingTestBase(
             scenario = Status(0, 0, 0, 0, 0, 0),
         )
 
-        // ジュニア3ターン目以降: 流鏑馬=得意率、神旗争奪戦=ヒント、納舞=体力、大曳神輿=助力、飛駆=絆
+        // 青少年级第3回合以后: 流鏑馬=得意率、神旗争奪戦=提示、納舞=体力、大曳神輿=助力、飛駆=羁绊
         baseCalcInfo = baseCalcInfo
             .setTeaching(SPEED, TOKUI)
             .setTeaching(STAMINA, HINT)
@@ -139,10 +139,10 @@ class ShuntaisaiTrainingTest1 : ShuntaisaiTrainingTestBase(
             scenario = Status(0, 0, 0, 0, 0, 0),
         )
 
-        // ジュニア合宿
+        // 青少年级集训
         baseCalcInfo = baseCalcInfo
             .setShuntaisaiLevels(2, 1, 2, 1, 1)
-            // フォーエバーヤングとマヤノトップガン以外は固有効果の発動条件（絆80以上、吾妻は60以上）を満たしている
+            // 除フォーエバーヤング与マヤノトップガン外，均满足特有效果的发动条件（羁绊80以上，吾妻为60以上）
             .setRelation(0, 100)
             .setRelation(1, 100)
             .setRelation(2, 100)
@@ -190,7 +190,7 @@ class ShuntaisaiTrainingTest1 : ShuntaisaiTrainingTestBase(
             scenario = Status(12, 10, 10, 10, 10, 19),
         )
 
-        // ジュニア9月前半
+        // 青少年级9月前半
         baseCalcInfo = baseCalcInfo
             .setShuntaisaiLevels(3, 2, 3, 2, 2)
 
@@ -215,7 +215,7 @@ class ShuntaisaiTrainingTest1 : ShuntaisaiTrainingTestBase(
             scenario = Status(10, 10, 10, 10, 12, 5),
         )
 
-        // ジュニア9月後半（助力の支え有効）
+        // 青少年级9月后半（助力的支撑有效）
         baseCalcInfo = baseCalcInfo
             .setShuntaisaiLevels(3, 2, 3, 3, 2)
             .setJoryokuSupport(3)
@@ -241,7 +241,7 @@ class ShuntaisaiTrainingTest1 : ShuntaisaiTrainingTestBase(
             scenario = Status(10, 10, 10, 10, 13, 4),
         )
 
-        // ジュニア12月前半
+        // 青少年级12月前半
         baseCalcInfo = baseCalcInfo
             .setShuntaisaiLevels(3, 3, 3, 3, 3)
             .setJoryokuSupport(0)
@@ -253,14 +253,14 @@ class ShuntaisaiTrainingTest1 : ShuntaisaiTrainingTestBase(
             scenario = Status(13, 10, 11, 10, 10, 32),
         )
 
-        // クラシック: 流鏑馬=特化(得意率)、飛駆=研鑽(絆)、第1回進捗発表会大成功
+        // 经典期: 流鏑馬=特化(得意率)、飛駆=钻研(羁绊)、第1次进展发表会大成功
         baseCalcInfo = baseCalcInfo
             .setTurn(25)
             .setTeaching(SPEED, TOKKA, TOKUI)
             .setTeaching(WISDOM, KENSAN, KIZUNA)
             .setPresentationBonus(0, GREAT_SUCCESS)
             .setShuntaisaiLevels(4, 3, 3, 3, 3)
-            // フォーエバーヤングも固有効果の発動条件を満たしている
+            // フォーエバーヤング也满足特有效果的发动条件
             .setRelation(4, 100)
 
         // WS000029.png
@@ -298,11 +298,11 @@ class ShuntaisaiTrainingTest1 : ShuntaisaiTrainingTestBase(
             scenario = Status(0, 0, 0, 0, 1, 0),
         )
 
-        // クラシック1月後半
+        // 经典期1月后半
         baseCalcInfo = baseCalcInfo
             .setShuntaisaiLevels(4, 3, 3, 3, 3)
 
-        // WS000034.png（3人目は飛駆担当のゲスト）
+        // WS000034.png（第3人是飛駆担当的客人）
         testTraining(
             baseCalcInfo, SPEED, 2, listOf(WISDOM, GUTS), 1, 3, friends = listOf(1, 3),
             base = Status(57, 0, 21, 0, 0, 48),
@@ -316,11 +316,11 @@ class ShuntaisaiTrainingTest1 : ShuntaisaiTrainingTestBase(
             scenario = Status(10, 15, 10, 12, 10, 17),
         )
 
-        // クラシック2月前半
+        // 经典期2月前半
         baseCalcInfo = baseCalcInfo
             .setShuntaisaiLevels(4, 3, 4, 3, 3)
 
-        // WS000036.png（4人目は飛駆担当のゲスト）
+        // WS000036.png（第4人是飛駆担当的客人）
         testEnmokuTraining(
             baseCalcInfo, STAMINA, listOf(STAMINA, WISDOM), 2, 3, friends = listOf(2),
             base = Status(0, 65, 0, 30, 0, 49),
@@ -334,18 +334,18 @@ class ShuntaisaiTrainingTest1 : ShuntaisaiTrainingTestBase(
             scenario = Status(12, 10, 11, 28, 10, 15),
         )
 
-        // クラシック2月後半
+        // 经典期2月后半
         baseCalcInfo = baseCalcInfo
             .setShuntaisaiLevels(4, 4, 4, 3, 3)
 
-        // WS000038.png（4人目は飛駆担当のゲスト）
+        // WS000038.png（第4人是飛駆担当的客人）
         testEnmokuTraining(
             baseCalcInfo, GUTS, listOf(GUTS, GUTS, WISDOM), 0, 2,
             base = Status(8, 0, 4, 54, 0, 30),
             scenario = Status(13, 10, 11, 47, 10, 23),
         )
 
-        // クラシック3月前半（助力の支え有効）
+        // 经典期3月前半（助力之支有效）
         baseCalcInfo = baseCalcInfo
             .copy(motivation = 1)
             .setShuntaisaiLevels(4, 4, 4, 4, 3)
@@ -358,7 +358,7 @@ class ShuntaisaiTrainingTest1 : ShuntaisaiTrainingTestBase(
             scenario = Status(11, 10, 10, 10, 30, 13),
         )
 
-        // クラシック4月前半（助力の支え有効）
+        // 经典期4月前半（助力之支有效）
         baseCalcInfo = baseCalcInfo
             .setShuntaisaiLevels(4, 4, 4, 4, 4)
 
@@ -369,11 +369,11 @@ class ShuntaisaiTrainingTest1 : ShuntaisaiTrainingTestBase(
             scenario = Status(10, 10, 11, 10, 10, 9),
         )
 
-        // クラシック5月前半
+        // 经典期5月前半
         baseCalcInfo = baseCalcInfo
             .setJoryokuSupport(0)
 
-        // WS000041.png（友情はエフフォーリア）
+        // WS000041.png（友情是エフフォーリア）
         testTraining(
             baseCalcInfo, SPEED, 3, listOf(SPEED, GUTS), 3, friends = listOf(3),
             base = Status(31, 0, 8, 0, 0, 20),
@@ -394,11 +394,11 @@ class ShuntaisaiTrainingTest1 : ShuntaisaiTrainingTestBase(
             scenario = Status(10, 10, 10, 10, 10, 12),
         )
 
-        // クラシック5月後半
+        // 经典期5月后半
         baseCalcInfo = baseCalcInfo
             .setShuntaisaiLevels(4, 4, 4, 4, 5)
 
-        // WS000044.png（画面表示はスピード+10、1200を超える分が半分になっている）
+        // WS000044.png（画面显示为速度+10，超过1200的部分减半）
         testTraining(
             baseCalcInfo, SPEED, 3, listOf(GUTS), 1, 2, 3, friends = listOf(1, 3),
             base = Status(62, 0, 21, 0, 0, 57),
@@ -412,76 +412,76 @@ class ShuntaisaiTrainingTest1 : ShuntaisaiTrainingTestBase(
             scenario = Status(0, 0, 0, 0, 1, 0),
         )
 
-        // クラシック合宿: 神旗争奪戦と納舞の教えを付け替え
+        // 经典期合宿: 更换神旗争奪戦与納舞的教诲
         baseCalcInfo = baseCalcInfo
             .copy(motivation = 2)
             .setTeaching(STAMINA, TAIRYOKU)
             .setTeaching(POWER, HINT)
             .setShuntaisaiLevels(5, 4, 5, 4, 5)
 
-        // WS000046.png（画面表示はスピード下段+44、上段+40）
-        // TODO: 計算結果はスピード下段89、上段80（画面表示とは矛盾しない）
-        //  スピード下段88はスキルPt59と同時に満たす基本値が無いため、期待値の再確認が必要
-        //  クラシックのスピードの演目稽古はこの1件のみで、基本値（スピード21）も未確定
+        // WS000046.png（画面显示为速度下段+44、上段+40）
+        // TODO: 计算结果为速度下段89、上段80（与画面显示不矛盾）
+        //  速度下段88没有能同时满足技能Pt59的基本值，因此需要重新确认期望值
+        //  经典期的速度节目练习仅此1件，基本值（速度21）也未确定
         // testEnmokuTraining(
         //     baseCalcInfo, SPEED, listOf(SPEED), 1, 3, friends = listOf(1, 3),
         //     base = Status(88, 0, 25, 0, 0, 59),
         //     scenario = Status(79, 10, 20, 10, 10, 65),
         // )
 
-        // WS000047.png（画面表示はスピード上段+5）
+        // WS000047.png（画面显示为速度上段+5）
         testEnmokuTraining(
             baseCalcInfo, STAMINA, listOf(STAMINA), 2, friends = listOf(2),
             base = Status(0, 47, 0, 22, 0, 31),
             scenario = Status(10, 14, 10, 12, 10, 16),
         )
 
-        // WS000048.png（画面表示はスピード上段+5）
+        // WS000048.png（画面显示为速度上段+5）
         testEnmokuTraining(
             baseCalcInfo, POWER, listOf(POWER), 0, 5, friends = listOf(5),
             base = Status(0, 22, 55, 0, 0, 32),
             scenario = Status(10, 12, 16, 10, 10, 21),
         )
 
-        // WS000049.png（画面表示はスピード下段+2、上段+6）
+        // WS000049.png（画面显示为速度下段+2、上段+6）
         testEnmokuTraining(
             baseCalcInfo, GUTS, listOf(GUTS, GUTS), 4,
             base = Status(4, 0, 3, 42, 0, 23),
             scenario = Status(12, 10, 11, 41, 10, 21),
         )
 
-        // WS000050.png（画面表示はスピード下段+4、上段+5）
+        // WS000050.png（画面显示为速度下段+4、上段+5）
         testEnmokuTraining(
             baseCalcInfo, WISDOM, listOf(WISDOM), 4, friends = listOf(4),
             base = Status(8, 0, 0, 0, 37, 24),
             scenario = Status(10, 10, 10, 10, 26, 15),
         )
 
-        // クラシック9月後半
+        // 经典期9月后半
         baseCalcInfo = baseCalcInfo
             .setShuntaisaiLevels(6, 6, 6, 5, 6)
 
-        // WS000051.png（画面表示はスピード下段+4、上段+7）
+        // WS000051.png（画面显示为速度下段+4、上段+7）
         testEnmokuTraining(
             baseCalcInfo, GUTS, listOf(GUTS, GUTS), 0, 3,
             base = Status(8, 0, 7, 52, 0, 31),
             scenario = Status(14, 10, 13, 47, 10, 32),
         )
 
-        // クラシック10月後半（助力の支え有効）
+        // 经典期10月后半（助力之支有效）
         baseCalcInfo = baseCalcInfo
             .setShuntaisaiLevels(6, 6, 6, 6, 6)
             .setJoryokuSupport(3)
 
-        // WS000052.png（画面表示はスピード上段+5）
+        // WS000052.png（画面显示为速度上段+5）
         testEnmokuTraining(
             baseCalcInfo, STAMINA, listOf(STAMINA), 0, 1, 2, 4, friends = listOf(2),
             base = Status(0, 91, 0, 41, 0, 79),
             scenario = Status(10, 64, 10, 21, 10, 80),
         )
 
-        // シニア: 流鏑馬=不屈、神旗争奪戦=協力(助力)、納舞=特化(得意率)、大曳神輿=研鑽(絆)、飛駆=両道、第2回進捗発表会大成功
-        // 不屈と両道の転成元（ヒント、体力）はどちらか不明だが、計算には影響しない
+        // 资深级: 流鏑馬=不屈、神旗争奪戦=協力(助力)、納舞=特化(得意率)、大曳神輿=研鑽(羁绊)、飛駆=両道、第2次进度发表会大成功
+        // 不屈与両道的转成来源（提示、体力）是哪一个不明，但不影响计算
         baseCalcInfo = baseCalcInfo
             .setTurn(49)
             .setTeaching(SPEED, FUKUTSU, TAIRYOKU)
@@ -493,7 +493,7 @@ class ShuntaisaiTrainingTest1 : ShuntaisaiTrainingTestBase(
             .setShuntaisaiLevels(7, 7, 6, 6, 6)
             .setJoryokuSupport(0)
 
-        // WS000053.png（画面表示はスピード下段+18、上段+5）
+        // WS000053.png（画面显示为速度下段+18、上段+5）
         testTraining(
             baseCalcInfo, SPEED, 4, listOf(POWER, STAMINA), 1, friends = listOf(1),
             base = Status(36, 0, 11, 0, 0, 22),
@@ -514,14 +514,14 @@ class ShuntaisaiTrainingTest1 : ShuntaisaiTrainingTestBase(
             scenario = Status(0, 3, 4, 0, 0, 3),
         )
 
-        // WS000056.png（画面表示はスピード下段+1）
+        // WS000056.png（画面显示为速度下段+1）
         testTraining(
             baseCalcInfo, GUTS, 3, listOf(SPEED, GUTS, POWER),
             base = Status(2, 0, 3, 21, 0, 9),
             scenario = Status(0, 0, 0, 2, 0, 0),
         )
 
-        // WS000057.png（画面表示はスピード下段+4、上段+1）
+        // WS000057.png（画面显示为速度下段+4、上段+1）
         testTraining(
             baseCalcInfo, WISDOM, 4, listOf(STAMINA, SPEED, WISDOM), 4, 5, friends = listOf(4),
             base = Status(8, 0, 0, 0, 41, 26),

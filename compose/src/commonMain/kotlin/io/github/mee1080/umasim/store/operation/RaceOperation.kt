@@ -620,8 +620,8 @@ class ContributionFit(
 
 /**
  * @param selectMode
- *  true:選択スキルのうち1つを獲得した場合の短縮タイム
- *  false:各スキルを所持していない場合の増加タイム
+ *  true: 获得所选技能中1个时的缩短时间
+ *  false: 未持有各技能时的增加时间
  */
 private suspend fun ActionContext<AppState>.runSimulationContribution(state: AppState, selectMode: Boolean) {
     val targets = state.contributionTargets

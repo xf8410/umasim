@@ -268,7 +268,7 @@ open class RamenActionSelector(
         val state = context.state
         var selected = context.selectionWithScore.maxBy { it.second }
 
-        // レースで体力50以下になる場合はお休み
+        // 若比赛后体力降至50以下则休息
         (selected.first as? Race)?.let { race ->
             if (state.status.hp + race.result.status.hp <= 50) {
                 context.selectionWithScore.firstOrNull { it.first is Sleep }?.let {
@@ -279,7 +279,7 @@ open class RamenActionSelector(
             }
         }
 
-        // お休みで友人お出かけが可能な場合は友人お出かけ
+        // 休息时可进行友人外出时则友人外出
         if (selected.first is Sleep && !isFriendOutingBlocked(context)) {
             val supportOuting = context.selectionWithScore.firstOrNull {
                 (it.first as? Outing)?.support != null
@@ -289,7 +289,7 @@ open class RamenActionSelector(
             }
         }
 
-        // お出かけ消費
+        // 外出消耗
         val ramenStatus = state.scenarioStatus as? RamenStatus ?: return selected
         val ramenCanOuting = !context.lastTurnOfYear &&
                 ramenStatus.hiddenTips <= 2 && ramenStatus.activeTastingRegion == null
@@ -317,12 +317,12 @@ open class RamenActionSelector(
 
     private fun isFriendOutingBlocked(context: Context): Boolean {
         val ramenStatus = context.state.ramenStatus ?: return true
-        // 隠し味がある場合は回避
+        // 有隐藏调味时回避
         if (ramenStatus.hiddenTips > 2) return true
         val turn = context.state.turn
-        // ジュニアでは友人お出かけは行わない
+        // 青少年级不进行友人外出
         if (turn <= 24) return true
-        // クラシックでは友人お出かけは3回まで
+        // 经典期友人外出最多3次
         if (turn in 25..48) context.friendOutingCount >= 3
         return false
     }
@@ -360,7 +360,7 @@ open class RamenActionSelector(
         val region = action.region
         val turn = state.turn
 
-        // ジュニアでは隠し味を使わない
+        // 青少年级不使用秘制调味
         if (turn <= 24 && action.changeHiddenTips.isNotEmpty()) return 0.0
 
         if (context.tastingThreasholdFactor < 0.0) {
@@ -375,31 +375,31 @@ open class RamenActionSelector(
             } ?: 0
             val noTastingTotalTips = currentTips + actionTips
             context.tastingThreasholdFactor = when {
-                // 年末または溢れる場合は試食会
+                // 年末或溢出时为试吃会
                 context.lastTurnOfYear || noTastingTotalTips > 10 -> 0.0
 
-                // 次のターンが年末の場合は溢れないよう調整
+                // 下一回合为年末时调整为不溢出
                 context.isLastTurnOfYear(turn + 1) && noTastingTotalTips >= 5 -> 0.0
 
-                // 次のターンが夏合宿の場合は調整
+                // 下一回合为夏合宿时进行调整
                 context.lastTurnBeforeLevelUp -> {
                     when {
-                        // 隠し味が溢れるなら試食会
+                        // 隐藏调味溢出则试吃会
                         ramenStatus.hiddenTips > 2 -> 0.0
 
-                        // コツ7以下ならば条件を厳しくする
+                        // 若诀窍在7以下则收紧条件
                         noTastingTotalTips <= 7 -> 1.5
 
                         else -> 1.0
                     }
                 }
 
-                // 夏合宿中に隠し味が溢れる場合は試食会
+                // 夏合宿中隐藏调味溢出时为试吃会
                 turn in 37..39 || turn in 61..63 -> {
                     if (ramenStatus.hiddenTips > 2) 0.0 else 1.0
                 }
 
-                // 絆不足中は条件を緩くする
+                // 羁绊不足中放宽条件
                 turn <= 24 && state.member.count { it.relation < it.card.requiredRelation } >= 3 -> 0.3
 
                 else -> 1.0
@@ -437,12 +437,12 @@ open class RamenActionSelector(
         }
         if (score < 0.0) return 0.0
 
-        // お出かけが残っていれば隠し味2個までは優先的に使用
+        // 若还有外出剩余，则优先使用至多2个隐藏调味
         if (context.friendOutingCount < 5 && action.changeHiddenTips.size == max(0, ramenStatus.hiddenTips - 2)) {
             score += 100.0
         }
 
-        // 隠し味を使う場合、残りが少なくなるコツを変換する
+        // 使用隐藏调味时，转换剩余变少的诀窍
         if (action.changeHiddenTips.isNotEmpty()) {
             val restTips = mutableMapOf(
                 RamenTipType.NOODLE to ramenStatus.noodle - action.region.noodle,

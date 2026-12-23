@@ -573,7 +573,7 @@ fun RaceState.triggerSkill(skill: InvokedSkill): List<TriggeredSkill> {
         ).also {
             simulation.operatingSkills += it
             if (it.totalSpeed > 0.0 && !isAfterFinalCornerOrInFinalStraight && Random.nextDouble() < system.skillLaneChangeRate) {
-                // レーン移動
+                // 变道
                 simulation.targetLane += horseLane
                 simulation.specialState["overtake"] = max(1, simulation.specialState["blocked_side"] ?: 0)
             }

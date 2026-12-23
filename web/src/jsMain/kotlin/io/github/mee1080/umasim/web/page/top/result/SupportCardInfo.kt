@@ -66,16 +66,16 @@ fun SupportCardInfo(state: State) {
                     Th { Text("ヒントLvアップ") }
                     Th { Text("ヒント発生率アップ") }
                     Th { Text("得意率アップ") }
-//            Th { Text("スピード限界値アップ") }
-//            Th { Text("スタミナ限界値アップ") }
-//            Th { Text("パワー限界値アップ") }
-//            Th { Text("根性限界値アップ") }
-//            Th { Text("賢さ限界値アップ") }
+//            Th { Text("速度上限提升") }
+//            Th { Text("耐力上限提升") }
+//            Th { Text("力量上限提升") }
+//            Th { Text("根性上限提升") }
+//            Th { Text("智力上限提升") }
                     Th { Text("イベント回復量アップ") }
                     Th { Text("イベント効果アップ") }
                     Th { Text("失敗率ダウン") }
                     Th { Text("体力消費ダウン") }
-//            Th { Text("ミニゲーム効果アップ") }
+//            Th { Text("小游戏效果提升") }
                     Th { Text("スキルPtボーナス") }
                     Th { Text("賢さ友情回復量アップ") }
                     Th { Text("初期スキルPtアップ") }

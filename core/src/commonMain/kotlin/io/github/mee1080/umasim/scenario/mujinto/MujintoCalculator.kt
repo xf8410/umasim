@@ -41,7 +41,7 @@ object MujintoCalculator : ScenarioCalculator {
 
         return baseActions.map { action ->
             when (action) {
-                // トレーニング
+                // 训练
                 is Training -> {
                     val bonus = mujintoStatus.evaluationBonus.pioneerPointBonus + if (action.friendTraining) 20 else 0
                     val pioneerPoint = ((60 + action.member.size * 6) * (100 + bonus) / 100)
@@ -55,14 +55,14 @@ object MujintoCalculator : ScenarioCalculator {
                     )
                 }
 
-                // 島トレ
+                // 岛训练
                 is MujintoTraining -> {
                     val bonus = mujintoStatus.evaluationBonus.pioneerPointBonus + if (action.friendTraining) 20 else 0
                     val pioneerPoint = ((60 + action.member.size * 6) * (100 + bonus) / 100)
                     action.copy(result = action.result.copy(pioneerPoint = pioneerPoint))
                 }
 
-                // レース
+                // 比赛
                 is Race -> {
                     val bonus = mujintoStatus.evaluationBonus.pioneerPointBonus +
                             if (action.goal || mujintoStatus.notGoalRacePioneerPtBonusEnabled()) 200 else 0
@@ -97,7 +97,7 @@ object MujintoCalculator : ScenarioCalculator {
     }
 
     /**
-     * 島トレ
+     * 岛训练
      */
     private fun predictIslandTraining(
         state: SimulationState,
@@ -217,12 +217,12 @@ object MujintoCalculator : ScenarioCalculator {
             friendTraining = friendCount > 0,
         )
 
-        // ステータスボーナス
+        // 属性加成
         val base = baseStatus + support.sumOf {
             it.card.getBaseBonus(targetType, baseCondition.applyMember(it))
         } + mujintoStatus.islandTrainingBonus.get(targetType)
 
-        // キャラボーナス
+        // 角色加成
         val charaBonus = info.chara.getBonus(targetType) / 100.0
 
         // 友情
@@ -233,14 +233,14 @@ object MujintoCalculator : ScenarioCalculator {
             } else 1.0
         }.fold(1.0) { acc, d -> acc * d }
 
-        // やる気
+        // 干劲
         val motivationBase = info.motivation / 10.0
         val motivationBonus = 1 + motivationBase * (1 + (support.sumOf {
             val rate = mujintoIslandTrainingRate(it.card.type, it.position, targetType)
             (it.card.motivationFactor(baseCondition.applyMember(it)) * rate).toInt()
         }) / 100.0)
 
-        // トレ効果
+        // 训练效果
         val trainingBonus =
             1 + (support.sumOf {
                 val rate = mujintoIslandTrainingRate(it.card.type, it.position, targetType)

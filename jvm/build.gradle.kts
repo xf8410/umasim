@@ -23,7 +23,7 @@ kotlin {
     }
 }
 
-// io.github.mee1080.umasim.cui.main を実行（../data/ を読むため作業ディレクトリはモジュール直下）
+// 执行io.github.mee1080.umasim.cui.main（为读取../data/，工作目录为模块根目录）
 tasks.register<JavaExec>("run") {
     group = "application"
     val jvmJar = tasks.named<Jar>("jvmJar")

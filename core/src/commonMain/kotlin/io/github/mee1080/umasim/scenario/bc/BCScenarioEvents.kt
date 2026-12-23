@@ -51,7 +51,7 @@ class BCScenarioEvents(private val route: BCRoute = BCRoute.Classic) : BaseScena
                 .selectTeamParameter(selector, 3, dpMeeting)
 
             16 -> base
-                // 本来はチームランクE達成時に発生だけど結果に影響がないので適当なターンに発生扱い
+                // 本来在达成队伍等级E时发生，但对结果没有影响，所以视为在适当的回合发生
                 .addStatus(Status(speed = 10, skillPt = 10))
 
             24 -> base
@@ -126,7 +126,7 @@ class BCScenarioEvents(private val route: BCRoute = BCRoute.Classic) : BaseScena
 
     override fun beforePredict(state: SimulationState): SimulationState {
         return state.updateBCStatus {
-            // シナリオリンクサポカが配置されている場合、チームメンバーをその位置に移動
+            // 若剧本联动支援卡已被配置，则将队伍成员移动到该位置
             copy(teamMember = teamMember.map { member ->
                 val supportPosition = state.member.firstOrNull { it.charaName == member.charaName }?.position
                 if (supportPosition != null && supportPosition != StatusType.NONE) {

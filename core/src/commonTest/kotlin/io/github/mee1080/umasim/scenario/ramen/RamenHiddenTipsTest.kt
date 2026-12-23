@@ -60,7 +60,7 @@ class RamenHiddenTipsTest : RamenCalculatorTest(
         assertEquals(0, nextRamenStatus.tips[RamenTipType.TOPPING])
         assertEquals(0, nextRamenStatus.hiddenTips)
 
-        // 隠し味2個
+        // 隐藏调味2个
         customState = customState.updateRamenStatus {
             copy(
                 tips = mapOf(
@@ -86,7 +86,7 @@ class RamenHiddenTipsTest : RamenCalculatorTest(
         actualChanges = actions.map { it.changeHiddenTips }.toSet()
         assertEquals(expectedChanges, actualChanges)
 
-        // 隠し味による補充
+        // 通过隐藏调味补充
         customState = customState.updateRamenStatus {
             copy(
                 tips = mapOf(

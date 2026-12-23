@@ -12,9 +12,9 @@ import kotlin.math.min
 import kotlin.math.roundToInt
 
 /**
- * 駿大祭シナリオのAI
+ * 駿大祭剧本的AI
  *
- * 行動ごとに、結果候補の期待値を評価値（スキルPt1=3.0）で算出して最大のものを選択する
+ * 按每个行动以评估值（技能Pt1=3.0）计算结果候选的期望值并选择最大者
  */
 open class ShuntaisaiActionSelector(
     vararg val options: Option = defaultOptions,
@@ -30,7 +30,7 @@ open class ShuntaisaiActionSelector(
         private val W = StatusType.WISDOM
 
         val defaultOptions = arrayOf(
-            // ジュニア
+            // 青少年级
             Option(
                 speed = 0.94,
                 stamina = 1.66,
@@ -46,7 +46,7 @@ open class ShuntaisaiActionSelector(
                     ShuntaisaiTeaching.KIZUNA,
                 ),
             ),
-            // クラシック
+            // 经典期
             Option(
                 speed = 0.82,
                 stamina = 1.87,
@@ -77,7 +77,7 @@ open class ShuntaisaiActionSelector(
                     ShuntaisaiTeaching.KENSAN to ShuntaisaiTeaching.KIZUNA,
                 ),
             ),
-            // シニア
+            // 资深级
             Option(
                 speed = 0.378,
                 stamina = 1.22,
@@ -109,7 +109,7 @@ open class ShuntaisaiActionSelector(
                     ShuntaisaiTeaching.KYORYOKU to ShuntaisaiTeaching.TAIRYOKU,
                 ),
             ),
-            // URAファイナルズ
+            // URA决赛
             Option(
                 stamina = 1.5,
                 power = 1.5,
@@ -127,10 +127,10 @@ open class ShuntaisaiActionSelector(
         )
 
         /**
-         * Runner.shuntaisaiHintSetting（ヒント優先）用の設定（shuntaisai_hint_1の上位20試行の中央値）
+         * Runner.shuntaisaiHintSetting（提示优先）用设置（shuntaisai_hint_1前20次试行的中位数）
          */
         val hintOptions = arrayOf(
-            // ジュニア
+            // 青少年级
             defaultOptions[0].copy(
                 speed = 1.61,
                 stamina = 1.25,
@@ -142,7 +142,7 @@ open class ShuntaisaiActionSelector(
                 levelUrgency = 208.0,
                 hintSkill = 44.5,
             ),
-            // クラシック
+            // 经典期
             defaultOptions[1].copy(
                 speed = 0.57,
                 stamina = 2.14,
@@ -156,7 +156,7 @@ open class ShuntaisaiActionSelector(
                 levelUrgency = 140.75,
                 hintSkill = 60.0,
             ),
-            // シニア
+            // 资深级
             defaultOptions[2].copy(
                 speed = 0.441,
                 stamina = 1.285,
@@ -170,7 +170,7 @@ open class ShuntaisaiActionSelector(
                 gaugeDecayTurns = 4,
                 hintSkill = 29.0,
             ),
-            // URAファイナルズ
+            // URA决赛
             defaultOptions[3].copy(
                 guts = 3.325,
                 targetBonus = 4.5,
@@ -181,10 +181,10 @@ open class ShuntaisaiActionSelector(
         }.toTypedArray()
 
         /**
-         * Runner.shuntaisaiParamSetting（パラメータカンスト優先）用の設定（shuntaisai_param_1の上位20試行の中央値）
+         * Runner.shuntaisaiParamSetting（参数满值优先）用设置（shuntaisai_param_1前20次试行的中位数）
          */
         val paramOptions = arrayOf(
-            // ジュニア
+            // 青少年级
             defaultOptions[0].copy(
                 speed = 0.91,
                 stamina = 1.805,
@@ -196,7 +196,7 @@ open class ShuntaisaiActionSelector(
                 levelUrgency = 92.0,
                 hintSkill = 21.5,
             ),
-            // クラシック
+            // 经典期
             defaultOptions[1].copy(
                 speed = 0.49,
                 stamina = 1.12,
@@ -217,7 +217,7 @@ open class ShuntaisaiActionSelector(
                     ShuntaisaiTeaching.TOKKA,
                 ),
             ),
-            // シニア
+            // 资深级
             defaultOptions[2].copy(
                 speed = 0.594,
                 stamina = 1.175,
@@ -244,7 +244,7 @@ open class ShuntaisaiActionSelector(
                     ShuntaisaiTeaching.KYORYOKU to ShuntaisaiTeaching.JORYOKU,
                 ),
             ),
-            // URAファイナルズ
+            // URA决赛
             defaultOptions[3].copy(
                 guts = 1.5,
                 targetBonus = 21.25,
@@ -281,30 +281,30 @@ open class ShuntaisaiActionSelector(
     }
 
     /**
-     * 評価値の単位はスキルPt1=3.0（Runner.shuntaisaiSettingの3倍）
+     * 评估值的单位为技能Pt1=3.0（Runner.shuntaisaiSetting的3倍）
      *
-     * @param statusCapMargin 評価上限からこの値を引いた値を超える分のステータスは評価しない
-     * @param targetMargin 必達ライン（xxxTarget）にこの値を足した値までを必達分として評価する
-     * @param targetBonus 必達分のステータス1あたりの追加評価値
-     * @param statusCapMarginPerTurn 残りターン1あたりのstatusCapMarginの追加分（今後の上昇見込み）
-     * @param hp 体力1あたりの評価値（最大体力を超える分は評価しない）
-     * @param hpKeep 行動後の体力がhpKeepThreshold未満になる場合の、不足1あたりの減点
-     * @param risk 評価値が負の結果に掛ける倍率
-     * @param relation 絆が友情トレーニング可能値未満のサポカ1人あたりの評価値（トレーニング参加時）
-     * @param gauge 演目ゲージ1あたりの評価値
-     * @param level 演目Lv1あたりの評価値
-     * @param levelUrgency 次の進捗発表会の大成功に足りない演目Lv1あたりの追加評価値
-     * @param race 目標外レースの追加評価値
-     * @param joryokuSupport 助力の支え獲得の評価値
-     * @param skillHint スキルヒントLv1あたりの評価値
-     * @param hintSkill 未獲得のスキルのヒントを獲得する場合の、スキル1つあたりの評価値
-     * @param hpDecayTurns URAファイナルズ（トレーニングで体力回復、失敗率0）直前のこのターン数で体力の評価を0に近づける
-     * @param holdPractice 演目稽古を実行せずゲージ最大で止めておく演目（目標レース等のゲージ上昇を他の演目に回すため、大成功に演目Lvが足りない場合を除く）
-     * @param holdPracticePenalty holdPracticeの演目稽古を実行する場合の減点
-     * @param gaugeDecayTurns URAファイナルズ直前のこのターン数で演目ゲージの評価を0に近づける（0なら減衰なし）
-     * @param teachings 教えの割り当て（トレーニングの種類順）
-     * @param campTeachings 合宿直前の付け替えでの教えの割り当て（nullならteachingsと同じ）
-     * @param transforms 転成の組み合わせ（新しい教え→消費する教え）
+     * @param statusCapMargin 超过评价上限减去此值所得值的属性部分不评价
+     * @param targetMargin 将必达线（xxxTarget）加上此值以内的部分作为必达部分评价
+     * @param targetBonus 必达部分每1点属性的追加评价价值
+     * @param statusCapMarginPerTurn 每剩余1回合的statusCapMargin追加量（今后预计的上升量）
+     * @param hp 每1点体力的评价价值（超过最大体力的部分不评价）
+     * @param hpKeep 行动后体力低于hpKeepThreshold时，每不足1点的扣分
+     * @param risk 乘以评价价值为负的结果的倍率
+     * @param relation 羁绊低于可触发友情训练值时，每张支援卡的评价价值（参加训练时）
+     * @param gauge 每1点节目槽的评价价值
+     * @param level 每1级节目Lv的评价价值
+     * @param levelUrgency 下一次进度发表会大成功所缺的每1级节目Lv的追加评价价值
+     * @param race 非目标比赛的追加评价价值
+     * @param joryokuSupport 获得助力之援的评价价值
+     * @param skillHint 每1级技能提示Lv的评价价值
+     * @param hintSkill 获得未获得技能的提示时，每个技能的评价价值
+     * @param hpDecayTurns 在URA总决赛（训练可恢复体力、失败率为0）前的这几个回合内，使体力的评价趋近于0
+     * @param holdPractice 不执行节目练习、使槽保持在最大值的节目（为了将目标比赛等的槽上升转移到其他节目；大成功所需节目Lv不足的情况除外）
+     * @param holdPracticePenalty 执行holdPractice的节目练习时的扣分
+     * @param gaugeDecayTurns 在URA总决赛前的这几个回合内，使节目槽的评价趋近于0（为0时无衰减）
+     * @param teachings 教导的分配（按训练种类顺序）
+     * @param campTeachings 集训前更换时的教导分配（为null时与teachings相同）
+     * @param transforms 转成的组合（新教导→消耗的教导）
      */
     @Serializable
     data class Option(
@@ -396,7 +396,7 @@ open class ShuntaisaiActionSelector(
     )
 
     /**
-     * 教えの割り当てに使用する設定（年末の伝受・付け替えは翌年の設定）
+     * 用于教导分配的设定（年末的传授・更换为下一年的设定）
      */
     private fun getTeachingOption(state: SimulationState) = optionAt(
         when {
@@ -420,7 +420,7 @@ open class ShuntaisaiActionSelector(
         var selectedIndex = scores.indices.maxBy { scores[it] }
         val selected = selection[selectedIndex]
 
-        // お休みで友人お出かけが可能な場合は友人お出かけ
+        // 休息时可进行友人外出时则友人外出
         if (selected is Sleep) {
             val outingIndex = selection.indexOfFirst { it is Outing && it.support != null }
             if (outingIndex >= 0) selectedIndex = outingIndex
@@ -448,7 +448,7 @@ open class ShuntaisaiActionSelector(
         }
 
         /**
-         * 次の進捗発表会の大成功に不足している演目Lv（以降の合宿終了による上昇を考慮）
+         * 下一次进度发表会大成功所不足的演目Lv（考虑之后合宿结束带来的上升）
          */
         val levelDeficit: Map<StatusType, Int> = run {
             val status = shuntaisaiStatus ?: return@run emptyMap()
@@ -525,7 +525,7 @@ open class ShuntaisaiActionSelector(
             if (value <= 0) {
                 score += value * (option.weight(type) + if (currentValue <= target) option.targetBonus else 0.0)
             } else {
-                // 必達分は追加評価、それ以降は評価上限まで通常評価
+                // 必达部分为追加评估，之后到评估上限为止为通常评估
                 val targetValue = min(value, max(0, target - currentValue))
                 val rest = max(0, option.cap(type) - context.capMargin - currentValue - targetValue)
                 score += targetValue * (option.weight(type) + option.targetBonus)
@@ -545,7 +545,7 @@ open class ShuntaisaiActionSelector(
     }
 
     /**
-     * トレーニングのヒントで得られるステータス、スキルヒントLv、未獲得のスキルのヒント獲得数の期待値
+     * 训练提示可获得的属性、技能提示Lv、未获得技能的提示获得数的期望值
      */
     private fun expectedHint(context: Context, action: Action): Triple<Status, Double, Double> {
         if (action !is Training) return Triple(Status(), 0.0, 0.0)
@@ -553,7 +553,7 @@ open class ShuntaisaiActionSelector(
         val target = action.member.filter { it.hint }
         if (target.isEmpty()) return Triple(Status(), 0.0, 0.0)
         return if (state.allSupportHint(action.type)) {
-            // 全ヒント: 対象サポカごとに未獲得のスキルから(1+ヒント数アップ)個、ステータスはCalculatorで計算済み
+            // 全部提示: 对每个对象支援卡从未获得技能中取(1+提示数提升)个，属性已由Calculator计算完毕
             val count = 1 + state.hintCountUp(action.type, action.member)
             val members = target.filter { state.isAllSupportHintTarget(it) }
             var hintLevel = 0.0
@@ -565,7 +565,7 @@ open class ShuntaisaiActionSelector(
             }
             Triple(members.fold(Status()) { acc, member -> acc + member.card.hintStatus }, hintLevel, hintSkills)
         } else {
-            // ランダムに1人分
+            // 随机1人份
             val baseCount = 1 + state.hintCountPlus + state.hintCountUp(action.type, action.member)
             var hintStatus = Status()
             var hintLevel = 0.0
@@ -587,7 +587,7 @@ open class ShuntaisaiActionSelector(
     }
 
     /**
-     * ヒント1回ごとに「未選択でLv5未満のスキル＋ステータス」から等確率で選ぶ場合の、(スキルの選択回数, ステータスの選択回数)の期待値
+     * 每次提示从「未选择且Lv5未满的技能＋属性」中等概率选择时，(技能选择次数, 属性选择次数)的期望值
      */
     private fun expectedHintPicks(count: Int, skills: Int): Pair<Double, Double> {
         if (count <= 0) return 0.0 to 0.0
@@ -606,7 +606,7 @@ open class ShuntaisaiActionSelector(
         card.skills.count { !status.skillHint.containsKey(it) }
 
     /**
-     * スキルヒント1回で上がるLvの平均（Lv5を超える分は除く）
+     * 技能提示1次提升的Lv平均值（不含超过Lv5的部分）
      */
     private fun MemberState.averageHintLevelUp(status: Status): Double {
         val skills = availableHintSkills(status)
@@ -634,7 +634,7 @@ open class ShuntaisaiActionSelector(
         var score = 0.0
         param.gaugeUp.forEach { (type, value) ->
             val up = min(value, shuntaisaiMaxGauge - status.gauge(type))
-            // 演目Lvが上限でも演目稽古自体が強いため評価する
+            // 即使演目Lv已达上限，由于演目练习本身很强也要评估
             if (up > 0) {
                 score += up * (option.gauge * context.gaugeDecay +
                         (context.levelDeficit[type] ?: 0).coerceAtMost(1) * option.levelUrgency / shuntaisaiMaxGauge)
@@ -671,13 +671,13 @@ open class ShuntaisaiActionSelector(
     }
 
     /**
-     * 結果候補に含まれない効果
+     * 不包含在结果候选中的效果
      */
     private fun calcActionBonus(context: Context, action: Action): Double {
         val option = context.option
         if (action is Race && !action.goal) return option.race
         val status = context.shuntaisaiStatus ?: return 0.0
-        // 吾妻のお出かけ: 最も低い演目Lv+1
+        // 吾妻的外出: 最低的演目Lv+1
         if (action is Outing && action.support?.charaName == "吾妻") {
             val target = trainingType.minWithOrNull(compareBy({ status.level(it) }, { status.gauge(it) }))
             if (target != null && status.level(target) < status.maxLevel) {

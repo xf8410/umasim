@@ -211,7 +211,7 @@ object LArcCalculator : ScenarioCalculator {
                 StarEffect.GoodTraining -> LArcActionParam(condition = setOf("練習上手○"))
                 else -> LArcActionParam()
             }
-            // スキルヒントは無視
+            // 忽略技能提示
         }
         val isSSSMatch = lArcStatus.isSSSMatch == true
         if (isSSSMatch) {

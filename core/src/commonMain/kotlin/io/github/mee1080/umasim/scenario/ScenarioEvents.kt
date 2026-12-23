@@ -41,11 +41,11 @@ open class BaseScenarioEvents : ScenarioEvents {
 
     override suspend fun beforeAction(state: SimulationState, selector: ActionSelector): SimulationState {
         return when (state.turn) {
-            // クラシック継承
+            // 经典级继承
             31 -> state
                 .updateFactor()
 
-            // シニア継承
+            // 资深级继承
             55 -> state
                 .updateFactor()
 
@@ -68,15 +68,15 @@ open class CommonScenarioEvents : BaseScenarioEvents() {
     override suspend fun beforeAction(state: SimulationState, selector: ActionSelector): SimulationState {
         val base = super.beforeAction(state, selector)
         return when (base.turn) {
-            // ジュニア新年
+            // 青少年级新年
             25 -> base
                 .updateNewYear(20, 20)
 
-            // クラシック夏合宿
+            // 经典级夏季集训
             40 -> base
                 .addStatus(Status(guts = 10))
 
-            // クラシック新年
+            // 经典级新年
             49 -> base
                 .updateNewYear(30, 35)
 
@@ -84,7 +84,7 @@ open class CommonScenarioEvents : BaseScenarioEvents() {
             50 -> base
                 .addStatus(Status(5, 5, 5, 5, 5, hp = 20, motivation = 1))
 
-            // ファン感謝祭
+            // 粉丝感谢祭
             55 -> base
                 .addStatus(Status(motivation = 1))
 

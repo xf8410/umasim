@@ -109,10 +109,10 @@ data class TrackDetail(
         else -> throw RuntimeException("unknown distance type: $distanceType")
     }
 
-    // FIXME レース途中で変化するコースあり
+    // FIXME 存在比赛途中发生变化的赛道
     val maxLaneDistance = courseWidth * laneMax / 10000.0
 
-    // FIXME 新潟1000以外に直線のみのコースが実装されたら要確認
+    // FIXME 若新潟1000以外实现了仅直线的赛道，则需要确认
     val moveLanePoint = corners.firstOrNull()?.start ?: 30.0
 
     val isDirtGrade = raceTrackId >= 10101

@@ -175,10 +175,10 @@ class GrandLiveFactorBasedActionSelector(val option: Option = Option()) : Action
                 waitLesson = checkWaitLesson(state)
                 if (DEBUG_LESSON && waitLesson) println("${state.turn}: wait lesson ${liveStatus.lessonSelection.first().displayName} <- ${liveStatus.newLesson.joinToString { it.displayName }}")
                 reservedLesson = if (waitLesson) null else if (liveStatus.lessonSelection.first() is SongLesson) {
-                    // 楽曲の場合最も評価の高いものを予約
+                    // 乐曲的情况下预约评估最高者
                     liveStatus.lessonSelection.maxByOrNull { calcLessonScore(state, it) }
                 } else {
-                    // 楽曲以外はその場で選択
+                    // 乐曲以外当场选择
                     selectLessonImmediately(state)
                 }
             }

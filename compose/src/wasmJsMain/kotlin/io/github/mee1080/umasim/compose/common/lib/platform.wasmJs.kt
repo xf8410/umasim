@@ -25,5 +25,5 @@ actual val progressReportInterval = 50
 actual val progressReportDelay = 10L
 
 actual fun CoroutineScope.launchCheckUpdate(onUpdate: (newVersion: String) -> Unit) {
-    // Web版は更新確認不要
+    // Web版无需确认更新
 }

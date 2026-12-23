@@ -148,7 +148,7 @@ data class SupportCard(
 
     val hintLevel = status.hintLevel + unique.hintLevel
 
-    // ボーナスは乗算
+    // 加成为乘算
     fun specialtyRate(
         bonus: Int,
         condition: SpecialUniqueCondition,
@@ -162,11 +162,11 @@ data class SupportCard(
         it.wisdomFriendRecovery(this, condition)
     }
 
-    // 2.5+5*(1+ヒント発生率)*(1+固有ヒント発生率)
+    // 2.5+5*(1+提示发生率)*(1+固有提示发生率)
     val hintFrequency = 0.025 + 0.05 * (100 + status.hintFrequency) * (100 + unique.hintFrequency) / 10000.0
 
     fun checkHint(frequencyUp: Int? = null): Boolean {
-        // ヒント発生率アップは基本値*(100+n)/100
+        // 提示发生率提升为基本值*(100+n)/100
         val frequency = frequencyUp?.let { hintFrequency * (100 + it) / 100.0 } ?: hintFrequency
         return !type.outingType && Random.nextDouble() < frequency
     }

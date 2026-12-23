@@ -14,7 +14,7 @@ fun SimulationState.updateRamenStatus(update: RamenStatus.() -> RamenStatus): Si
 }
 
 /**
- * Ramenシナリオ固有の状態を保持するクラス。
+ * 保存Ramen剧本固有状态的类。
  */
 data class RamenStatus(
     val turn: Int = 1,

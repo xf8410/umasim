@@ -52,23 +52,23 @@ data class SupportCardSpecialUnique(
 
     /*
      * TODO
-     * 9 to "初期スピードアップ"（サポートタイプ数依存のみ実装済）
-     * 10 to "初期スタミナアップ"（サポートタイプ数依存のみ実装済）
-     * 11 to "初期パワーアップ"（サポートタイプ数依存のみ実装済）
-     * 12 to "初期根性アップ"（サポートタイプ数依存のみ実装済）
-     * 13 to "初期賢さアップ"（サポートタイプ数依存のみ実装済）
-     * 14 to "初期絆ゲージアップ"（全員の初期絆アップのみ実装済）
-     * 15 to "レースボーナス"
-     * 16 to "ファン数ボーナス"
-     * 17 to "ヒントLvアップ"
-     * 18 to "ヒント発生率アップ"
-     * 25 to "イベント回復量アップ"
-     * 26 to "イベント効果アップ"
-     * 27 to "失敗率ダウン"（確率で0のみ実装済）
+     * 9 to "初始速度提升"（仅已实现依赖支援类型数量的情况）
+     * 10 to "初始耐力提升"（仅实现了依赖支援卡类型数的部分）
+     * 11 to "初始力量提升"（仅实现了依赖支援卡类型数的部分）
+     * 12 to "初始根性提升"（仅实现了依赖支援卡类型数的部分）
+     * 13 to "初始智力提升"（仅实现了依赖支援卡类型数的部分）
+     * 14 to "初始羁绊槽提升"（仅实现了全员初始羁绊提升）
+     * 15 to "比赛加成"
+     * 16 to "粉丝数加成"
+     * 17 to "提示Lv提升"
+     * 18 to "提示发生率提升"
+     * 25 to "事件恢复量提升"
+     * 26 to "事件效果提升"
+     * 27 to "失败率降低"（仅已实现概率变为0的情况）
      */
 
     /**
-     * 1 to "友情ボーナス"
+     * 1 to "友情加成"
      */
     fun friendFactor(
         card: SupportCard,
@@ -76,7 +76,7 @@ data class SupportCardSpecialUnique(
     ): Int {
         return when (type) {
             107 -> if (value0 == 1) {
-                // TODO データ解釈
+                // TODO 数据解释
                 15 - ((max(30, condition.status.hp) - 30) * 15 / 100.0).toInt()
             } else 0
 
@@ -85,7 +85,7 @@ data class SupportCardSpecialUnique(
     }
 
     /**
-     * 2 to "やる気効果アップ"
+     * 2 to "干劲效果提升"
      */
     fun getMotivation(
         card: SupportCard,
@@ -95,13 +95,13 @@ data class SupportCardSpecialUnique(
     }
 
     /**
-     * 3 to "スピードボーナス"
-     * 4 to "スタミナボーナス"
-     * 5 to "パワーボーナス"
-     * 6 to "根性ボーナス"
-     * 7 to "賢さボーナス"
-     * 30 to "スキルPtボーナス"
-     * 41 to "全ステータスボーナス"
+     * 3 to "速度加成"
+     * 4 to "耐力加成"
+     * 5 to "力量加成"
+     * 6 to "根性加成"
+     * 7 to "智力加成"
+     * 30 to "技能Pt加成"
+     * 41 to "全属性加成"
      */
     fun getBaseBonus(
         statusType: StatusType,
@@ -137,7 +137,7 @@ data class SupportCardSpecialUnique(
     }
 
     /**
-     * 8 to "トレーニング効果アップ"
+     * 8 to "训练效果提升"
      */
     fun trainingFactor(
         card: SupportCard,
@@ -155,7 +155,7 @@ data class SupportCardSpecialUnique(
             104 -> min(value1, condition.fanCount / value0)
 
             117 -> if (value0 == 8) {
-                // TODO value1の解釈
+                // TODO value1的解释
                 min(value2, condition.totalTrainingLevel)
             } else 0
 
@@ -164,7 +164,7 @@ data class SupportCardSpecialUnique(
     }
 
     /**
-     * 19 to "得意率アップ"
+     * 19 to "得意率提升"
      */
     fun specialityRate(
         card: SupportCard,
@@ -172,7 +172,7 @@ data class SupportCardSpecialUnique(
     ) = getValue(card, condition, 19)
 
     /**
-     * 28 to "体力消費ダウン"
+     * 28 to "体力消耗降低"
      */
     fun hpCost(
         card: SupportCard,
@@ -180,7 +180,7 @@ data class SupportCardSpecialUnique(
     ) = getValue(card, condition, 28)
 
     /**
-     * 31 to "賢さ友情回復量アップ"
+     * 31 to "智力友情恢复量提升"
      */
     fun wisdomFriendRecovery(
         card: SupportCard,

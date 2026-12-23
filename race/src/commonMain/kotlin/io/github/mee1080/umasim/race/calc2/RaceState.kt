@@ -230,7 +230,7 @@ class RaceState(
                 } + setting.baseSpeed * simulation.sectionTargetSpeedRandoms[currentSection]!!
             }
 
-            // ポジションキープ
+            // 保持位置
             result *= when (simulation.positionKeepState) {
                 PositionKeepState.NONE -> 1.0
                 PositionKeepState.SPEED_UP -> 1.04
@@ -242,8 +242,8 @@ class RaceState(
 
             result += simulation.operatingSkills.sumOf { it.totalSpeed }
 
-            // 序盤で内が空いている場合に速度上昇
-            // 乱数値はレース開始時に決定
+            // 序盘内侧空着时速度上升
+            // 随机数值在比赛开始时决定
             if (currentPhase <= 0 && simulation.targetLane < simulation.currentLane && simulation.laneChangeSpeed > 0.0) {
                 result += simulation.forceInSpeed
             }
@@ -726,7 +726,7 @@ class RaceSettingWithPassive(
     }
 
     val positionCompetitionStamina by lazy {
-        // 近距離に他のウマ娘がいることで発動した場合の係数+0.5は無視
+        // 忽略因近距离有其他赛马娘而发动时的系数+0.5
         20 * (positionCompetitionStaminaCoef[runningStyle]!! * positionCompetitionDistanceCoef(trackDetail.distance))
     }
 
@@ -748,14 +748,14 @@ class RaceSettingWithPassive(
     }
 
     val staminaLimitBreakSpeed by lazy {
-        // パワー依存のランダム係数は詳細不明なので無視
+        // 依赖力量的随机系数因细节不明而忽略
         val status = umaStatus.stamina + passiveBonus.stamina
         if (status <= 1200) return@lazy 0.0
         sqrt(status - 1200.0) * 0.0085 * staminaLimitBreakDistanceCoef(trackDetail.distance)
     }
 
     val fullSpurtSpeed by lazy {
-        // 計算方法不明のため無制限
+        // 由于计算方法不明而无限制
         val status = umaStatus.speed * condCoef[umaStatus.condition]!! + passiveBonus.speed
         if (status <= 2000) 0.0 else Double.MAX_VALUE
     }

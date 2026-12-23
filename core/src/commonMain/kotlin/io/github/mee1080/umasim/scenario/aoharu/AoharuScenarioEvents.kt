@@ -43,7 +43,7 @@ class AoharuScenarioEvents : CommonScenarioEvents() {
                 .applyRace("A")
 
             70 -> newState
-                // アオハルヒント、爆発10で+20は未実装
+                // 青春提示、爆发10时+20未实现
                 .addStatus(Status(skillPt = 15))
                 .updateTrainingLevel()
 
@@ -73,7 +73,7 @@ class AoharuScenarioEvents : CommonScenarioEvents() {
         val current = member.map { it.charaName }
         val newMember = member.toMutableList()
         val rank = teamStatusRank
-        // 適性による優先順位をつけたい
+        // 想按适应性赋予优先顺序
         Store.Aoharu.getShuffledGuest().filter { !current.contains(it.chara) }.subList(0, count).forEach {
             newMember.add(createGuest(newMember.size, it, rank))
         }
@@ -81,7 +81,7 @@ class AoharuScenarioEvents : CommonScenarioEvents() {
     }
 
     private fun SimulationState.applyRace(opponentRank: String): SimulationState {
-        // 勝ち前提
+        // 以获胜为前提
         return addStatus(
             when (opponentRank) {
                 "S" -> raceStatus(5, 7, 50)

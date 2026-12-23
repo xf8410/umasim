@@ -21,9 +21,9 @@ class ShuntaisaiTrainingTest3 : ShuntaisaiTrainingTestBase(
 
     @Test
     fun test() {
-        // WS000000～WS000005.png: サポカ詳細
-        // スピード2、スタミナ1、パワー1、賢さ1、友人（吾妻）のため、サポカは得意演目、ゲストは根性2人、他1人ずつ
-        // ジュニア: 流鏑馬=絆、大曳神輿=助力（神旗争奪戦、納舞、飛駆は得意率、体力、ヒントのいずれか、上昇量に影響なし）
+        // WS000000～WS000005.png: 支援卡详情
+        // 速度2、耐力1、力量1、智力1、友人（吾妻），因此支援卡为得意节目，嘉宾根性2人、其他各1人
+        // 青少年级: 流鏑馬=羁绊、大曳神輿=助力（神旗争奪戦、納舞、飛駆为得意率、体力、提示之一，对提升量无影响）
         var baseCalcInfo = state.baseCalcInfo.initShuntaisaiStatus()
             .copy(motivation = 2)
             .setPerformance(1, POWER)
@@ -38,7 +38,7 @@ class ShuntaisaiTrainingTest3 : ShuntaisaiTrainingTestBase(
             .setTeaching(WISDOM, HINT)
             .setTurn(13)
 
-        // ジュニア合宿（演目Lv1）
+        // 青少年级集训（节目Lv1）
 
         // WS000006.png
         testEnmokuTraining(
@@ -75,7 +75,7 @@ class ShuntaisaiTrainingTest3 : ShuntaisaiTrainingTestBase(
             scenario = Status(10, 10, 10, 10, 10, 2),
         )
 
-        // ジュニア11月前半（演目Lv2）
+        // 青少年级11月前半（节目Lv2）
         baseCalcInfo = baseCalcInfo
             .setTurn(21)
             .setShuntaisaiLevels(2, 2, 2, 2, 2)
@@ -115,8 +115,8 @@ class ShuntaisaiTrainingTest3 : ShuntaisaiTrainingTestBase(
             scenario = Status(10, 10, 10, 10, 10, 2),
         )
 
-        // WS000016.png: 教え転成（体力→特化、得意率→研鑽）
-        // クラシック: 流鏑馬=特化(体力)、神旗争奪戦=助力、納舞=絆、大曳神輿=研鑽(得意率)、飛駆=ヒント、第1回進捗発表会成功
+        // WS000016.png: 教诲转化（体力→特化、得意率→钻研）
+        // 经典期: 流鏑馬=特化(体力)、神旗争奪戦=助力、納舞=羁绊、大曳神輿=钻研(得意率)、飛駆=提示、第1次进展发表会成功
         baseCalcInfo = baseCalcInfo
             .setTurn(25)
             .setTeaching(SPEED, TOKKA, TAIRYOKU)
@@ -161,7 +161,7 @@ class ShuntaisaiTrainingTest3 : ShuntaisaiTrainingTestBase(
             scenario = Status(10, 10, 10, 10, 10, 3),
         )
 
-        // クラシック合宿（演目Lv3）
+        // 经典级集训（节目Lv3）
         baseCalcInfo = baseCalcInfo
             .setTurn(37)
             .setShuntaisaiLevels(3, 3, 3, 3, 3)
@@ -203,9 +203,9 @@ class ShuntaisaiTrainingTest3 : ShuntaisaiTrainingTestBase(
             scenario = Status(10, 10, 10, 10, 10, 3),
         )
 
-        // シニア: 流鏑馬=不屈(ヒント)、神旗争奪戦=両道(助力)、納舞=協力(絆)、大曳神輿=研鑽(得意率)、飛駆=特化(体力)
-        // 第2回進捗発表会大成功（各演目にゲスト1人ずつ追加）
-        // 不屈、両道の転成元はヒント、助力のいずれか（友情トレーニングのみのため上昇量に影響なし）
+        // 资深级: 流鏑馬=不屈(提示)、神旗争奪戦=両道(助力)、納舞=協力(羁绊)、大曳神輿=研鑽(得意率)、飛駆=特化(体力)
+        // 第2回进度发表会大成功（各演目各追加1名客人）
+        // 不屈、両道转成来源为提示、助力之一（因仅友情训练，对提升量无影响）
         baseCalcInfo = baseCalcInfo
             .setTurn(51)
             .setShuntaisaiLevels(5, 5, 5, 5, 5)
@@ -226,12 +226,12 @@ class ShuntaisaiTrainingTest3 : ShuntaisaiTrainingTestBase(
             scenario = Status(19, 10, 11, 10, 10, 22),
         )
 
-        // シニア4月前半
+        // 资深级4月前半
         baseCalcInfo = baseCalcInfo
             .setTurn(55)
             .setRelation(4, 100)
 
-        // WS000028.png（ハルウララは協力の教えで追加出現）
+        // WS000028.png（ハルウララ因协力教诲追加出现）
         testEnmokuTraining(
             baseCalcInfo, SPEED, listOf(SPEED, SPEED), 1, 2, 3, friends = listOf(2, 3),
             base = Status(51, 0, 7, 0, 0, 30),

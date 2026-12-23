@@ -6,24 +6,24 @@ import io.github.mee1080.umasim.simulation2.Calculator.CalcInfo
 import io.github.mee1080.utility.mapIf
 
 /**
- * シナリオ固有の計算や動作を制御するためのインターフェース。
+ * 用于控制剧本特有计算与行为的接口。
  *
- * 各シナリオ（URA, アオハル, L'Arcなど）はこのインターフェースを実装し、
- * トレーニング上昇値の計算、固有アクションの追加、ターン更新時の処理などを行います。
+ * 各剧本（URA, アオハル, L'Arc等）实现此接口，
+ * 进行训练提升值计算、特有行动添加、回合更新时处理等。
  */
 interface ScenarioCalculator {
 
     object Default : ScenarioCalculator
 
     /**
-     * トレーニングによるシナリオ固有のステータス上昇量（UIの上段に表示される値）を計算します。
-     * [io.github.mee1080.umasim.simulation2.Calculator.calcTrainingSuccessStatusSeparated] から呼び出されます。
+     * 计算训练带来的剧本特有属性提升量（UI上段显示的值）。
+     * 从[io.github.mee1080.umasim.simulation2.Calculator.calcTrainingSuccessStatusSeparated]调用。
      *
-     * @param info トレーニングの計算に必要な情報（キャラ、サポカ配置、シナリオステータスなど）
-     * @param base 基礎ステータス上昇量（UIの下段に表示される値）
-     * @param raw 基礎ステータス上昇量の小数値
-     * @param friendTraining 友情トレーニングが発生しているかどうか
-     * @return シナリオ固有のステータス上昇量。デフォルトは 0
+     * @param info 训练计算所需的信息（角色、支援卡配置、剧本属性等）
+     * @param base 基础属性上升量（UI下段显示的值）
+     * @param raw 基础属性上升量的小数值
+     * @param friendTraining 是否发生友情训练
+     * @return 剧本特有的属性上升量。默认值为 0
      */
     fun calcScenarioStatus(
         info: CalcInfo,
@@ -33,14 +33,14 @@ interface ScenarioCalculator {
     ): Status = Status()
 
     /**
-     * シナリオ固有のレース上昇値を計算します。
-     * [io.github.mee1080.umasim.simulation2.ActionPredictor.predictRace] から呼び出されます。
-     * 主に目標レース（goal = true）での獲得ステータスを制御するために使用されます。
+     * 计算剧本特有的比赛提升值。
+     * 从[io.github.mee1080.umasim.simulation2.ActionPredictor.predictRace]调用。
+     * 主要用于控制目标比赛（goal = true）中获得的属性。
      *
-     * @param state 現在のシミュレーション状態
-     * @param race 出走するレース情報
-     * @param goal 目標レースかどうか
-     * @return シナリオ固有の上昇値。nullを返すとデフォルトの計算が使用されます。
+     * @param state 当前的模拟状态
+     * @param race 出赛的比赛信息
+     * @param goal 是否为目标比赛
+     * @return 剧本特有的上升值。返回null时使用默认计算。
      */
     fun calcBaseRaceStatus(
         state: SimulationState,
@@ -49,13 +49,13 @@ interface ScenarioCalculator {
     ): Status? = null
 
     /**
-     * シナリオ固有のレースボーナスを適用します。
-     * [io.github.mee1080.umasim.simulation2.ActionPredictor.predictRace] 内で、
-     * 計算されたレース上昇値に対して最後に適用されます。
+     * 应用剧本特有的比赛加成。
+     * 在[io.github.mee1080.umasim.simulation2.ActionPredictor.predictRace]内，
+     * 最后适用于计算出的比赛上升值。
      *
-     * @param state 現在のシミュレーション状態
-     * @param base 適用前のステータス
-     * @return ボーナス適用後のステータス
+     * @param state 当前的模拟状态
+     * @param base 应用前的属性
+     * @return 应用加成后的属性
      */
     fun applyScenarioRaceBonus(
         state: SimulationState,
@@ -63,14 +63,14 @@ interface ScenarioCalculator {
     ): Status = base
 
     /**
-     * レース実行時に追加されるシナリオ固有の効果（ゲージ上昇など）を定義します。
-     * [io.github.mee1080.umasim.simulation2.ActionPredictor.predictRace] から呼び出されます。
-     * [predictScenarioActionParams] でも代用可能ですが、レース固有のパラメータが必要な場合に使用します。
+     * 定义比赛执行时添加的剧本特有效果（槽提升等）。
+     * 从[io.github.mee1080.umasim.simulation2.ActionPredictor.predictRace]调用。
+     * [predictScenarioActionParams]也可替代，但在需要比赛固有参数时使用。
      *
-     * @param state 現在のシミュレーション状態
-     * @param race レース情報
-     * @param goal 目標レースかどうか
-     * @return 追加されるシナリオアクションパラメータ。ない場合は null
+     * @param state 当前的模拟状态
+     * @param race 比赛信息
+     * @param goal 是否为目标比赛
+     * @return 被追加的剧本行动参数。没有时为 null
      */
     fun raceScenarioActionParam(
         state: SimulationState,
@@ -79,25 +79,25 @@ interface ScenarioCalculator {
     ): ScenarioActionParam? = null
 
     /**
-     * シナリオ固有のお休み/お出かけ効果を定義します。
-     * [io.github.mee1080.umasim.simulation2.ActionPredictor.predictSleep] から呼び出されます。
-     * nullを返すとデフォルトのお休み（HP+30〜70、やる気アップなど）が提供されます。
+     * 定义剧本特有的休息/外出效果。
+     * 从[io.github.mee1080.umasim.simulation2.ActionPredictor.predictSleep]调用。
+     * 返回null时，提供默认休息（HP+30〜70、干劲提升等）。
      *
-     * @param state 現在のシミュレーション状態
-     * @return 提供するアクションの配列。nullの場合はデフォルト。
+     * @param state 当前的模拟状态
+     * @return 提供的行动数组。为null时为默认值。
      */
     fun predictSleep(
         state: SimulationState,
     ): Array<Action>? = null
 
     /**
-     * 通常のアクション（トレーニング、レース、お休みなど）にシナリオ固有のパラメータを付与します。
-     * [io.github.mee1080.umasim.simulation2.ActionPredictor.predict] および [io.github.mee1080.umasim.simulation2.ActionPredictor.predictNormal] から呼び出されます。
-     * 各アクションの実行結果に、ゲージ増加などのシナリオ固有の効果（[ScenarioActionParam]）を紐付けるために使用します。
+     * 为通常行动（训练、比赛、休息等）赋予剧本固有参数。
+     * 从[io.github.mee1080.umasim.simulation2.ActionPredictor.predict]以及[io.github.mee1080.umasim.simulation2.ActionPredictor.predictNormal]调用。
+     * 用于将量表增加等剧本固有效果（[ScenarioActionParam]）关联到各行动的执行结果。
      *
-     * @param state 現在のシミュレーション状態
-     * @param baseActions 元のアクションリスト
-     * @return パラメータが付与されたアクションリスト
+     * @param state 当前的模拟状态
+     * @param baseActions 原始行动列表
+     * @return 被赋予参数的行动列表
      */
     fun predictScenarioActionParams(
         state: SimulationState,
@@ -105,13 +105,13 @@ interface ScenarioCalculator {
     ): List<Action> = baseActions
 
     /**
-     * シナリオ固有の独立したアクションを追加します。
-     * [io.github.mee1080.umasim.simulation2.ActionPredictor.predictGoal] および [io.github.mee1080.umasim.simulation2.ActionPredictor.predictNormal] から呼び出されます。
-     * 海外適性の習得、料理の作成、女神の叡智の発動など、通常メニューとは別のアクションを提供するために使用します。
+     * 添加剧本特有的独立行动。
+     * 从[io.github.mee1080.umasim.simulation2.ActionPredictor.predictGoal]以及[io.github.mee1080.umasim.simulation2.ActionPredictor.predictNormal]调用。
+     * 用于提供海外适应性的习得、料理的制作、女神睿智的发动等与通常菜单不同的行动。
      *
-     * @param state 現在のシミュレーション状態
-     * @param goal 目標レースがあるターンかどうか
-     * @return 追加するアクションの配列
+     * @param state 当前的模拟状态
+     * @param goal 是否为有目标比赛的回合
+     * @return 要追加的行动数组
      */
     fun predictScenarioAction(
         state: SimulationState,
@@ -119,38 +119,38 @@ interface ScenarioCalculator {
     ): Array<Action> = emptyArray()
 
     /**
-     * 通常レースへの出走を禁止するかどうかを返します。
-     * [io.github.mee1080.umasim.simulation2.ActionPredictor.predictNormal] から呼び出されます。
-     * 海外遠征中など、通常のレース選択肢を表示したくない場合に true を返します。
+     * 返回是否禁止参加通常比赛。
+     * 从[io.github.mee1080.umasim.simulation2.ActionPredictor.predictNormal]调用。
+     * 海外远征中等不想显示通常比赛选项时返回 true。
      *
-     * @param state 現在のシミュレーション状態
-     * @return 出走禁止なら true
+     * @param state 当前的模拟状态
+     * @return 若禁止出赛则为 true
      */
     fun normalRaceBlocked(
         state: SimulationState,
     ): Boolean = false
 
     /**
-     * ターン更新時のシナリオ固有処理を行います。
-     * [io.github.mee1080.umasim.simulation2.SimulationStateUpdater.onTurnChange] から呼び出されます。
-     * 毎ターンの開始時に、ゲージの減少、ランダムな状態変化、シナリオ変数の更新などを行うために使用します。
+     * 回合更新时进行剧本特有处理。
+     * 从[io.github.mee1080.umasim.simulation2.SimulationStateUpdater.onTurnChange]调用。
+     * 用于在每回合开始时进行量表减少、随机状态变化、剧本变量更新等。
      *
-     * @param state 更新前のシミュレーション状態
-     * @return 更新後のシミュレーション状態
+     * @param state 更新前的模拟状态
+     * @return 更新后的模拟状态
      */
     fun updateScenarioTurn(
         state: SimulationState,
     ): SimulationState = state
 
     /**
-     * ステータスが上昇した際のシナリオ固有処理を行います。
-     * [io.github.mee1080.umasim.simulation2.SimulationStateUpdater.addStatus] から呼び出されます。
-     * 特定のステータス上昇をきっかけにシナリオ固有のポイントに変換したり（Twinkle Legendsなど）、
-     * やる気が最大を超えた際の処理などを行うために使用します。
+     * 属性提升时进行剧本特有处理。
+     * 从[io.github.mee1080.umasim.simulation2.SimulationStateUpdater.addStatus]调用。
+     * 以特定的属性上升为契机转换为剧本固有点数（Twinkle Legends等），
+     * 用于进行干劲超过最大值时的处理等。
      *
-     * @param state 更新前のシミュレーション状態
-     * @param status 加算されるステータス
-     * @return 更新後のシミュレーション状態
+     * @param state 更新前的模拟状态
+     * @param status 被加算的属性
+     * @return 更新后的模拟状态
      */
     fun updateOnAddStatus(
         state: SimulationState,
@@ -158,13 +158,13 @@ interface ScenarioCalculator {
     ): SimulationState = state
 
     /**
-     * トレーニングの基本データをシナリオ固有のものに差し替えます。
-     * [io.github.mee1080.umasim.simulation2.ActionPredictor.calcTrainingResult] から呼び出されます。
-     * U.A.F.のように、シナリオの進行状況に応じてトレーニングの種類やLvが変化する場合に使用します。
+     * 将训练的基本数据替换为剧本特有数据。
+     * 从[io.github.mee1080.umasim.simulation2.ActionPredictor.calcTrainingResult]调用。
+     * 像U.A.F.那样，在剧本进度导致训练种类或Lv变化时使用。
      *
-     * @param state 現在のシミュレーション状態
-     * @param trainingType 対象のトレーニングタイプ
-     * @return 差し替え後のトレーニングデータ。差し替えない場合は null
+     * @param state 当前的模拟状态
+     * @param trainingType 对象训练类型
+     * @return 替换后的训练数据。不替换时为 null
      */
     fun getTraining(
         state: SimulationState,
@@ -172,27 +172,27 @@ interface ScenarioCalculator {
     ): TrainingBase? = null
 
     /**
-     * トレーニングの基礎ステータス（UIの下段）の計算に反映するボーナスを返します。
-     * [io.github.mee1080.umasim.simulation2.ActionPredictor.calcTrainingResult] 内で [io.github.mee1080.umasim.simulation2.Calculator.calcTrainingSuccessStatusAndFriendEnabled] に渡されます。
-     * モチベーションボーナスやトレーニング効果、友情ボーナスの乗算係数などを調整できます。
+     * 返回反映到训练基础属性（UI下段）计算中的加成。
+     * 在[io.github.mee1080.umasim.simulation2.ActionPredictor.calcTrainingResult]内传递给[io.github.mee1080.umasim.simulation2.Calculator.calcTrainingSuccessStatusAndFriendEnabled]。
+     * 可调整干劲加成、训练效果、友情加成乘算系数等。
      *
-     * @param baseInfo トレーニングの計算情報
-     * @return 反映するボーナス。ない場合は null
+     * @param baseInfo 训练的计算信息
+     * @return 要反映的加成。没有时为 null
      */
     fun getScenarioCalcBonus(
         baseInfo: CalcInfo,
     ): Calculator.ScenarioCalcBonus? = null
 
     /**
-     * トレーニングの基礎ステータス（UIの下段）の結果を最終的に修正します。
-     * [io.github.mee1080.umasim.simulation2.Calculator.calcTrainingSuccessStatusSeparated] から呼び出されます。
-     * 特定のステータス上昇量に上限を設けたり、特定の条件下で一律の倍率をかけるなどの最終調整に使用します。
+     * 最终修正训练的基础属性（UI下段）结果。
+     * 从[io.github.mee1080.umasim.simulation2.Calculator.calcTrainingSuccessStatusSeparated]调用。
+     * 用于对特定的属性上升量设上限，或在特定条件下乘以统一倍率等最终调整。
      *
-     * @param info トレーニングの計算情報
-     * @param base 計算された基礎ステータス
-     * @param raw 計算された基礎ステータスの小数値
-     * @param friendTraining 友情トレーニングが発生しているかどうか
-     * @return 修正後の基礎ステータス
+     * @param info 训练的计算信息
+     * @param base 计算出的基础属性
+     * @param raw 计算出的基础属性的小数值
+     * @param friendTraining 是否发生友情训练
+     * @return 修正后的基础属性
      */
     fun modifyBaseStatus(
         info: CalcInfo,
@@ -202,13 +202,13 @@ interface ScenarioCalculator {
     ): Status = base
 
     /**
-     * 得意率アップのシナリオ補正値を返します。
-     * [io.github.mee1080.umasim.simulation2.SimulationState.specialityRateUp] を通じて、サポカの配置決定時に使用されます。
-     * サポカの種類（スピード、スタミナなど）ごとに、得意トレーニングへの配置確率を底上げできます。
+     * 返回得意率提升的剧本修正值。
+     * 通过[io.github.mee1080.umasim.simulation2.SimulationState.specialityRateUp]，在决定支援卡配置时使用。
+     * 可按支援卡种类（速度、耐力等）抬升其配置到得意训练的概率下限。
      *
-     * @param state 現在のシミュレーション状態
-     * @param cardType 対象のサポカタイプ
-     * @return 得意率の加算値
+     * @param state 当前的模拟状态
+     * @param cardType 对象支援卡类型
+     * @return 得意率的加算值
      */
     fun getSpecialityRateUp(
         state: SimulationState,
@@ -216,13 +216,13 @@ interface ScenarioCalculator {
     ): Int = 0
 
     /**
-     * サポカごとの得意率アップのシナリオ補正値を返します。
-     * [io.github.mee1080.umasim.simulation2.SimulationState.specialityRateUp] を通じて、サポカの配置決定時に使用されます。
-     * デフォルトでは [getSpecialityRateUp] にサポカのタイプを渡した値を返します。
+     * 返回每张支援卡的得意率提升的剧本修正值。
+     * 通过[io.github.mee1080.umasim.simulation2.SimulationState.specialityRateUp]，在决定支援卡配置时使用。
+     * 默认返回将支援卡类型传入 [getSpecialityRateUp] 的值。
      *
-     * @param state 現在のシミュレーション状態
-     * @param member 対象のサポカ
-     * @return 得意率の加算値
+     * @param state 当前的模拟状态
+     * @param member 对象支援卡
+     * @return 得意率的加算值
      */
     fun getMemberSpecialityRateUp(
         state: SimulationState,
@@ -230,24 +230,24 @@ interface ScenarioCalculator {
     ): Int = getSpecialityRateUp(state, member.card.type)
 
     /**
-     * 配置率アップのシナリオ補正値を返します。
-     * [io.github.mee1080.umasim.simulation2.SimulationState.positionRateUp] を通じて、[io.github.mee1080.umasim.simulation2.Calculator.calcCardPositionSelection] で使用されます。
-     * サポカが「どこにも配置されない（NONE）」確率を減少させ、いずれかのトレーニングに出現しやすくします。
+     * 返回配置率提升的剧本修正值。
+     * 通过[io.github.mee1080.umasim.simulation2.SimulationState.positionRateUp]，在[io.github.mee1080.umasim.simulation2.Calculator.calcCardPositionSelection]中使用。
+     * 降低支援卡「不配置在任何位置（NONE）」的概率，使其更容易出现在某个训练中。
      *
-     * @param state 現在のシミュレーション状態
-     * @return 配置率の向上値
+     * @param state 当前的模拟状态
+     * @return 配置率的提升值
      */
     fun getPositionRateUp(
         state: SimulationState,
     ): Int = 0
 
     /**
-     * ヒント発生率アップのシナリオ補正値を返します。
-     * [io.github.mee1080.umasim.simulation2.SimulationState.hintFrequencyUp] を通じて、ターン更新時のヒントアイコン表示判定に使用されます。
+     * 返回提示发生率提升的剧本修正值。
+     * 通过[io.github.mee1080.umasim.simulation2.SimulationState.hintFrequencyUp]，用于回合更新时的提示图标显示判定。
      *
-     * @param state 現在のシミュレーション状態
-     * @param position 配置されているトレーニング
-     * @return ヒント発生率の加算値
+     * @param state 当前的模拟状态
+     * @param position 所在的训练
+     * @return 提示发生率的加算值
      */
     fun getHintFrequencyUp(
         state: SimulationState,
@@ -255,13 +255,13 @@ interface ScenarioCalculator {
     ): Int = 0
 
     /**
-     * サポカごとのヒント発生率アップのシナリオ補正値を返します。
-     * [io.github.mee1080.umasim.simulation2.SimulationState.hintFrequencyUp] を通じて、ターン更新時のヒントアイコン表示判定に使用されます。
-     * サポカの担当などによって補正値が変わる場合に使用します。デフォルトは [getHintFrequencyUp] の値。
+     * 返回每张支援卡的提示发生率提升的剧本修正值。
+     * 通过[io.github.mee1080.umasim.simulation2.SimulationState.hintFrequencyUp]，用于回合更新时的提示图标显示判定。
+     * 当修正值因支援卡的担当等而变化时使用。默认为 [getHintFrequencyUp] 的值。
      *
-     * @param state 現在のシミュレーション状態
-     * @param member 対象のサポカ
-     * @return ヒント発生率の加算値
+     * @param state 当前的模拟状态
+     * @param member 对象支援卡
+     * @return 提示发生率的加算值
      */
     fun getHintFrequencyUp(
         state: SimulationState,
@@ -269,13 +269,13 @@ interface ScenarioCalculator {
     ): Int = getHintFrequencyUp(state, member.position)
 
     /**
-     * トレーニングのヒントイベントで獲得するヒント個数の加算値を返します。
-     * [io.github.mee1080.umasim.simulation2.SimulationStateUpdater.selectTrainingHint] で使用されます。
+     * 返回训练提示事件中获得的提示个数的加算值。
+     * 在[io.github.mee1080.umasim.simulation2.SimulationStateUpdater.selectTrainingHint]中使用。
      *
-     * @param state 現在のシミュレーション状態
-     * @param position 対象のトレーニング
-     * @param member トレーニングに参加するメンバー
-     * @return ヒント個数の加算値
+     * @param state 当前的模拟状态
+     * @param position 对象训练
+     * @param member 参加训练的成员
+     * @return 提示个数的加算值
      */
     fun getHintCountUp(
         state: SimulationState,
@@ -284,13 +284,13 @@ interface ScenarioCalculator {
     ): Int = 0
 
     /**
-     * 全てのサポートカードでヒントが発生する状態かどうかを返します。
-     * [io.github.mee1080.umasim.simulation2.SimulationState.allSupportHint] を通じて、[io.github.mee1080.umasim.simulation2.SimulationStateUpdater.selectTrainingHint] で使用されます。
-     * trueを返すと、そのトレーニングに配置されている全てのサポカからヒント（スキル等）を獲得できます。
+     * 返回是否处于全部支援卡都会发生提示的状态。
+     * 通过[io.github.mee1080.umasim.simulation2.SimulationState.allSupportHint]，在[io.github.mee1080.umasim.simulation2.SimulationStateUpdater.selectTrainingHint]中使用。
+     * 返回true时，可从配置在该训练中的全部支援卡获得提示（技能等）。
      *
-     * @param state 現在のシミュレーション状態
-     * @param position 対象のトレーニング
-     * @return 全員ヒント発生なら true
+     * @param state 当前的模拟状态
+     * @param position 对象训练
+     * @return 若全员发生提示则为 true
      */
     fun isAllSupportHint(
         state: SimulationState,
@@ -298,12 +298,12 @@ interface ScenarioCalculator {
     ): Boolean = false
 
     /**
-     * [isAllSupportHint] が true の場合に、ヒントを獲得できるメンバーかどうかを返します。
-     * デフォルトでは友人・グループ以外の全メンバー（ゲストを含む）が対象です。
+     * [isAllSupportHint]为true时，返回是否为可获得提示的成员。
+     * 默认以友人・团体以外的全部成员（包括嘉宾）为对象。
      *
-     * @param state 現在のシミュレーション状態
-     * @param member 対象のメンバー
-     * @return ヒント獲得対象なら true
+     * @param state 当前的模拟状态
+     * @param member 对象成员
+     * @return 若为提示获得对象则为 true
      */
     fun isAllSupportHintTarget(
         state: SimulationState,
@@ -311,25 +311,25 @@ interface ScenarioCalculator {
     ): Boolean = !member.outingType
 
     /**
-     * 失敗率低下のシナリオ補正値を返します。
-     * [io.github.mee1080.umasim.simulation2.ActionPredictor.calcTrainingFailureRate] で使用されます。
+     * 返回失败率降低的剧本修正值。
+     * 在[io.github.mee1080.umasim.simulation2.ActionPredictor.calcTrainingFailureRate]中使用。
      *
-     * @param state 現在のシミュレーション状態
-     * @return 失敗率を何パーセント軽減するか（例: 20 を返すと失敗率が 0.8 倍になる）
+     * @param state 当前的模拟状态
+     * @return 将失败率减轻百分之多少（例：返回 20 时，失败率变为 0.8 倍）
      */
     fun getFailureRateDown(
         state: SimulationState,
     ): Int = 0
 
     /**
-     * トレーニングごとの失敗率低下のシナリオ補正値を返します。
-     * [io.github.mee1080.umasim.simulation2.ActionPredictor.calcTrainingFailureRate] で使用されます。
-     * トレーニングの種類や参加メンバーによって補正値が変わる場合に使用します。デフォルトは [getFailureRateDown] の値。
+     * 返回每个训练的失败率降低的剧本修正值。
+     * 在[io.github.mee1080.umasim.simulation2.ActionPredictor.calcTrainingFailureRate]中使用。
+     * 当修正值因训练种类或参加成员而变化时使用。默认为 [getFailureRateDown] 的值。
      *
-     * @param state 現在のシミュレーション状態
-     * @param training 対象のトレーニング
-     * @param member トレーニングに参加するメンバー
-     * @return 失敗率を何パーセント軽減するか
+     * @param state 当前的模拟状态
+     * @param training 对象训练
+     * @param member 参加训练的成员
+     * @return 将失败率减轻百分之多少
      */
     fun getFailureRateDown(
         state: SimulationState,
@@ -338,70 +338,70 @@ interface ScenarioCalculator {
     ): Int = getFailureRateDown(state)
 
     /**
-     * 体力消費軽減のシナリオ補正値を返します。
-     * [io.github.mee1080.umasim.simulation2.Calculator.calcTrainingHp] で使用されます。
+     * 返回体力消耗减轻的剧本修正值。
+     * 在[io.github.mee1080.umasim.simulation2.Calculator.calcTrainingHp]中使用。
      *
-     * @param scenarioStatus 現在のシナリオステータス
-     * @return 消費体力を何パーセント軽減するか
+     * @param scenarioStatus 当前的剧本属性
+     * @return 将消耗体力减轻百分之多少
      */
     fun getHpCostDown(
         scenarioStatus: ScenarioStatus,
     ): Int = 0
 
     /**
-     * トレーニングごとの体力消費軽減のシナリオ補正値を返します。
-     * [io.github.mee1080.umasim.simulation2.Calculator.calcTrainingHp] で使用されます。
-     * トレーニングの種類や参加メンバーによって補正値が変わる場合に使用します。デフォルトは [getHpCostDown] の値。
+     * 返回每个训练的体力消耗减轻的剧本修正值。
+     * 在[io.github.mee1080.umasim.simulation2.Calculator.calcTrainingHp]中使用。
+     * 当修正值因训练种类或参加成员而变化时使用。默认为 [getHpCostDown] 的值。
      *
-     * @param info トレーニングの計算情報
-     * @return 消費体力を何パーセント軽減するか
+     * @param info 训练的计算信息
+     * @return 将消耗体力减轻百分之多少
      */
     fun getHpCostDown(
         info: CalcInfo,
     ): Int = info.scenarioStatus?.let { getHpCostDown(it) } ?: 0
 
     /**
-     * 追加で配置されるメンバー数を返します。
-     * [io.github.mee1080.umasim.simulation2.SimulationState.additionalMemberCount] を通じて、[io.github.mee1080.umasim.simulation2.SimulationStateUpdater.shuffleMember] で使用されます。
-     * 同一サポカを複数のトレーニングに同時に出現させたい場合などに使用します。
+     * 返回追加配置的成员数。
+     * 通过[io.github.mee1080.umasim.simulation2.SimulationState.additionalMemberCount]，在[io.github.mee1080.umasim.simulation2.SimulationStateUpdater.shuffleMember]中使用。
+     * 用于想让同一支援卡同时出现在多个训练中等情况。
      *
-     * @param state 現在のシミュレーション状態
-     * @return 追加配置する人数
+     * @param state 当前的模拟状态
+     * @return 追加配置的人数
      */
     fun getAdditionalMemberCount(
         state: SimulationState,
     ): Int = 0
 
     /**
-     * トレーニングによる絆上昇量のボーナス値を返します。
-     * [io.github.mee1080.umasim.simulation2.SimulationState.trainingRelationBonus] を通じて、[io.github.mee1080.umasim.simulation2.SimulationStateUpdater.applyStatusAction] で使用されます。
+     * 返回训练带来的羁绊提升量加成值。
+     * 通过[io.github.mee1080.umasim.simulation2.SimulationState.trainingRelationBonus]，在[io.github.mee1080.umasim.simulation2.SimulationStateUpdater.applyStatusAction]中使用。
      *
-     * @param state 現在のシミュレーション状態
-     * @return 絆上昇量の加算値
+     * @param state 当前的模拟状态
+     * @return 羁绊上升量的加算值
      */
     fun getTrainingRelationBonus(
         state: SimulationState,
     ): Int = 0
 
     /**
-     * ヒントアイコンが表示される最低人数（保証値）を返します。
-     * [io.github.mee1080.umasim.simulation2.SimulationState.forceHintCount] を通じて、[io.github.mee1080.umasim.simulation2.SimulationStateUpdater.shuffleMember] で使用されます。
+     * 返回显示提示图标的最少人数（保证值）。
+     * 通过[io.github.mee1080.umasim.simulation2.SimulationState.forceHintCount]，在[io.github.mee1080.umasim.simulation2.SimulationStateUpdater.shuffleMember]中使用。
      *
-     * @param state 現在のシミュレーション状態
-     * @return ヒント発生を保証するサポカ数
+     * @param state 当前的模拟状态
+     * @return 保证提示发生的支援卡数量
      */
     fun getForceHintCount(
         state: SimulationState,
     ): Int = 0
 
     /**
-     * シャッフルされたメンバーの配置を最終的に調整します。
-     * [io.github.mee1080.umasim.simulation2.SimulationStateUpdater.shuffleMember] の最後（付近）で呼び出されます。
-     * シナリオ固有のキャラクターを強制的に特定のトレーニングに配置したり、条件に基づいて配置を上書きするために使用します。
+     * 最终调整打乱后成员的配置。
+     * 在[io.github.mee1080.umasim.simulation2.SimulationStateUpdater.shuffleMember]的最后（附近）调用。
+     * 用于将剧本特有角色强制配置到特定训练，或根据条件覆写配置。
      *
-     * @param state 現在のシミュレーション状態
-     * @param member シャッフル後のメンバーリスト
-     * @return 調整後のメンバーリスト
+     * @param state 当前的模拟状态
+     * @param member 洗牌后的成员列表
+     * @return 调整后的成员列表
      */
     fun modifyShuffledMember(
         state: SimulationState,
@@ -410,10 +410,10 @@ interface ScenarioCalculator {
 }
 
 /**
- * 指定したトレーニングに編成サポカを1人ずつ追加で配置する
+ * 向指定的训练逐一追加配置编成支援卡
  *
- * 配置されていない編成サポカからランダムな順番に選び、足りなければ全編成サポカから選ぶ。
- * 配置が5人を超える場合はゲストを外す。
+ * 从未配置的编成支援卡中以随机顺序选取，不足时从全部编成支援卡中选取。
+ * 配置超过5人时移除客人。
  */
 fun addSupportToTrainings(
     memberList: List<MemberState>,

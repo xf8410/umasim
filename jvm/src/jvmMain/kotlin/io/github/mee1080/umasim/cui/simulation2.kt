@@ -166,7 +166,7 @@ fun doSimulation2(
     events: (SimulationState) -> SimulationEvents = { RandomEvents(it) },
     ignoreDefaultSupportHint: Boolean = true,
 ) {
-    // ヒントを無視する場合は、スキルを空にしてヒント発生時にステータス上昇のみとする
+    // 忽略提示时，将技能清空，提示发生时仅提升属性
     val baseSupport = if (ignoreDefaultSupportHint) {
         defaultSupport.map { it.copy(skills = emptyList()) }
     } else defaultSupport.toList()
@@ -191,7 +191,7 @@ fun doSimulation2(
                     selector = selector,
                 )
                 println("${card.id}\t\"${card.name}\"\t${card.talent}\t${evaluator.toSummaryString("\t")}\t$score")
-                // ヒストグラム
+                // 直方图
 //                evaluator.getStatusSum(evaluateSetting)
 //                    .map { it.roundToInt() }
 //                    .fold(mutableMapOf<Int, Int>()) { map, value ->
@@ -242,7 +242,7 @@ fun compareSelector(
                     selector = selector,
                 )
                 println("$index,\"$name\",0,${evaluator.toSummaryString()},$score")
-                // ヒストグラム
+                // 直方图
 //                evaluator.getStatusSum(evaluateSetting)
 //                    .map { it.roundToInt() }
 //                    .fold(mutableMapOf<Int, Int>()) { map, value ->

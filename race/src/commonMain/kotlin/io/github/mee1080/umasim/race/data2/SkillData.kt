@@ -632,13 +632,13 @@ data class Invoke(
             1 -> duration
 
             2 -> {
-                // 先頭から離されているとその距離が遠いほど（113転び114起き）
-                // min(0.8+戦闘からの距離 / 62.5m, 1.6)
+                // 与领先者拉开距离时，距离越远越～（113転び114起き）
+                // min(0.8+与战斗的距离 / 62.5m, 1.6)
                 duration * 1.6
             }
 
             3 -> {
-                // 残りの持久力
+                // 剩余的持久力
                 val sp = state.simulation.sp
                 duration * when {
                     sp < 2000 -> 1.0
@@ -653,19 +653,19 @@ data class Invoke(
             }
 
             4 -> {
-                // 効果中に追い抜くと3回まで効果と時間が増える
-                // 1回あたり+1
+                // 效果期间超越时，效果和时间最多增加3次
+                // 每次+1
                 duration + 2.0
             }
 
             5 -> {
-                // レース中盤に連続して競り合い続けた時間が長いほど（CHERRY☆スクランブル）
+                // 比赛中间阶段连续竞逐的时间越长越～（CHERRY☆スクランブル）
                 // <2：1.0、<4：2.0、<6：3.0、>=6：4.0
                 duration * 3.0
             }
 
             7 -> {
-                // 残りの持久力（ごろりん！？パワードライブ）
+                // 剩余的持久力（ごろりん！？パワードライブ）
                 val sp = state.simulation.sp
                 duration * when {
                     sp < 1500 -> 1.0
@@ -677,7 +677,7 @@ data class Invoke(
             }
 
             8 -> {
-                // 上り坂を上りきった回数（超常体験）
+                // 跑完上坡的次数（超常体験）
                 val track = state.setting.trackDetail
                 val finalCornerStart = track.corners.lastOrNull()?.start ?: Double.MAX_VALUE
                 val count = min(4, track.slopes.count { it.slope > 0 && it.end < finalCornerStart })
@@ -770,17 +770,17 @@ data class SkillEffect(
             1 -> value.toDouble()
 
             2 -> {
-                // 獲得したスキルの数に応じて効果が高まる（叡智/加護）
+                // 效果随获得的技能数量增加（叡智/加護）
                 value * min(1.2, 1 + 0.01 * state.setting.umaStatus.hasSkills.size)
             }
 
             3, 4, 5, 6, 7 -> {
-                // チームメンバーの〇〇合計が高いほど～（アオハル各種）
+                // 队伍成员的〇〇合计越高越～（アオハル各种）
                 value * 1.2
             }
 
             8, 9 -> {
-                // ランダム（あやしげな作戦）
+                // 随机（あやしげな作戦）
                 val random = Random.nextDouble()
                 value * when {
                     random < 0.6 -> 0.0
@@ -790,23 +790,23 @@ data class SkillEffect(
             }
 
             10 -> {
-                // 勝利の数だけ効果が高まる（一番星）
+                // 效果随胜利次数增加（一番星）
                 value * 1.2
             }
 
             11 -> {
-                // 終盤のコーナーで追い抜いた回数に応じて効果が増える（灯穂）
+                // 效果随终盘弯道超越次数增加（灯穂）
                 // 2回：1.1、3回：1.2、4回：1.25
                 value * 1.1
             }
 
             12 -> {
-                // ファンが多いほど効果が高まる（キミと勝ちたい
+                // 粉丝越多效果越强（キミと勝ちたい
                 value * 1.2
             }
 
             13 -> {
-                // 基礎能力の高さに応じて効果が高まる（限界の先へ）
+                // 效果随基础能力的高低而增强（限界の先へ）
                 val maxStatus = maxOf(
                     state.setting.umaStatus.speed,
                     state.setting.umaStatus.stamina,
@@ -824,7 +824,7 @@ data class SkillEffect(
             }
 
             14 -> {
-                // 能力を引き出すスキルの発動数に応じて（理運開かりて翔る）
+                // 根据引出能力的技能发动数（理運開かりて翔る）
                 val count = state.simulation.passiveTriggered
                 value * when {
                     count <= 2 -> 0.0
@@ -835,18 +835,18 @@ data class SkillEffect(
             }
 
             19 -> {
-                // 先頭から離れていると効果が増える（叙情、旅路の果てに）
+                // 与领先者拉开距离时效果增强（叙情、旅路の果てに）
                 value + 1000.0
             }
 
             20 -> {
-                // レース中盤に連続して競り合い続けた時間が長いほど（CHERRY☆スクランブル）
+                // 比赛中间阶段连续竞逐的时间越长越～（CHERRY☆スクランブル）
                 // <2：1.0、<4：2.0、<6：3.0、>=6：4.0
                 value * 3.0
             }
 
             22 -> {
-                // スピードの能力に応じて（夏空ハレーション）
+                // 根据速度能力（夏空ハレーション）
                 val status = state.setting.modifiedSpeed
                 value * when {
                     status < 1700 -> 0.0
@@ -858,7 +858,7 @@ data class SkillEffect(
             }
 
             23 -> {
-                // スピードの能力に応じて（眩耀のルクシオン）
+                // 根据速度能力（眩耀のルクシオン）
                 val status = state.setting.modifiedSpeed
                 value * when {
                     status < 1400 -> 1.0
@@ -868,53 +868,53 @@ data class SkillEffect(
             }
 
             24 -> {
-                // 海外適性Lvの合計が高いほど効果が高まる（最高峰の夢）
+                // 海外适应性Lv合计越高效果越强（最高峰の夢）
                 value * 1.2
             }
 
             25 -> {
-                // 終盤開始までに取ったリードの距離に応じて効果が増える（Billions of stars）
+                // 效果随终盘开始前取得的领先距离增加（Billions of stars）
                 // <10：1.0、<25：1.4、>=25：1.8
                 value * 1.8
             }
 
             26 -> {
-                // U.A.F.決勝大会の優勝数に応じて効果が高まる（爆熱のキラメキ！）
+                // 根据U.A.F.决赛大会的优胜数效果增强（爆熱のキラメキ！）
                 value * 1.2
             }
 
             27 -> {
-                // お料理Ptの合計が高いほど効果が高まる（私たちの走る道程）
+                // 料理Pt合计越高效果越强（私たちの走る道程）
                 value * 1.2
             }
 
             28 -> {
-                // 総研究Lvが高いほど効果が高まる（もう少しだけ、いい景色）
+                // 总研究Lv越高效果越强（もう少しだけ、いい景色）
                 value * 1.2
             }
 
             30 -> {
-                // 受け取ったラヴに応じて最大3倍まで効果が増える（Circulating Love♡）
+                // 根据收到的爱，效果最多增至3倍（Circulating Love♡）
                 value * 3.0
             }
 
             31 -> {
-                // 総発展Ptが高いほど効果が高まる（本能の懸け橋）
+                // 总发展Pt越高效果越强（本能の懸け橋）
                 value * 1.2
             }
 
             32 -> {
-                // 旅館ランクが伝説の宿なら効果が増える（保養が導く奇跡）
+                // 若旅馆等级为传说之宿则效果增加（保養が導く奇跡）
                 value * 1.2
             }
 
             34 -> {
-                // 先頭から離れているとすごく上げ続ける（運否、聖夜の星に賭ける）
+                // 与领先者拉开距离时持续大幅提升（運否、聖夜の星に賭ける）
                 value + 2000.0
             }
 
             35 -> {
-                // マイルレースならすごく上がり有馬記念のコースでファンが146,738人以上ならものすごく上がる（灰の光跡：シンデレラグレイ）
+                // 若为英里比赛则大幅提升，若在有馬記念赛道且粉丝在146,738人以上则极大幅提升（灰の光跡：シンデレラグレイ）
                 when {
                     state.setting.trackDetail.distanceType == 2 -> value + 1000.0
                     state.setting.trackDetail.distance == 2500 && state.setting.track.location == 10005 -> value + 2000.0
@@ -923,27 +923,27 @@ data class SkillEffect(
             }
 
             36 -> {
-                // 中距離なら短い間とてつもなく前に出る（Peerless Heroine）
+                // 若为中距离则短时间内极大幅向前冲出（Peerless Heroine）
                 if (state.setting.trackDetail.distanceType == 3) 6500.0 else value.toDouble()
             }
 
             37 -> {
-                // チームランクがS以上なら効果が増える（情熱と挑戦の先の栄光）
+                // 若队伍评级为S以上则效果增强（情熱と挑戦の先の栄光）
                 value * 1.2
             }
 
             40 -> {
-                // 総盛り上がりPtが高いほど効果が増える（極上の感謝を！）
+                // 总热闹Pt越高效果越强（極上の感謝を！）
                 value * 1.2
             }
 
             41 -> {
-                // 合計演目Lvが30以上なら効果が増える（名にし負う夢）
+                // 合计演目Lv在30以上则效果增加（名にし負う夢）
                 value * 1.2
             }
 
             42 -> {
-                // マイルか中距離なら効果が増える（灰雪の冠）
+                // 若为英里或中距离则效果增强（灰雪の冠）
                 when {
                     state.setting.trackDetail.distanceType == 2 || state.setting.trackDetail.distanceType == 3 -> value + 500.0
                     else -> value.toDouble()
@@ -952,23 +952,23 @@ data class SkillEffect(
 
             else -> value.toDouble()
         }
-        // FIXME 最速発動で近似しているが、本来はスキル効果中に計算が必要
+        // FIXME 以最快发动近似，但本来需要在技能效果期间计算
         return when (additional) {
             0 -> specialValue
 
             1 -> {
-                // 効果中に追い抜くと3回まで効果と時間が増える
-                // 1回あたり+1
+                // 效果期间超越时，效果和时间最多增加3次
+                // 每次+1
                 specialValue * 2.0
             }
 
             2 -> {
-                // スキル発動（最大3回）
+                // 技能发动（最多3次）
                 specialValue * 2.0
             }
 
             3 -> {
-                // スキル発動（最大2回）
+                // 技能发动（最多2次）
                 specialValue * 1.0
             }
 

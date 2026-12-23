@@ -136,7 +136,7 @@ class MechaActionSelector(private val options: List<Option>) :
         val tuningTemplate = mapOf(
             // 初回
             2 to listOf(
-//                // 緑3(スピ1パワ2)→青2(スタ1根性1)→赤1(賢さ1)→青3(根性2)
+//                // 绿3(速度1力量2)→蓝2(耐力1根性1)→红1(智力1)→蓝3(根性2)
 //                buildList {
 //                    add(MechaChipType.LEG to 0)
 //                    add(MechaChipType.LEG to 1)
@@ -146,7 +146,7 @@ class MechaActionSelector(private val options: List<Option>) :
 //                    add(MechaChipType.HEAD to 0)
 //                    add(MechaChipType.BODY to 1)
 //                }
-                // 緑3(スピ1パワ2)→赤3(ヒント3)→青1(根性1)
+                // 绿3(速度1力量2)→红3(技能提示3)→蓝1(根性1)
                 buildList {
                     add(MechaChipType.LEG to 0)
                     add(MechaChipType.LEG to 1)
@@ -158,9 +158,9 @@ class MechaActionSelector(private val options: List<Option>) :
                 }
             ),
 
-            // クラシック前半
+            // 经典期前半
             24 to listOf(
-                // 赤9(賢さ4ヒント5)→青3(スタ1根性2)→緑1(パワ1)
+                // 红9(智力4技能提示5)→蓝3(耐力1根性2)→绿1(力量1)
                 buildList {
                     repeat(4) { add(MechaChipType.HEAD to 0) }
                     repeat(5) { add(MechaChipType.HEAD to 1) }
@@ -171,9 +171,9 @@ class MechaActionSelector(private val options: List<Option>) :
                 }
             ),
 
-            // クラシック後半
+            // 经典级后半
             36 to listOf(
-                // 赤15→青3(スタ1根性2)→緑1(パワ1)
+                // 红15→蓝3(耐力1根性2)→绿1(力量1)
                 buildList {
                     repeat(5) { add(MechaChipType.HEAD to 0) }
                     repeat(5) { add(MechaChipType.HEAD to 1) }
@@ -185,10 +185,10 @@ class MechaActionSelector(private val options: List<Option>) :
                 }
             ),
 
-            // シニア前半
+            // 资深级前半
             48 to listOf(
                 buildList {
-                    // 赤15→青9(スタ4根性5)→緑1(パワ1)
+                    // 红15→蓝9(耐力4根性5)→绿1(力量1)
                     repeat(5) { add(MechaChipType.HEAD to 0) }
                     repeat(5) { add(MechaChipType.HEAD to 1) }
                     repeat(5) { add(MechaChipType.HEAD to 2) }
@@ -198,10 +198,10 @@ class MechaActionSelector(private val options: List<Option>) :
                 }
             ),
 
-            // シニア後半
+            // 资深级后半
             60 to listOf(
                 buildList {
-                    // 緑15→赤12(賢さ2ヒント5得意率5)→青4(友情4)
+                    // 绿15→红12(智力2技能提示5得意率5)→蓝4(友情4)
                     repeat(5) { add(MechaChipType.LEG to 0) }
                     repeat(5) { add(MechaChipType.LEG to 1) }
                     repeat(5) { add(MechaChipType.LEG to 2) }
@@ -212,10 +212,10 @@ class MechaActionSelector(private val options: List<Option>) :
                 }
             ),
 
-            // ファイナルズ
+            // 决赛
             72 to listOf(
                 buildList {
-                    // ファイナルズ：緑15→青15→赤7(得意率5ヒント2)
+                    // 决赛：绿15→青15→红7(得意率5提示2)
                     repeat(5) { add(MechaChipType.LEG to 0) }
                     repeat(5) { add(MechaChipType.LEG to 1) }
                     repeat(5) { add(MechaChipType.LEG to 2) }
@@ -273,7 +273,7 @@ class MechaActionSelector(private val options: List<Option>) :
     }
 
     override fun calcExpectedScores(context: Context): Double {
-        // 期待値は計算が複雑になるため使用しない
+        // 由于期望值计算复杂而不使用
         return 0.0
     }
 
@@ -302,7 +302,7 @@ class MechaActionSelector(private val options: List<Option>) :
     }
 
     private fun calcOverdriveScore(context: Context): Double {
-        // トレーニング以外を行いたいターンは発動しない
+        // 想进行训练以外行动的回合不发动
         if (context.maxAction?.first !is Training) return 0.0
         return if (isOverdriveAvailableTurn(context)) 10000000.0 else 0.0
     }
@@ -311,14 +311,14 @@ class MechaActionSelector(private val options: List<Option>) :
         val mechaStatus = context.state.mechaStatus ?: return false
         val turn = context.state.turn
         return when {
-            // 2ターン目までは初期ODゲージ上昇×2の場合のみ発動
+            // 到第2回合为止，仅在初始OD槽上升×2时发动
             turn <= 2 -> mechaStatus.overdriveGauge == 6
 
-            // シニア最終盤は発動（スーパーオーバードライブ前提）
+            // 资深级最终阶段发动（以スーパーオーバードライブ为前提）
             turn >= 71 -> true
 
-            // 次回チューニング直後にODゲージMAXになるよう調整
-            // （発動して残りターン＜必要ゲージになるなら発動しない）
+            // 调整为下次调音后立即OD量表MAX
+            // （若发动后剩余回合＜必要量表则不发动）
             turn >= 13 && (12 - (turn - 1) % 12) < 9 - mechaStatus.overdriveGauge -> false
 
             else -> {
@@ -361,7 +361,7 @@ class MechaActionSelector(private val options: List<Option>) :
         val mechaStatus = context.state.mechaStatus ?: return 0.0
         return calcBaseScore(context, action, 0.0) + when (action) {
             is Training -> {
-                // OD+多人数なら実行
+                // OD+多人数则执行
                 if (action.failureRate >= 10) 0.0 else {
                     val relationCount = action.support.count { it.relation < it.card.requiredRelation }
                     val overdriveBonus = if (isOverdriveAvailableTurn(context)) mechaStatus.overdriveGauge else 0
@@ -373,7 +373,7 @@ class MechaActionSelector(private val options: List<Option>) :
             }
 
             is Race -> {
-                // 連続出走以外はできるだけ出走する
+                // 除连续出赛外尽量出赛
                 if (DEBUG) println("  MechaJunior ${action.toShortString()} continuousRace ${context.state.continuousRace}")
                 if (context.state.continuousRace) -100000.0 else 100000.0
             }

@@ -70,14 +70,14 @@ class MujintoFacility(
     }
 
     /**
-     * 島合宿でトレ効果を反映するかどうか
+     * 岛合宿中是否反映训练效果
      */
     private fun applyInCamp(trainingType: StatusType): Boolean {
         return type == trainingType || type == StatusType.FRIEND
     }
 
     /**
-     * 島トレのステータスボーナス
+     * 岛训练的属性奖励
      */
     val islandTrainingBonus = Status(
         calcIslandTrainingBonus(StatusType.SPEED),
@@ -101,7 +101,7 @@ class MujintoFacility(
     }
 
     /**
-     * 島トレのトレ効果
+     * 岛训练的训练效果
      */
     fun islandTrainingEffect(targetType: StatusType, friendCount: Int): Int {
         return if (type == StatusType.FRIEND || upInTraining(type, targetType)) {
@@ -124,14 +124,14 @@ class MujintoFacility(
     }
 
     /**
-     * 通常時の得意率アップ
+     * 通常时的得意率提升
      */
     fun specialityRate(cardType: StatusType): Int {
         return if (type == cardType) specialityRateValue else 0
     }
 
     /**
-     * 合宿時の得意率アップ
+     * 合宿时的得意率提升
      */
     fun campSpecialityRate(cardType: StatusType): Int {
         return if (type == cardType) campSpecialityRateValue else 0
@@ -158,14 +158,14 @@ class MujintoFacility(
     }
 
     /**
-     * 島合宿のトレーニング効果
+     * 岛合宿的训练效果
      */
     fun campTrainingEffect(targetType: StatusType): Int {
         return if (applyInCamp(targetType)) campTrainingEffectValue else 0
     }
 
     /**
-     * 通常時のヒント発生率
+     * 通常时的技能提示发生率
      */
     val hintUp = if (type == StatusType.FRIEND) when (level) {
         3 -> 200
@@ -182,7 +182,7 @@ class MujintoFacility(
     }
 
     /**
-     * 島合宿のヒント発生率
+     * 岛合宿的技能提示发生率
      */
     fun campHintUp(targetType: StatusType): Int {
         return if (applyInCamp(targetType)) campHintUpValue else 0
@@ -191,19 +191,19 @@ class MujintoFacility(
     private val campHintAllValue = jukuren && level == 5
 
     /**
-     * 島合宿で発生している全ヒントイベントの効果が発動
+     * 岛合宿中发生的所有技能提示事件效果发动
      */
     fun campHintAll(targetType: StatusType): Boolean {
         return campHintAllValue && applyInCamp(targetType)
     }
 
     /**
-     * 友情数によるトレーニング効果
+     * 根据友情数的训练效果
      */
     val trainingEffectByFriend = if (type == StatusType.FRIEND) 5 else 0
 
     /**
-     * サポカ出現率
+     * 支援卡出现率
      */
     val positionRateUp = if (type == StatusType.FRIEND) when (level) {
         3 -> 20

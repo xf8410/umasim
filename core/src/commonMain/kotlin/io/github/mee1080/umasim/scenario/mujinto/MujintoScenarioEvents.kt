@@ -25,13 +25,13 @@ class MujintoScenarioEvents : BaseScenarioEvents() {
             // 評価会/建設計画
             2, 12, 24, 36, 48, 60 -> base.selectPlan(base.turn / 12, selector)
 
-            // クラシック夏合宿後の施設獲得
+            // 经典级夏季集训后的设施获得
             40 -> base.updateMujintoStatus { upgradeFacilityAfterCamp() }
 
-            // シニア後半の島トレ券獲得
+            // 资深级后半获得海岛训练券
             64 -> base.updateMujintoStatus { copy(islandTrainingTicket = islandTrainingTicket + 2) }
 
-            // シナリオ金スキル（タッカー固定）
+            // 剧本金技能（タッカー固定）
             65 -> base.addStatus(Status(skillHint = mapOf("アガッてきた！" to 1)))
 
             else -> base

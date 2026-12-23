@@ -107,7 +107,7 @@ class CookScenarioEvents : CommonScenarioEvents() {
 
     override fun afterSimulation(state: SimulationState): SimulationState {
         val base = super.afterSimulation(state)
-        // 全て大満足/超満足前提
+        // 以全部大满足/超满足为前提
         return base.addStatus(Status(60, 60, 60, 60, 60, 150, skillHint = mapOf("私たちの走る道程" to 1)))
     }
 }

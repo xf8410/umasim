@@ -90,7 +90,7 @@ suspend fun SimulationState.updateOutingStep(selector: ActionSelector): Simulati
 }
 
 fun SimulationState.shuffleMember(): SimulationState {
-    // 各トレーニングの配置数が5以下になるよう調整
+    // 调整为各训练的配置数不超过5
     var newMember: List<MemberState>
     var supportPosition: Map<StatusType, MutableList<MemberState>>
     do {
@@ -183,13 +183,13 @@ fun SimulationState.addAllStatus(
 private fun MemberState.onTurnChange(turn: Int, state: SimulationState): MemberState {
     val scenarioState = when (scenarioState) {
         is AoharuMemberState -> scenarioState.copy(
-            // アオハルアイコン表示
+            // 青春图标显示
             aoharuIcon = turn >= 3 && Random.nextDouble() < 0.4
         )
 
         else -> scenarioState
     }
-    // ヒントアイコン表示、情熱ゾーン減少
+    // 提示图标显示、热情区域减少
     val supportState = supportState?.copy(
         hintIcon = !outingType && (
                 state.forceHint || (!scenarioState.hintBlocked && card.checkHint(state.hintFrequencyUp(this)))
@@ -205,13 +205,13 @@ private fun MemberState.onTurnChange(turn: Int, state: SimulationState): MemberS
 }
 
 private fun MemberState.selectPosition(turn: Int, state: SimulationState): MemberState {
-    // シナリオ友人不在判定
+    // 剧本友人不在判定
     if (state.scenario == Scenario.LARC && turn < 3 && charaName == "佐岳メイ") return this
     if (state.scenario == Scenario.MUJINTO && turn < 3 && charaName == "タッカーブライン") return this
     if (state.scenario == Scenario.ONSEN && turn < 3 && charaName == "保科健子") return this
     if (state.scenario == Scenario.SHUNTAISAI && turn < 3 && charaName == "吾妻") return this
 
-    // 各トレーニングに配置
+    // 配置到各训练
     var position: StatusType
     var secondPosition: StatusType
     do {
@@ -313,7 +313,7 @@ suspend fun SimulationState.applyStatusAction(
     // Action結果反映
     val newState = when (action) {
         is Training -> {
-            // 駿大祭の演目稽古はトレーニングLvアップの回数に含まない
+            // 駿大祭的演目练习不计入训练Lv提升次数
             val levelUpCount = result.success && !isLevelUpTurn && shuntaisaiStatus?.isPractice(action.type) != true
             val newTraining = if (levelUpCount) training.map {
                 if (action.type == it.type) {
@@ -353,7 +353,7 @@ suspend fun SimulationState.applyStatusAction(
             addStatus(result.status)
         }
     }
-    // シナリオ別結果反映
+    // 按剧本反映结果
     return newState.applyScenarioActionParam(action, result, selector)
 }
 
@@ -372,7 +372,7 @@ private fun MemberState.applyTraining(
         else -> scenarioState
     }
     val relationUp = getTrainingRelation(charmValue, relationBonus, hint)
-    // 20%で情熱突入と仮定
+    // 假设以20%进入热情状态
     val startPassion =
         supportState != null && (supportState.passionTurn > 0 || (supportState.outingEnabled && Random.nextDouble() < 0.2))
     return copy(scenarioState = scenarioState)
@@ -440,15 +440,15 @@ private fun AoharuMemberState.applyTraining(action: Training, chara: Chara): Aoh
     var status = status
     var maxStatus = maxStatus
     if (aoharuBurn) {
-        // 爆発時はメンバーのタイプに応じて最大値と現在値が上昇
+        // 爆发时根据成员类型最大值和当前值上升
         val burnStatus = Store.Aoharu.getBurnTeam(member.type).getStatus(chara)
         maxStatus += burnStatus
         status += burnStatus
     } else {
-        // アオハル特訓時はトレーニングタイプに応じて現在値が上昇
+        // 青春特训时根据训练类型当前值上升
         status += Store.Aoharu.getTrainingTeam(action.type, action.level).getRandomStatus(chara)
     }
-    // 最大値を反映
+    // 反映最大值
     status = status.adjustRange(maxStatus)
     return copy(
         status = status,
@@ -472,7 +472,7 @@ private fun SimulationState.selectTrainingHint(
 ): Pair<Status, List<MemberState>> {
     val hintCountUp = hintCountUp(position, support)
     return if (allSupportHint(position)) {
-        // ステータス上昇はCalculatorで計算済み
+        // 属性提升已由Calculator计算完毕
         val hintSupportList = support.filter { isAllSupportHintTarget(it) }
         hintSupportList.map { hintSupport ->
             val hintSkills = hintSupport.card.skills.filter { !status.skillHint.containsKey(it) }
@@ -515,7 +515,7 @@ private fun SimulationState.selectAoharuTrainingHint(support: List<MemberState>)
     if (scenario != Scenario.AOHARU) return Status()
     val aoharuList = support.filter { it.scenarioState is AoharuMemberState && it.scenarioState.aoharuIcon }
     if (aoharuList.isEmpty()) return Status()
-    // アオハル爆発スキルは未実装
+    // 青春爆发技能未实现
     // val burnList = aoharuList.filter { it.aoharuBurn }
     if (Random.nextInt(100) >= 15) return Status()
     val skillList = aoharuList.filter { it.scenarioState is AoharuMemberState && !it.scenarioState.aoharuBurn }
@@ -527,8 +527,8 @@ private fun SimulationState.selectAoharuTrainingHint(support: List<MemberState>)
 }
 
 /**
- * トレーニング後汎用イベント
- * 20%の確率で体力+5
+ * 训练后通用事件
+ * 以20%概率体力+5
  */
 private fun SimulationState.applyAfterTrainingEvent(action: Training): SimulationState {
     return if (Random.nextDouble() > 0.2) this else addStatus(Status(hp = 5))
@@ -680,12 +680,12 @@ fun SimulationState.applyLive(selector: ActionSelector): SimulationState {
         else -> 650
     }
     val statusUp = when (special) {
-        // グランドライブ（特別）
+        // Grand Live（特别）
         specialSongs[2].name -> Status(
             speed = 15, stamina = 15, power = 15, guts = 15, wisdom = 15,
             skillPt = skillPtUp, fanCount = 9000,
         )
-        // グランドライブ（通常）
+        // Grand Live（通常）
         specialSongs[1].name -> if (songCount >= 3) Status(
             speed = 12, stamina = 12, power = 12, guts = 12, wisdom = 12,
             skillPt = skillPtUp, fanCount = 2000,
@@ -693,7 +693,7 @@ fun SimulationState.applyLive(selector: ActionSelector): SimulationState {
             speed = 5, stamina = 5, power = 5, guts = 5, wisdom = 5,
             skillPt = skillPtUp, fanCount = 200,
         )
-        // 告知ライブ
+        // 告知Live
         else -> Status(
             performance = Performance(10, 10, 10, 10, 10),
         ) + if (songCount >= 3) Status(
@@ -760,7 +760,7 @@ private fun SimulationState.applyGmAction(action: GmActionParam): SimulationStat
                 )
                 oldMember.copy(supportState = newSupportState)
             }
-            // 色選択は未実装
+            // 颜色选择未实现
             val founder = Founder.entries.random()
             addStatus = when (founder) {
                 Founder.Red -> Status(skillPt = 9)
@@ -859,9 +859,9 @@ private fun SimulationState.applyLArcAction(action: Action, lArcAction: LArcActi
             }
         } else if (action is Race) {
             val points = when {
-                // 海外では6着以降
+                // 海外为6名以后
                 turn == 41 || turn == 43 || turn == 65 || turn == 67 -> null
-                // 国内では2～4着
+                // 国内为2～4名
                 action.grade == RaceGrade.G1 -> arrayOf(700, 450, 300)
                 action.grade == RaceGrade.G2 -> arrayOf(450, 300, 200)
                 action.grade == RaceGrade.G3 -> arrayOf(300, 200, 100)
@@ -937,7 +937,7 @@ private fun MemberState.startPassion(): MemberState {
     val supportState = supportState ?: return this
     if (card.type != StatusType.GROUP) return this
     return if (supportState.passion) {
-        // 情熱ゾーン中に踏むと20%の確率で1ターン延長と仮定
+        // 假设在热情区域中踩到时有20%概率延长1回合
         if (supportState.passionTurn < 6 && Random.nextDouble() < 0.2) {
             copy(supportState = supportState.copy(passionTurn = supportState.passionTurn + 1))
         } else this

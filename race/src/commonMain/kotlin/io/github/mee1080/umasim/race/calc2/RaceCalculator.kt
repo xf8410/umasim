@@ -227,13 +227,13 @@ private fun RaceState.updateFrame(): Boolean {
         fullSpurtCurrentSpeed = simulation.fullSpurtCurrentSpeed,
         paceMakerFrame = paceMaker?.simulation?.frames?.lastOrNull(),
     )
-    // 1秒おき判定
+    // 每1秒判定
     val changeSecond = simulation.frameElapsed % framePerSecond == framePerSecond - 1
     val currentSection = currentSection
 
-    // 下り坂モードに入るか・終わるかどうかの判定
+    // 判定是否进入或结束下坡模式
     if (isInSlopeDown() && !setting.fixRandom) {
-        // 1秒置きなので、このフレームは整数秒を含むかどうかのチェック
+        // 由于是每隔1秒，检查这一帧是否包含整数秒
         if (changeSecond) {
             if (simulation.downSlopeModeStart == null) {
                 if (Random.nextDouble() < setting.modifiedWisdom * 0.0004) {
@@ -249,9 +249,9 @@ private fun RaceState.updateFrame(): Boolean {
         simulation.downSlopeModeStart = null
     }
 
-    // 掛かり処理
+    // 挂起处理
     if (simulation.isInTemptation) {
-        // 掛かり終了判定
+        // 挂起结束判定
         val temptationDuration =
             (simulation.frameElapsed - simulation.temptationModeStart!!) * secondPerFrame
         val prevTemptationDuration =
@@ -271,7 +271,7 @@ private fun RaceState.updateFrame(): Boolean {
 
     val triggeredDebuffs = mutableListOf<DebuffType>()
 
-    // 掛かり開始
+    // 挂起开始
     if (simulation.temptationSection > 0 && currentSection == simulation.temptationSection) {
         simulation.temptationModeStart = simulation.frameElapsed
         simulation.temptationSection = -1
@@ -285,14 +285,14 @@ private fun RaceState.updateFrame(): Boolean {
         }
     }
 
-    // ポジションキープ
+    // 保持位置
     if (currentSection <= 10) {
         applyPositionKeep()
     } else if (currentSection == 11) {
         simulation.positionKeepState = PositionKeepState.NONE
     }
 
-    // デバフ判定
+    // 减益判定
     val debuffs = simulation.debuffTriggers.filter { it.first <= simulation.startPosition }
     debuffs.forEach { (pos, type) ->
         if (simulation.currentTime >= 5.0) {
@@ -302,20 +302,20 @@ private fun RaceState.updateFrame(): Boolean {
         simulation.debuffTriggers.remove(pos to type)
     }
 
-    // 位置取り争い
+    // 位置争夺
     if (simulation.leadCompetitionStart == null && setting.basicRunningStyle == Style.NIGE && simulation.position >= system.leadCompetitionPosition) {
         simulation.leadCompetitionStart = simulation.frameElapsed
     }
 
-    // 追い比べ
+    // 追比
     if (simulation.competeFight) {
-        // HP5%以下で終了
+        // HP在5%以下时结束
         if (simulation.sp <= 0.05 * setting.spMax) {
             simulation.competeFight = false
             simulation.competeFightEnd = simulation.frameElapsed
         }
     } else {
-        // 最終直線でHP15%以上で発動可能、1秒ごとに一定確率で発動するよう近似
+        // 最终直线上HP15%以上可发动，近似为每1秒以一定概率发动
         if (changeSecond && simulation.frameElapsed >= framePerSecond * 2 - 1 && isInFinalStraight() && simulation.sp >= 0.15 * setting.spMax && Random.nextDouble() < system.competeFightRate) {
             simulation.competeFight = true
             simulation.competeFightStart = simulation.frameElapsed
@@ -323,10 +323,10 @@ private fun RaceState.updateFrame(): Boolean {
     }
 
     if (currentSection in 11..15) {
-        // 位置取り調整/持久力温存
+        // 位置调整/保存耐力
         if (simulation.frameElapsed >= simulation.positionCompetitionNextFrame) {
             if (simulation.positionCompetition) {
-                // 位置取り調整終了後は2秒のクールタイム
+                // 位置调整结束后有2秒冷却时间
                 simulation.positionCompetition = false
                 simulation.positionCompetitionNextFrame = simulation.frameElapsed + framePerSecond * 2
             } else if (!simulation.staminaKeep) {
@@ -334,20 +334,20 @@ private fun RaceState.updateFrame(): Boolean {
             }
         }
 
-        // リード確保
+        // 确保领先
         if (simulation.frameElapsed >= simulation.secureLeadNextFrame) {
             if (simulation.secureLead) {
-                // リード確保終了後は2秒のクールタイム
+                // 确保领先结束后有2秒冷却时间
                 simulation.secureLead = false
                 simulation.secureLeadNextFrame = simulation.frameElapsed + framePerSecond * 2
             } else if (setting.runningStyle != Style.OI) {
                 if (Random.nextDouble() < system.secureLeadRate) {
-                    // リード確保発生時は2秒後に終了
+                    // 确保领先发生时在2秒后结束
                     simulation.secureLead = true
                     simulation.secureLeadNextFrame = simulation.frameElapsed + framePerSecond * 2
                     simulation.sp -= setting.secureLeadStamina
                 } else {
-                    // 非発生時は2秒後に再判定
+                    // 未发生时2秒后重新判定
                     simulation.secureLeadNextFrame = simulation.frameElapsed + framePerSecond * 2
                 }
             }
@@ -361,14 +361,14 @@ private fun RaceState.updateFrame(): Boolean {
         simulation.secureLead = false
     }
 
-    // スタミナ勝負
+    // 耐力较量
     if (setting.courseLength > 2100 && !simulation.staminaLimitBreak) {
         if (simulation.currentSpeed >= setting.maxSpurtSpeed) {
             simulation.staminaLimitBreak = true
         }
     }
 
-    // 全開スパート
+    // 全速冲刺
     if (!simulation.fullSpurt && setting.umaStatus.speed > 2000 && simulation.currentSpeed >= setting.maxSpurtSpeed) {
         simulation.fullSpurt = true
         simulation.invokedSkills.forEach {
@@ -396,9 +396,9 @@ private fun RaceState.updateFrame(): Boolean {
         simulation.startTime = simulation.frameElapsed * secondPerFrame - excessTime
     }
 
-    // 終盤入り
+    // 进入终盘
     if (currentPhase == 1 && getPhase(simulation.position) == 2) {
-        // ラストスパート計算
+        // 最后冲刺计算
         simulation.spurtParameters = calcSpurtParameter()
 
         // 脚色十分
@@ -409,7 +409,7 @@ private fun RaceState.updateFrame(): Boolean {
         return true
     }
 
-    // スキル条件近似
+    // 技能条件近似
     if (changeSecond) {
         approximateConditions.forEach { entry ->
             simulation.specialState[entry.key] = entry.value.update(this, simulation.specialState[entry.key] ?: 0)
@@ -429,7 +429,7 @@ private fun RaceState.updateFrame(): Boolean {
     }
     simulation.operatingSkills.removeAll(endedSkills)
 
-    // レーン移動
+    // 变道
     applyMoveLane()
 
     frame = frame.copy(
@@ -459,7 +459,7 @@ private fun RaceState.move(elapsedTime: Double) {
             moveLength / it.length / 4 * 2 * PI * simulation.currentLane
         } ?: 0.0
 
-        // 移動距離及び耐力消耗を算出
+        // 计算移动距离及耐力消耗
         simulation.position += moveLength - cornerLoss
         simulation.sp -= calcConsumePerSecond() * elapsedTime
 
@@ -479,12 +479,12 @@ private fun RaceState.updateSelfSpeed(elapsedTime: Double) {
     }
     newSpeed = max(min(newSpeed, maxSpeed), vMin)
 
-    // TODO ブロック
-    // newSpeed = 前のウマ娘の0.988倍(0m)～1.0倍(2m)
+    // TODO 区块
+    // newSpeed = 前方赛马娘的0.988倍(0m)～1.0倍(2m)
 
     newSpeed -= simulation.speedDebuff
     val speedModification = simulation.operatingSkills.sumOf {
-        // 減速スキルの現在速度低下分
+        // 减速技能的当前速度降低部分
         it.currentSpeed
     }
     simulation.speedDebuff = speedModification
@@ -525,7 +525,7 @@ fun RaceState.calcSpurtParameter(): SpurtParameters {
             spDiff = simulation.spurtParameters?.spDiff ?: (simulation.sp - totalConsume),
         )
     }
-    // SPが足りない場合の処理
+    // SP不足时的处理
     val totalConsumeV3 = calcRequiredSp(setting.v3)
     val excessSp = simulation.sp - totalConsumeV3
     if (excessSp < 0) {
@@ -621,13 +621,13 @@ fun RaceState.applyPositionCompetition() {
             simulation.staminaKeep = false
         }
         if (Random.nextDouble() < system.positionCompetitionRate) {
-            // 2秒間位置取り調整
+            // 2秒间站位调整
             simulation.positionCompetition = true
             simulation.positionCompetitionNextFrame = simulation.frameElapsed + framePerSecond * 2
             simulation.sp -= setting.positionCompetitionStamina
             simulation.positionCompetitionCount++
         } else {
-            // 2秒後に再判定
+            // 2秒后重新判定
             simulation.positionCompetition = false
             simulation.positionCompetitionNextFrame = simulation.frameElapsed + framePerSecond * 2
         }
@@ -639,26 +639,26 @@ fun RaceState.applyMoveLane() {
 
     val currentLane = simulation.currentLane
 
-    // 最終コーナー/最終直線での目標レーン計算
+    // 最终弯道/最终直线的目标赛道计算
     if (simulation.extraMoveLane < 0.0 && isAfterFinalCornerOrInFinalStraight) {
         simulation.extraMoveLane =
             min(currentLane / 0.1, setting.trackDetail.maxLaneDistance) * 0.5 + Random.nextDouble(0.1)
     }
 
-    // 固定モード（危険回避）
+    // 固定模式（危险回避）
     val fixLane = simulation.operatingSkills.any { it.fixLane }
 
-    // 追い抜きモード
+    // 超越模式
     val overtake = (simulation.specialState["overtake"] ?: 0) > 0
 
-    // 横ブロック
+    // 横向阻挡
     val sideBlocked = (simulation.specialState["blocked_side"] ?: 0) > 0
 
-    // 目標レーン計算
+    // 目标赛道计算
     simulation.targetLane = when {
         fixLane -> 9.5 * horseLane
 
-        // 追い抜きモードの場合、内側から1人分外側扱いとする
+        // 超越模式时，视为从内侧起向外1人的位置
         overtake -> maxOf(simulation.targetLane, horseLane, simulation.extraMoveLane)
 
         simulation.sp <= 0.0 -> currentLane
@@ -674,7 +674,7 @@ fun RaceState.applyMoveLane() {
         val targetSpeed = if (simulation.position < setting.trackDetail.moveLanePoint) {
             setting.baseLaneChangeTargetSpeed * (1 + currentLane / setting.trackDetail.maxLaneDistance * 0.05)
         } else setting.baseLaneChangeTargetSpeed
-        // 終盤の順位係数は無視
+        // 忽略终盘的名次系数
 
         simulation.laneChangeSpeed = min(simulation.laneChangeSpeed + laneChangeAccelerationPerFrame, targetSpeed)
 
@@ -714,7 +714,7 @@ fun RaceState.applyPositionKeep() {
             val paceMaker = paceMaker ?: return
             val behind = paceMaker.simulation.startPosition - simulation.startPosition
             val myStyle = setting.basicRunningStyle
-            // 自身が先頭の場合、逃げ先行は常に、差し追込は中盤以降なら、自身がペースメーカーになる
+            // 自身为领先时，逃马与先行总是如此，差行与追马在中盘以后时，自身成为领跑者
             val paceMakerIsSelf = behind <= 0 && (myStyle <= Style.SEN || currentPhase >= 1)
             val paceMakerStyle = paceMaker.setting.basicRunningStyle
             when (simulation.positionKeepState) {

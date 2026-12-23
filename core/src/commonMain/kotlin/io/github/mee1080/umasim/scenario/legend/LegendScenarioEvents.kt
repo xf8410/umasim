@@ -62,26 +62,26 @@ class LegendScenarioEvents(
             24 -> base.getBuff(selector)
                 .dreamFest(25, 30, 125, true)
 
-            // C1以降レース後: イベント（単純化のためC1前固定）
+            // C1以后比赛后: 事件（为简化，固定为C1前）
             25 -> base.addStatus(Status(speed = 20, skillPt = 20))
 
             // 心得獲得
             30 -> base.getBuff(selector)
 
-            // C6後: 心得/導き獲得、全トレーニングLv+1
+            // C6后: 获得心得/指引、全训练Lv+1
             36 -> base.getBuff(selector).getMastery().allTrainingLevelUp()
 
             // 心得獲得
             42 -> base.getBuff(selector)
 
-            // C10後: イベント
+            // C10后: 事件
             44 -> base.addAllStatus(status = 5, skillPt = 50)
 
             // C12後: Dream Fest Pride
             48 -> base.getBuff(selector)
                 .dreamFest(35, 45, 210, true, skill = "時代を変える者")
 
-            // S2後: イベント
+            // S2后：事件
             52 -> base.addAllStatus(status = 10, skillPt = 100)
 
             // 心得獲得
@@ -89,10 +89,10 @@ class LegendScenarioEvents(
             60 -> base.getBuff(selector)
             66 -> base.getBuff(selector).deleteBuff(selector)
 
-            // S10後: 金スキル（単純化のため機先の勝負固定）
+            // S10后：金技能（为简化固定为機先の勝負）
             68 -> base.addStatus(Status(skillHint = mapOf("機先の勝負" to 1)))
 
-            // S12後: イベント、Dream Fest Legend、終了イベント（全勝扱い）
+            // S12后：事件、Dream Fest Legend、结束事件（按全胜处理）
             72 -> base.addAllStatus(status = 25, skillPt = 125)
                 .dreamFest(0, 55, 300, false, skill = "時中の妙")
                 .addAllStatus(status = 45, skillPt = 245, skillHint = mapOf("新たな伝説を築く者" to 1))

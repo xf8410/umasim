@@ -131,7 +131,7 @@ abstract class BaseActionSelector3<Option : BaseActionSelector3.BaseOption, Cont
         val (_, state) = context
         var selected = context.selectionWithScore.maxBy { it.second }
 
-        // レースで体力50以下になる場合はお休み
+        // 若比赛后体力降至50以下则休息
         (selected.first as? Race)?.let { race ->
             if (state.status.hp + race.result.status.hp <= 50) {
                 context.selectionWithScore.firstOrNull { it.first is Sleep }?.let {
@@ -140,7 +140,7 @@ abstract class BaseActionSelector3<Option : BaseActionSelector3.BaseOption, Cont
             }
         }
 
-        // お休みで友人お出かけが可能な場合は友人お出かけ
+        // 休息时可进行友人外出时则友人外出
         if (selected.first is Sleep) {
             val supportOuting = context.selectionWithScore.firstOrNull {
                 (it.first as? Outing)?.support != null
@@ -223,7 +223,7 @@ abstract class BaseActionSelector3<Option : BaseActionSelector3.BaseOption, Cont
     }
 
     /**
-     * 通常アクションのシナリオ固有スコア計算
+     * 通常行动的剧本固有分数计算
      */
     protected open fun calcScenarioScore(
         context: Context,
@@ -234,7 +234,7 @@ abstract class BaseActionSelector3<Option : BaseActionSelector3.BaseOption, Cont
     }
 
     /**
-     * シナリオ固有アクションのスコア計算
+     * 剧本特有行动的分数计算
      */
     protected open suspend fun calcScenarioActionScore(context: Context, action: Action): Double? {
         return null

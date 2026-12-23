@@ -76,7 +76,7 @@ class LegendCalculatorTest2 : LegendCalculatorTest(
             scenario = Status(3, 0, 1, 0, 0, 2),
         )
 
-        // SkillPt: 8*2.0115*1.29*1.27*1.1 = 28.99987596 → 29になる
+        // SkillPt: 8*2.0115*1.29*1.27*1.1 = 28.99987596 → 变为29
         println(8f * 2.0115f * 1.29f * 1.27f * 1.1f)
         println(8 * 2.0115 * 1.29 * 1.27 * 1.1)
         testTraining(

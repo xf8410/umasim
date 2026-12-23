@@ -128,28 +128,28 @@ val mechaLearningSubStatus = mapOf(
 )
 
 val mechaGearRate = listOf(
-    // ジュニア
+    // 青少年级
     listOf(
         listOf(2 to 60, 3 to 35, 4 to 5),
         listOf(2 to 60, 3 to 40, 4 to 10),
         listOf(2 to 60, 3 to 45, 4 to 15),
         listOf(2 to 60, 3 to 50, 4 to 20),
     ),
-    // クラシック
+    // 经典期
     listOf(
         listOf(2 to 60, 3 to 30, 4 to 10),
         listOf(2 to 60, 3 to 35, 4 to 20),
         listOf(2 to 60, 3 to 40, 4 to 25),
         listOf(2 to 60, 3 to 45, 4 to 30),
     ),
-    // シニア
+    // 资深级
     listOf(
         listOf(2 to 45, 3 to 35, 4 to 20),
         listOf(2 to 45, 3 to 40, 4 to 25),
         listOf(2 to 45, 3 to 45, 4 to 30),
         listOf(2 to 45, 3 to 50, 4 to 35),
     ),
-    // ファイナルズ
+    // 决赛
     listOf(
         listOf(2 to 45, 3 to 35, 4 to 20),
         listOf(2 to 45, 3 to 40, 4 to 25),

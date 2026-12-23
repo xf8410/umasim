@@ -91,7 +91,7 @@ class MujintoCalculatorTest18 : MujintoCalculatorTest(
             scenario = Status(0, 0, 0, 0, 0, 0),
         )
 
-        // 13 ギム+0/他
+        // 13 ギム+0/其他
         testIslandTraining(
             baseCalcInfo,
             listOf(
@@ -102,7 +102,7 @@ class MujintoCalculatorTest18 : MujintoCalculatorTest(
             scenario = Status(0, 0, 0, 0, 1, 0),
         )
 
-        // 6 ララ+タクト+0/他+1
+        // 6 ララ+タクト+0/其他+1
         testIslandTraining(
             baseCalcInfo,
             listOf(
@@ -113,7 +113,7 @@ class MujintoCalculatorTest18 : MujintoCalculatorTest(
             scenario = Status(0, 0, 0, 0, 0, 0),
         )
 
-        // 8 ララ+ザリオ+フラワー+0/他+2
+        // 8 ララ+ザリオ+フラワー+0/其他+2
         testIslandTraining(
             baseCalcInfo,
             listOf(
@@ -124,7 +124,7 @@ class MujintoCalculatorTest18 : MujintoCalculatorTest(
             scenario = Status(0, 0, 0, 0, 1, 1),
         )
 
-        // 14 ララ+ユニ+0/他+1
+        // 14 ララ+ユニ+0/其他+1
         testIslandTraining(
             baseCalcInfo,
             listOf(
@@ -135,7 +135,7 @@ class MujintoCalculatorTest18 : MujintoCalculatorTest(
             scenario = Status(0, 0, 0, 0, 1, 0),
         )
 
-        // 17 ララ+ユニ+2/他+1
+        // 17 ララ+ユニ+2/其他+1
         testIslandTraining(
             baseCalcInfo,
             listOf(
@@ -146,7 +146,7 @@ class MujintoCalculatorTest18 : MujintoCalculatorTest(
             scenario = Status(0, 0, 0, 0, 1, 0),
         )
 
-        // 16 ララ+フラワー+1/他+1
+        // 16 ララ+フラワー+1/其他+1
         testIslandTraining(
             baseCalcInfo,
             listOf(
@@ -157,7 +157,7 @@ class MujintoCalculatorTest18 : MujintoCalculatorTest(
             scenario = Status(0, 0, 0, 0, 1, 1),
         )
 
-        // 7 タクト+2/他
+        // 7 タクト+2/其他
         testIslandTraining(
             baseCalcInfo,
             listOf(
@@ -168,7 +168,7 @@ class MujintoCalculatorTest18 : MujintoCalculatorTest(
             scenario = Status(0, 0, 0, 0, 0, 0),
         )
 
-        // 12 タクト+3/他
+        // 12 タクト+3/其他
         testIslandTraining(
             baseCalcInfo,
             listOf(
@@ -179,7 +179,7 @@ class MujintoCalculatorTest18 : MujintoCalculatorTest(
             scenario = Status(0, 0, 0, 0, 0, 0),
         )
 
-        // 18 ザリオ+0/他
+        // 18 ザリオ+0/其他
         testIslandTraining(
             baseCalcInfo,
             listOf(
@@ -190,7 +190,7 @@ class MujintoCalculatorTest18 : MujintoCalculatorTest(
             scenario = Status(0, 0, 0, 0, 0, 0),
         )
 
-        // 11 ザリオ+3/他
+        // 11 ザリオ+3/其他
         testIslandTraining(
             baseCalcInfo,
             listOf(
@@ -201,7 +201,7 @@ class MujintoCalculatorTest18 : MujintoCalculatorTest(
             scenario = Status(0, 0, 0, 0, 0, 0),
         )
 
-        // 9 ユニ+1/他
+        // 9 ユニ+1/其他
         testIslandTraining(
             baseCalcInfo,
             listOf(
@@ -212,7 +212,7 @@ class MujintoCalculatorTest18 : MujintoCalculatorTest(
             scenario = Status(0, 0, 0, 0, 1, 0),
         )
 
-        // 19 フラワー+0/他
+        // 19 フラワー+0/其他
         testIslandTraining(
             baseCalcInfo,
             listOf(
@@ -223,7 +223,7 @@ class MujintoCalculatorTest18 : MujintoCalculatorTest(
             scenario = Status(0, 0, 0, 0, 1, 0),
         )
 
-        // 10 フラワー+1/他
+        // 10 フラワー+1/其他
         testIslandTraining(
             baseCalcInfo,
             listOf(
@@ -237,7 +237,7 @@ class MujintoCalculatorTest18 : MujintoCalculatorTest(
         baseCalcInfo = baseCalcInfo
             .setRelation(2, 80)
 
-        // 20 ギム+タクト+1/他+1
+        // 20 ギム+タクト+1/其他+1
         testIslandTraining(
             baseCalcInfo,
             listOf(
@@ -252,7 +252,7 @@ class MujintoCalculatorTest18 : MujintoCalculatorTest(
             .setRelation(1, 80)
             .setRelation(5, 100)
 
-        // 22 ララ+1/他
+        // 22 ララ+1/其他
         testIslandTraining(
             baseCalcInfo,
             listOf(
@@ -263,7 +263,7 @@ class MujintoCalculatorTest18 : MujintoCalculatorTest(
             scenario = Status(0, 0, 0, 0, 1, 0),
         )
 
-        // 21 ザリオ+1/他
+        // 21 ザリオ+1/其他
         testIslandTraining(
             baseCalcInfo,
             listOf(
@@ -277,7 +277,7 @@ class MujintoCalculatorTest18 : MujintoCalculatorTest(
         baseCalcInfo = baseCalcInfo
             .setRelation(3, 80)
 
-        // 24 ララ+タクト+1/他+1
+        // 24 ララ+タクト+1/其他+1
         testIslandTraining(
             baseCalcInfo,
             listOf(
@@ -288,7 +288,7 @@ class MujintoCalculatorTest18 : MujintoCalculatorTest(
             scenario = Status(1, 0, 0, 0, 1, 1),
         )
 
-        // 24 ギム+ララ+ユニ+1/他+2
+        // 24 ギム+ララ+ユニ+1/其他+2
         testIslandTraining(
             baseCalcInfo,
             listOf(
@@ -299,7 +299,7 @@ class MujintoCalculatorTest18 : MujintoCalculatorTest(
             scenario = Status(1, 0, 0, 0, 2, 1),
         )
 
-        // 23 タクト+3/他
+        // 23 タクト+3/其他
         testIslandTraining(
             baseCalcInfo,
             listOf(

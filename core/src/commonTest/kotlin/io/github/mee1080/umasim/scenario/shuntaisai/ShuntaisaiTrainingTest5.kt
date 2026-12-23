@@ -20,10 +20,10 @@ class ShuntaisaiTrainingTest5 : ShuntaisaiTrainingTestBase(
 
     @Test
     fun test() {
-        // WS000000～WS000005.png: サポカ詳細
-        // スピード2、スタミナ1、パワー1、賢さ1、友人（吾妻）のため、サポカは得意演目、ゲストは根性2人、他1人ずつ
-        // 理事長等のNPC（演目アイコンなし）がトレーニングに現れている場合があるが、上昇量に影響しない
-        // ジュニア: 大曳神輿=助力（流鏑馬、神旗争奪戦、納舞、飛駆は絆、得意率、ヒント、体力のいずれか、上昇量に影響なし）
+        // WS000000～WS000005.png: 支援卡详情
+        // 速度2、耐力1、力量1、智力1、友人（吾妻），因此支援卡为得意节目，嘉宾根性2人、其他各1人
+        // 理事长等NPC（无演目图标）有时会出现在训练中，但对上升量没有影响
+        // 青少年级: 大曳神輿=助力（流鏑馬、神旗争奪戦、納舞、飛駆为羁绊、得意率、提示、体力之一，对提升量无影响）
         var baseCalcInfo = state.baseCalcInfo.initShuntaisaiStatus()
             .copy(motivation = 2)
             .setPerformance(1, POWER)
@@ -39,14 +39,14 @@ class ShuntaisaiTrainingTest5 : ShuntaisaiTrainingTestBase(
             .setTurn(11)
             .setShuntaisaiLevels(2, 1, 1, 1, 1)
 
-        // WS000006.png: ジュニア デビュー前
+        // WS000006.png: 青年期 出道前
         testTraining(
             baseCalcInfo, POWER, 2, listOf(STAMINA), 4,
             base = Status(0, 10, 13, 0, 0, 9),
             scenario = Status(0, 0, 0, 0, 0, 0),
         )
 
-        // ジュニア9月前半（合宿の演目稽古で助力の支えを獲得済み）
+        // 青少年级9月前半（已在集训的节目练习中获得助力的支撑）
         baseCalcInfo = baseCalcInfo
             .setTurn(17)
             .setShuntaisaiLevels(3, 3, 2, 3, 2)
@@ -59,9 +59,9 @@ class ShuntaisaiTrainingTest5 : ShuntaisaiTrainingTestBase(
             scenario = Status(0, 0, 0, 6, 0, 3),
         )
 
-        // WS000008～WS000009.png: 教え転成（体力→特化、得意率→研鑽）
-        // クラシック: 流鏑馬=特化(体力)、神旗争奪戦=助力、納舞=ヒント、大曳神輿=研鑽(得意率)、飛駆=絆
-        // 第1回進捗発表会大成功、助力の支えあり
+        // WS000008～WS000009.png: 教诲转化（体力→特化、得意率→钻研）
+        // 经典期: 流鏑馬=特化(体力)、神旗争奪戦=助力、納舞=提示、大曳神輿=钻研(得意率)、飛駆=羁绊
+        // 第1回进度发表会大成功，有助力之支
         baseCalcInfo = baseCalcInfo
             .setTurn(25)
             .setTeaching(SPEED, TOKKA, TAIRYOKU)
@@ -93,7 +93,7 @@ class ShuntaisaiTrainingTest5 : ShuntaisaiTrainingTestBase(
             scenario = Status(0, 0, 0, 0, 0, 0),
         )
 
-        // クラシック6月後半
+        // 经典期6月后半
         baseCalcInfo = baseCalcInfo
             .setTurn(36)
             .setShuntaisaiLevels(4, 4, 4, 4, 5)
@@ -106,7 +106,7 @@ class ShuntaisaiTrainingTest5 : ShuntaisaiTrainingTestBase(
             scenario = Status(0, 0, 0, 0, 0, 0),
         )
 
-        // クラシック9月前半
+        // 经典期9月前半
         baseCalcInfo = baseCalcInfo
             .setTurn(41)
             .setShuntaisaiLevels(5, 5, 5, 5, 6)
@@ -118,7 +118,7 @@ class ShuntaisaiTrainingTest5 : ShuntaisaiTrainingTestBase(
             scenario = Status(0, 0, 0, 0, 0, 0),
         )
 
-        // クラシック11月後半
+        // 经典期11月后半
         baseCalcInfo = baseCalcInfo
             .setTurn(46)
             .setShuntaisaiLevels(6, 5, 5, 5, 6)
@@ -130,10 +130,10 @@ class ShuntaisaiTrainingTest5 : ShuntaisaiTrainingTestBase(
             scenario = Status(1, 0, 0, 0, 0, 0),
         )
 
-        // シニア: 流鏑馬=不屈(助力)、納舞=協力、大曳神輿=研鑽（上昇量からの推定）
-        // 流鏑馬と納舞の不屈と協力は逆の可能性あり、他の演目は上昇量に影響なし
-        // 第2回進捗発表会大成功（各演目にゲスト1人ずつ追加）
-        // シニア1月前半
+        // 资深级: 流鏑馬=不屈(助力)、納舞=協力、大曳神輿=研鑽（根据提升量推定）
+        // 流鏑馬与納舞的不屈和協力可能相反，其他演目对上升量无影响
+        // 第2回进度发表会大成功（各演目各追加1名客人）
+        // 资深级1月前半
         baseCalcInfo = baseCalcInfo
             .setTurn(49)
             .setTeaching(SPEED, FUKUTSU, JORYOKU)
@@ -149,7 +149,7 @@ class ShuntaisaiTrainingTest5 : ShuntaisaiTrainingTestBase(
             scenario = Status(3, 0, 0, 0, 0, 1),
         )
 
-        // シニア1月後半（大曳神輿の演目稽古で助力の支えを獲得）
+        // 资深级1月后半（在大曳神輿的节目练习中获得助力的支撑）
         baseCalcInfo = baseCalcInfo
             .setTurn(50)
             .setShuntaisaiLevels(7, 5, 5, 6, 6)
@@ -162,7 +162,7 @@ class ShuntaisaiTrainingTest5 : ShuntaisaiTrainingTestBase(
             scenario = Status(1, 0, 0, 11, 0, 4),
         )
 
-        // シニア2月前半
+        // 资深级2月前半
         baseCalcInfo = baseCalcInfo
             .setTurn(51)
             .setShuntaisaiLevels(7, 5, 6, 6, 6)
@@ -175,7 +175,7 @@ class ShuntaisaiTrainingTest5 : ShuntaisaiTrainingTestBase(
             scenario = Status(0, 3, 5, 0, 0, 3),
         )
 
-        // シニア4月前半（好調）
+        // 资深级4月前半（状态良好）
         baseCalcInfo = baseCalcInfo
             .copy(motivation = 1)
             .setTurn(55)

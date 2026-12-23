@@ -11,7 +11,7 @@ import kotlin.math.max
 import kotlin.math.min
 
 /**
- * @param performance 担当演目（未割り当ての場合はnull）
+ * @param performance 负责的节目（未分配时为null）
  */
 data class ShuntaisaiMemberState(
     val performance: StatusType? = null,
@@ -22,7 +22,7 @@ data class ShuntaisaiMemberState(
 /**
  * 担当演目
  *
- * 割り当て済みならその演目、未割り当てならシナリオリンクキャラは固定の演目、それ以外はサポカのタイプ
+ * 若已分配则为该演目，若未分配则剧本关联角色为固定演目，其他情况为支援卡的类型
  */
 val MemberState.shuntaisaiPerformance: StatusType?
     get() = (scenarioState as? ShuntaisaiMemberState)?.performance ?: defaultShuntaisaiPerformance
@@ -32,12 +32,12 @@ private val MemberState.defaultShuntaisaiPerformance: StatusType?
         ?: card.type.takeIf { trainingType.contains(it) }
 
 /**
- * 編成サポカの担当演目の割り当て
+ * 编成支援卡的负责演目分配
  *
- * * シナリオリンクキャラは固定の演目
- * * それ以外はサポカのタイプの演目、ただし1演目に[shuntaisaiMaxSupportPerPerformance]人まで
- * * 溢れたサポカは、[shuntaisaiOverflowPerformances]の順に空きがある演目に割り振る
- *   * 溢れるサポカの選択はランダム
+ * * 剧本联动角色为固定节目
+ * * 除此之外是支援卡类型的节目，但每个节目最多[shuntaisaiMaxSupportPerPerformance]人
+ * * 溢出的支援卡按[shuntaisaiOverflowPerformances]的顺序分配到有空位的节目
+ *   * 溢出支援卡的选择为随机
  */
 fun assignShuntaisaiPerformances(member: List<MemberState>): Map<Int, StatusType> {
     val result = mutableMapOf<Int, StatusType>()
@@ -60,9 +60,9 @@ fun assignShuntaisaiPerformances(member: List<MemberState>): Map<Int, StatusType
 }
 
 /**
- * ゲスト（編成外の演目担当）の担当演目
+ * 嘉宾（编成外节目担当）负责的节目
  *
- * 各演目に1人ずつ割り振り、残りは担当人数が少ない演目（同数の場合は先頭）から順に割り振る
+ * 各演目各分配1人，其余从负责人数较少的演目（人数相同时为最前面）开始依次分配
  */
 fun calcShuntaisaiGuestPerformances(currentCounts: Map<StatusType, Int>, guestCount: Int): List<StatusType> {
     val counts = trainingType.associateWith { currentCounts[it] ?: 0 }.toMutableMap()
@@ -83,9 +83,9 @@ fun SimulationState.updateShuntaisaiStatus(update: ShuntaisaiStatus.() -> Shunta
 }
 
 /**
- * 演目に割り当てられた教え
+ * 分配给演目的教导
  *
- * @param transformedFrom 転成で消費した教え（効果は転成効果に変化する）
+ * @param transformedFrom 转成中消耗的教导（效果变为转成效果）
  */
 data class ShuntaisaiTeachingSlot(
     val teaching: ShuntaisaiTeaching,
@@ -101,11 +101,11 @@ data class ShuntaisaiTeachingSlot(
 }
 
 /**
- * 駿大祭シナリオ固有の状態を保持するクラス。
+ * 保持駿大祭剧本固有状态的类。
  *
- * @param joryokuSupportCount 助力の支えの残り回数
- * @param campTurns 駿大祭合宿のターン（目標レースによる延長を含む）
- * @param reassigningTeachings 教え付け替え中の、付け替え前の割り当て（付け替え中以外は空）
+ * @param joryokuSupportCount 助力之援的剩余次数
+ * @param campTurns 骏大祭集训的回合（包括因目标比赛而延长的部分）
+ * @param reassigningTeachings 教导更换中、更换前的分配（非更换中时为空）
  */
 data class ShuntaisaiStatus(
     val turn: Int = 1,
@@ -138,7 +138,7 @@ data class ShuntaisaiStatus(
     val isCamp get() = campTurns.contains(turn)
 
     /**
-     * 合宿最終ターンか
+     * 是否为合宿最终回合
      */
     fun isCampEnd(turn: Int) = campTurns.contains(turn) && !campTurns.contains(turn + 1)
 
@@ -153,20 +153,20 @@ data class ShuntaisaiStatus(
     fun isGaugeMax(type: StatusType) = gauge(type) >= shuntaisaiMaxGauge
 
     /**
-     * 演目稽古になっているか
+     * 是否变为演目练习
      */
     fun isPractice(type: StatusType) = trainingType.contains(type) && (isCamp || isFinals || isGaugeMax(type))
 
     /**
-     * 演目に割り当てられた教えの効果（演目Lvに応じた値）
+     * 分配给演目的教导效果（根据演目Lv的值）
      */
     fun teachingEffect(type: StatusType) =
         teachings[type]?.effect(level(type)) ?: ShuntaisaiTeachingEffect.Empty
 
     /**
-     * トレーニング参加メンバーによる教えの効果
+     * 训练参加成员带来的教诲效果
      *
-     * 演目担当1人ごとに、担当演目に割り当てられた教えの効果が加算される
+     * 每1名演目负责人，加算分配给负责演目的教导效果
      */
     fun memberTeachingEffect(member: List<MemberState>): ShuntaisaiTeachingEffect {
         return member.fold(ShuntaisaiTeachingEffect.Empty) { acc, memberState ->
@@ -178,13 +178,13 @@ data class ShuntaisaiStatus(
     fun practiceEffect(type: StatusType) = shuntaisaiPracticeEffect(level(type))
 
     /**
-     * 演目稽古の基本上昇量（時期で決まる、表示上のトレーニングLvは演目Lv）
+     * 演目练习的基本上升量（由时期决定，显示上的训练Lv为演目Lv）
      */
     fun practiceTraining(type: StatusType) =
         shuntaisaiPracticeTraining(type, period, level(type))
 
     /**
-     * サポカのタイプを5種類以上編成している場合の演目稽古効果が有効か
+     * 编成5种以上支援卡类型时节目练习效果是否有效
      */
     val allTypeBonus get() = supportTypeCount >= 5
 
@@ -193,7 +193,7 @@ data class ShuntaisaiStatus(
     fun teachingTarget(teaching: ShuntaisaiTeaching) = teachings.entries.firstOrNull { it.value.teaching == teaching }?.key
 
     /**
-     * 演目ゲージ上昇
+     * 演目量表上升
      */
     fun addGauge(type: StatusType, value: Int): ShuntaisaiStatus {
         if (value <= 0 || !trainingType.contains(type)) return this
@@ -205,14 +205,14 @@ data class ShuntaisaiStatus(
     }
 
     /**
-     * 演目Lvとゲージが最も低い演目（同値の場合は先頭）、ゲージ最大の演目は対象外
+     * 演目Lv与量表最低的演目（同值时为最前面），量表最大的演目除外
      */
     fun lowestGaugeTarget(): StatusType? {
         return trainingType.filter { !isGaugeMax(it) }.minWithOrNull(compareBy({ level(it) }, { gauge(it) }))
     }
 
     /**
-     * 演目Lvとゲージが低い演目から順に1ずつゲージ上昇
+     * 从演目Lv与量表较低的演目开始依次量表上升1
      */
     fun addLowestGauge(count: Int = 1): ShuntaisaiStatus {
         var status = this
@@ -224,7 +224,7 @@ data class ShuntaisaiStatus(
     }
 
     /**
-     * [addLowestGauge]によるゲージ上昇量
+     * 由[addLowestGauge]带来的计量条上升量
      */
     fun calcLowestGaugeUp(count: Int): Map<StatusType, Int> {
         val added = addLowestGauge(count)
@@ -236,9 +236,9 @@ data class ShuntaisaiStatus(
     }
 
     /**
-     * 最も低い演目Lv+1（吾妻お出かけ）
+     * 最低的演目Lv+1（吾妻外出）
      *
-     * 演目Lvが同じ場合はゲージが低い演目、ゲージも同じ場合は先頭
+     * 演目Lv相同时为量表较低的演目，量表也相同时为最前面
      */
     fun levelUpLowest(): ShuntaisaiStatus {
         val target = trainingType.minWithOrNull(compareBy({ level(it) }, { gauge(it) })) ?: return this
@@ -255,7 +255,7 @@ data class ShuntaisaiStatus(
     /**
      * 演目稽古実行
      *
-     * 合宿中は演目Lvが上昇せず、ゲージもリセットされない（合宿終了後に全演目Lv+1）
+     * 合宿中演目Lv不上升，量表也不重置（合宿结束后全演目Lv+1）
      */
     fun executePractice(type: StatusType): ShuntaisaiStatus {
         if (!isPractice(type) || isCamp) return this
@@ -263,7 +263,7 @@ data class ShuntaisaiStatus(
     }
 
     /**
-     * トレーニング実行時の助力の支えの消費と獲得
+     * 训练执行时助力的支撑的消耗与获得
      */
     fun updateJoryokuSupport(gain: Boolean): ShuntaisaiStatus {
         return copy(
@@ -285,9 +285,9 @@ data class ShuntaisaiStatus(
     }
 
     /**
-     * 転成で消費可能な教えが割り当てられている演目
+     * 分配了可通过转成消耗的教导的演目
      *
-     * 消費できるのは未転成のジュニアの教えのみ
+     * 只能消耗未转成的初级教导
      */
     fun transformTargets(teaching: ShuntaisaiTeaching): List<StatusType> {
         return trainingType.filter {

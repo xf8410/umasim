@@ -7,14 +7,14 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlin.coroutines.CoroutineContext
 
 /**
- * マーカーインタフェース
+ * 标记接口
  */
 interface State
 
 /**
  * StateHolder
  *
- * Stateの保持と、並列処理の制御を行う。
+ * 保持State，并控制并行处理。
  */
 class StateHolder<S : State>(
     private val appContext: AppContext,

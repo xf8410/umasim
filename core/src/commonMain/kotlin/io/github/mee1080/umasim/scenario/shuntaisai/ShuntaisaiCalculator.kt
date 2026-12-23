@@ -17,12 +17,12 @@ import kotlin.random.Random
 object ShuntaisaiCalculator : ScenarioCalculator {
 
     /**
-     * シナリオ上昇量（上段）
+     * 剧本提升量（上段）
      *
-     * メイン基礎能力: floor(下段 * (1 + 友情ボーナス合計) * (1 + トレ効果合計) * (1 + メイン獲得量アップ合計)) - 下段
-     * サブ基礎能力: floor(下段 * (1 + 友情ボーナス合計) * (1 + トレ効果合計 + サブ獲得量アップ合計)) - 下段
-     * スキルPt: floor(下段 * (1 + 友情ボーナス合計) * (1 + トレ効果合計 + スキルPtトレ効果)) - 下段
-     * 演目稽古では基礎能力に+10
+     * 主基础能力: floor(下段 * (1 + 友情加成合计) * (1 + 训练效果合计) * (1 + 主获得量提升合计)) - 下段
+     * 副基础能力: floor(下段 * (1 + 友情加成合计) * (1 + 训练效果合计 + 副获得量提升合计)) - 下段
+     * 技能Pt: floor(下段 * (1 + 友情加成合计) * (1 + 训练效果合计 + 技能Pt训练效果)) - 下段
+     * 演目练习中基础能力+10
      */
     override fun calcScenarioStatus(
         info: Calculator.CalcInfo,
@@ -41,7 +41,7 @@ object ShuntaisaiCalculator : ScenarioCalculator {
         var mainStatusUp = effect.mainStatusUp
         var skillPtTrainingEffect = 0
         var statusLimit = 100 + effect.statusLimitUp
-        // TODO 特化の獲得上限アップがスキルPtにも適用されるか不明
+        // TODO 不明特化的获得上限提升是否也适用于技能Pt
         var skillPtLimit = 100 + effect.statusLimitUp
         if (friendTraining) {
             friendBonus += shuntaisaiStatus.presentationBonus.friendBonus + effect.friendBonus
@@ -74,7 +74,7 @@ object ShuntaisaiCalculator : ScenarioCalculator {
             val value = if (target == type) {
                 calcValue(base.get(target), 100 + trainingEffect, 100 + mainStatusUp)
             } else {
-                // サブ獲得量アップ（両道の教え）はトレーニング効果に加算
+                // 副获得量提升（两道之教诲）加算到训练效果中
                 calcValue(base.get(target), 100 + trainingEffect + effect.subStatusUp, 100)
             }
             return min(value, statusLimit) + practiceStatusUp
@@ -101,7 +101,7 @@ object ShuntaisaiCalculator : ScenarioCalculator {
         baseActions: List<Action>,
     ): List<Action> {
         val shuntaisaiStatus = state.shuntaisaiStatus ?: return baseActions
-        // 目標レース+4、お休み、お出かけ、目標外レースは+1（演目Lvとゲージが低い演目から順）
+        // 目标比赛+4，休息、外出、目标外比赛+1（从演目Lv与量表较低的演目开始依次）
         val lowestParam = ShuntaisaiActionParam(gaugeUp = shuntaisaiStatus.calcLowestGaugeUp(1))
         val goalRaceParam = ShuntaisaiActionParam(gaugeUp = shuntaisaiStatus.calcLowestGaugeUp(4))
         return baseActions.map { action ->
@@ -111,7 +111,7 @@ object ShuntaisaiCalculator : ScenarioCalculator {
                     val candidates = action.addScenarioActionParam(param)
                     action.copy(
                         candidates = if (shuntaisaiStatus.isFinals) {
-                            // URAファイナルズ: トレーニングで体力+30、やる気+1
+                            // URA决赛：训练时体力+30、干劲+1
                             candidates.mapIf({ it.first.success }) {
                                 (it.first as StatusActionResult).copy(
                                     status = it.first.status + shuntaisaiFinalsTrainingStatus
@@ -134,9 +134,9 @@ object ShuntaisaiCalculator : ScenarioCalculator {
     }
 
     /**
-     * 練習に参加した演目担当1人につき担当演目のゲージ+1、友情なら+2（シナリオリンクキャラは固定の担当演目）
+     * 每1名参加练习的演目负责人，负责演目的量表+1，友情则+2（剧本关联角色为固定的负责演目）
      *
-     * 演目稽古ではゲージが上昇しない（合宿中は全て演目稽古）
+     * 演目练习中量表不上升（合宿中全部为演目练习）
      */
     fun calcTrainingParam(shuntaisaiStatus: ShuntaisaiStatus, action: Training): ShuntaisaiActionParam {
         val practice = shuntaisaiStatus.isPractice(action.type)
@@ -163,8 +163,8 @@ object ShuntaisaiCalculator : ScenarioCalculator {
                 .addGauges(param.gaugeUp)
                 .let { if (param.training) it.updateJoryokuSupport(param.joryokuSupport) else it }
         }
-        // 絆の教え: 全編成サポカの絆ゲージ上昇
-        // 参加サポカは通常の絆上昇と合算（愛嬌の補正はトレーニングの絆上昇側で適用済み）
+        // 羁绊的教导: 全编成支援卡的羁绊量表上升
+        // 参加的支援卡与通常的羁绊上升合并计算（爱娇的修正已在训练的羁绊上升一侧适用）
         if (param.relationUp > 0) {
             val memberIndices = (action as? Training)?.member?.map { it.index } ?: emptyList()
             newState = newState.copy(member = newState.member.mapIf({ !it.guest }) {
@@ -179,10 +179,10 @@ object ShuntaisaiCalculator : ScenarioCalculator {
     }
 
     /**
-     * 研鑽の教え: 追加の稽古
+     * 研鑽的教导: 追加练习
      *
-     * 上の選択肢（体力-5、直前トレ対象+20、SP+20、演目Lvが低い演目のゲージ+1）を選択する
-     * 理事長絆、バッドコンディション解除は無視する
+     * 选择上面的选项（体力-5、直前训练对象+20、SP+20、节目Lv较低的节目的槽+1）
+     * 忽略理事长羁绊、解除不良状态
      */
     private fun SimulationState.applyAdditionalPractice(target: StatusType): SimulationState {
         return addStatus(
@@ -204,14 +204,14 @@ object ShuntaisaiCalculator : ScenarioCalculator {
     }
 
     /**
-     * 配置の調整
+     * 配置的调整
      *
-     * * 演目稽古に各演目担当が現れる
-     * * 吾妻は4人以下の演目稽古のうち、ランダムな1箇所に現れる（元の配置からは移動する）
-     * * 協力の教え: 演目担当の編成サポカが別の練習1箇所にも追加で出現
-     * * 絆の教えの転成効果: 合宿中に演目担当の編成サポカが別の練習1箇所にも追加で出現
-     * * URAファイナルズ: 全ての演目稽古に編成サポカ+1
-     * * 演目稽古（サポカタイプ5種以上）: 友人とグループを除く全ての編成サポカにヒント発生
+     * * 各节目负责人出现在节目练习中
+     * * 吾妻会出现在4人以下的节目练习中随机一处（会从原配置处移动）
+     * * 协力的教诲: 节目负责人的编成支援卡还会额外出现在另一处练习
+     * * 羁绊的教诲的转成效果: 合宿期间，节目负责人的编成支援卡还会额外出现在另一处练习
+     * * URA决赛: 所有节目练习中编成支援卡+1
+     * * 节目练习（支援卡类型5种以上）: 除友人与团体外，所有编成支援卡都发生提示
      */
     override fun modifyShuffledMember(
         state: SimulationState,
@@ -282,7 +282,7 @@ object ShuntaisaiCalculator : ScenarioCalculator {
     }
 
     /**
-     * 演目稽古は専用の基本上昇量を使用
+     * 演目练习使用专用的基本上升量
      */
     override fun getTraining(state: SimulationState, trainingType: StatusType): TrainingBase? {
         val shuntaisaiStatus = state.shuntaisaiStatus ?: return null
@@ -291,7 +291,7 @@ object ShuntaisaiCalculator : ScenarioCalculator {
     }
 
     /**
-     * 得意率の教え: 教えを割り当てた演目の担当の得意率アップ
+     * 得意率的教导: 分配了教导的演目负责人的得意率提升
      */
     override fun getMemberSpecialityRateUp(state: SimulationState, member: MemberState): Int {
         val shuntaisaiStatus = state.shuntaisaiStatus ?: return 0
@@ -300,7 +300,7 @@ object ShuntaisaiCalculator : ScenarioCalculator {
     }
 
     /**
-     * ヒントの教え: 教えを割り当てた演目の担当のヒント発生率アップ
+     * 提示之教诲: 分配了教诲的节目担当的提示发生率提升
      */
     override fun getHintFrequencyUp(state: SimulationState, member: MemberState): Int {
         val shuntaisaiStatus = state.shuntaisaiStatus ?: return 0
@@ -309,7 +309,7 @@ object ShuntaisaiCalculator : ScenarioCalculator {
     }
 
     /**
-     * ヒントの教えの転成効果: 演目稽古のヒントイベントで獲得するヒント個数+1
+     * 提示之教诲的转成效果: 节目练习提示事件中获得的提示个数+1
      */
     override fun getHintCountUp(state: SimulationState, position: StatusType, member: List<MemberState>): Int {
         val shuntaisaiStatus = state.shuntaisaiStatus ?: return 0
@@ -318,9 +318,9 @@ object ShuntaisaiCalculator : ScenarioCalculator {
     }
 
     /**
-     * 演目稽古（サポカタイプ5種以上、演目Lv4以上）: 全ヒントイベントの効果が発動
+     * 演目练习（支援卡类型5种以上、演目Lv4以上）: 全部技能提示事件的效果发动
      *
-     * 演目Lv3以下はヒントイベントの発生のみ（[modifyShuffledMember]でヒントアイコンを表示）
+     * 演目Lv3以下仅发生技能提示事件（用[modifyShuffledMember]显示技能提示图标）
      */
     override fun isAllSupportHint(state: SimulationState, position: StatusType): Boolean {
         val shuntaisaiStatus = state.shuntaisaiStatus ?: return false
@@ -329,15 +329,15 @@ object ShuntaisaiCalculator : ScenarioCalculator {
     }
 
     /**
-     * 演目稽古の全ヒントイベント発動は、友人・グループ・ゲストを除く編成サポカが対象
+     * 演目练习的全部技能提示事件发动对象为除友人・团体・客人外的编成支援卡
      */
     override fun isAllSupportHintTarget(state: SimulationState, member: MemberState): Boolean {
         return !member.guest && !member.outingType
     }
 
     /**
-     * * URAファイナルズ: 失敗率100%ダウン
-     * * 不屈の教え: 演目担当が参加するトレーニングで、体力が一定以上なら失敗率100%ダウン
+     * * URA决赛: 失败率降低100%
+     * * 不屈的教诲: 在节目负责人参加的训练中，体力在一定以上时失败率降低100%
      */
     override fun getFailureRateDown(state: SimulationState, training: TrainingBase, member: List<MemberState>): Int {
         val shuntaisaiStatus = state.shuntaisaiStatus ?: return 0
@@ -347,7 +347,7 @@ object ShuntaisaiCalculator : ScenarioCalculator {
     }
 
     /**
-     * 体力の教え: 演目担当が参加するトレーニングの体力消費ダウン
+     * 体力之教诲: 节目担当参加的训练体力消耗降低
      */
     override fun getHpCostDown(info: Calculator.CalcInfo): Int {
         val shuntaisaiStatus = info.shuntaisaiStatus ?: return 0
@@ -356,8 +356,8 @@ object ShuntaisaiCalculator : ScenarioCalculator {
     }
 
     /**
-     * * 目標レース（URAファイナルズ以外）: 5ステ+5、SP+72
-     * * 駿大祭ボーナス効果のレースボーナス
+     * * 目标比赛（URA决赛以外）: 5项属性+5、SP+72
+     * * 駿大祭加成效果的比赛加成
      */
     override fun calcBaseRaceStatus(state: SimulationState, race: RaceEntry, goal: Boolean): Status? {
         val raceBonus = state.totalRaceBonus + (state.shuntaisaiStatus?.presentationBonus?.raceBonus ?: 0)
@@ -369,7 +369,7 @@ object ShuntaisaiCalculator : ScenarioCalculator {
     }
 
     /**
-     * お休みが夏合宿版になるのは本来の夏合宿期間のみ（ジュニアの駿大祭合宿、目標レースによる延長期間は通常のお休み）
+     * 休息变为夏合宿版仅限本来的夏合宿期间（青年期駿大祭合宿、目标比赛导致的延长期间为通常休息）
      */
     override fun predictSleep(state: SimulationState): Array<Action>? {
         return if (state.isLevelUpTurn && !shuntaisaiSummerCampTurns.contains(state.turn)) {

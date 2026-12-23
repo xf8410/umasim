@@ -393,7 +393,7 @@ class MujintoCalculatorTest9 : MujintoCalculatorTest(
         baseCalcInfo = baseCalcInfo
             .setRelation(3, 100)
 
-        // 36 ヴィブ+絆100エル+0
+        // 36 ヴィブ+羁绊100エル+0
         testIslandTraining(
             baseCalcInfo,
             listOf(

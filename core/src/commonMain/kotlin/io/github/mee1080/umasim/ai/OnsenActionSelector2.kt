@@ -148,7 +148,7 @@ class OnsenActionSelector2(
         if (DEBUG) println("checkAlternative ${action.name}:$score to ${outing?.let { "out" }} ${bathing?.let { "bath" }}")
         if (outing == null && bathing == null) return action
 
-        // HP不足でトレーニングが選べない場合はお出かけまたは入浴
+        // HP不足、无法选择训练时，外出或入浴
         if (state.status.hp < 50 && (action !is Training || action.type == StatusType.WISDOM)) {
             val tempState = state.addStatus(Status(hp = 100))
             val maxTraining = OnsenCalculator.predictScenarioActionParams(
@@ -159,10 +159,10 @@ class OnsenActionSelector2(
         }
 
         if (outing != null) {
-            // GI以外のレースはお出かけ
+            // GI以外的比赛为外出
             if (action is Race && action.grade != RaceGrade.G1) return outing
 
-            // 下振れトレーニングはお出かけ（人数で判定）
+            // 下振的训练改为外出（按人数判定）
             if (action is Training) {
                 if (action.support.size <= 1) return outing
             }
@@ -171,26 +171,26 @@ class OnsenActionSelector2(
         if (bathing != null) {
             if (!canUseTicket) return action
 
-            // 超回復なら入浴
+            // 超回复则入浴
             if (onsenStatus.superRecoveryAvailable) return bathing
 
-            // 特定ターン以降は強制入浴
+            // 特定回合以后强制入浴
             if (state.turn >= option.fixStartTurn) return bathing
 
-            // 目標レースは入浴
+            // 目标比赛为入浴
             if (action is Race && action.goal) return bathing
 
             if (action is Training) {
-                // 失敗率が0でない場合は入浴
+                // 失败率不为0时入浴
                 if (action.failureRate > 0) return bathing
 
-                // 友情トレーニングでボーナスが入る場合は入浴
+                // 友情训练有奖励加入时入浴
                 if (action.friendTraining && onsenStatus.excavatedGensenContinuousEffect.friendBonus.getOrElse(action.type) { 0 } > 0) {
                     return bathing
                 }
             }
 
-            // 入浴時の強化幅が大きい場合は入浴
+            // 入浴时强化幅度较大时则入浴
             val tempState = OnsenCalculator.applyScenarioAction(
                 state, bathing.randomSelectResult() as OnsenActionResult,
             )
@@ -256,23 +256,23 @@ class OnsenActionSelector2(
         if (action.support == null) return 0.0
         val onsenStatus = state.onsenStatus ?: return 0.0
 
-        // 最小回数未満なら強制、最大回数以上なら不可
+        // 少于最小次数则强制，达到最大次数以上则不可
         val stepRange = option.outingStepRange.lastOrNull { state.turn >= it.first }
         if (stepRange == null) return 0.0
         val step = action.support.supportState?.outingStep ?: Int.MAX_VALUE
         if (step < stepRange.second) return FORCE
         if (step >= stepRange.third) return 0.0
 
-        // 入浴中は回避
+        // 入浴中则避开
         if (onsenStatus.onsenActiveTurn > 0) return 0.0
 
-        // 入浴券0枚で直近で掘削完了しない場合は入浴
+        // 入浴券0张且近期不会挖掘完成时则入浴
         if (onsenStatus.onsenTicket == 0 && restDigTurn >= 2.0) return FORCE
 
-        // 超回復可能状態なら回避
+        // 可超回复状态则回避
         if (onsenStatus.superRecoveryAvailable) return 0.0
 
-        // 入浴券が溢れる場合は回避
+        // 入浴券将溢出时则避开
         if (onsenStatus.onsenTicket + 1 - (restDigTurn / 2).toInt() > 3) return 0.0
 
         return 1.0

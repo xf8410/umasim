@@ -11,7 +11,7 @@ fun SimulationState.updateBCStatus(update: BCStatus.() -> BCStatus): SimulationS
 }
 
 /**
- * BCシナリオ固有の状態を保持するクラス。
+ * 保存BC剧本特有状态的类。
  */
 data class BCStatus(
     val teamMember: List<BCTeamMember> = emptyList(),

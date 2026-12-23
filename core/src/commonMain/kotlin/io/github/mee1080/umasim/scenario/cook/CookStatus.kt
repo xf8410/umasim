@@ -264,7 +264,7 @@ private fun SimulationState.addRandomHint(): SimulationState {
             }
         }
     }
-    // 適性A以上のスキルからランダム選択は未実装
+    // 从适应性A以上的技能中随机选择未实现
     return this
 }
 
@@ -683,7 +683,7 @@ sealed class CookSuccessEffect(
         }
     }, { state, dish ->
         if (dish.phase == 3) {
-            // GIプレート:各トレーニングに2人
+            // GIプレート:每个训练2人
             val availableSupport = state.support.filter { it.positions.isNotEmpty() }
             trainingType.fold(state) { newState, type ->
                 val currentCount = state.member.count { it.positions.contains(type) }

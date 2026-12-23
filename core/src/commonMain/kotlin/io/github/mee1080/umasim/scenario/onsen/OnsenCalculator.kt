@@ -49,7 +49,7 @@ object OnsenCalculator : ScenarioCalculator {
         val onsenStatus = state.onsenStatus ?: return baseActions
         return baseActions.map { action ->
             when (action) {
-                // トレーニング
+                // 训练
                 is Training -> {
                     val digResult = calcDigResult(state, 25 + action.member.size)
                     action.copy(
@@ -74,7 +74,7 @@ object OnsenCalculator : ScenarioCalculator {
                     )
                 }
 
-                // レース
+                // 比赛
                 is Race -> {
                     action.copy(
                         result = action.result.addScenarioActionParam(
@@ -83,7 +83,7 @@ object OnsenCalculator : ScenarioCalculator {
                     )
                 }
 
-                // お休み
+                // 休息
                 is Sleep -> {
                     action.copy(
                         candidates = action.addScenarioActionParam(
@@ -92,7 +92,7 @@ object OnsenCalculator : ScenarioCalculator {
                     )
                 }
 
-                // お出かけ
+                // 外出
                 is Outing -> {
                     action.copy(
                         candidates = action.addScenarioActionParam(
@@ -201,15 +201,15 @@ object OnsenCalculator : ScenarioCalculator {
             is OnsenBathingResult -> {
                 val onsenStatus = state.onsenStatus ?: return state
                 var newState = state
-                // HP+X、絆低い3人10、バステ解除、やる気1
-                // バステ解除は発生イベントを実装していないため無視
+                // HP+X、羁绊低的3人10、解除负面状态、干劲1
+                // 负面状态解除因未实现发生事件而忽略
                 state.support.shuffled().sortedBy { it.relation }.take(3).forEach {
                     newState = newState.addRelation(10, it)
                 }
                 var status = Status(hp = onsenStatus.totalGensenImmediateEffectHp, motivation = 1)
                 var maxHp: Int? = null
                 if (onsenStatus.superRecoveryAvailable) {
-                    // 超回復時：体力+20、スキルPt+100、ランダムヒント2個、体力最大値一時的に150
+                    // 超回复时：体力+20、技能Pt+100、随机技能提示2个、体力最大值暂时为150
                     status += Status(hp = 20, skillPt = 100)
                     maxHp = 150
                     newState = newState
@@ -223,7 +223,7 @@ object OnsenCalculator : ScenarioCalculator {
                     }
                 }
                 newState = newState.addStatus(status, overrideMaxHp = maxHp)
-                // 温泉チケット消費、ターン数更新、継続効果追加
+                // 温泉票消耗、回合数更新、追加持续效果
                 newState = newState.updateOnsenStatus {
                     copy(
                         onsenTicket = onsenTicket - 1,
@@ -331,7 +331,7 @@ object OnsenCalculator : ScenarioCalculator {
         val onsenStatus = state.onsenStatus ?: return state
         if (status.hp >= 0 || onsenStatus.superRecoveryAvailable) return state
         val usedHp = min(-status.hp, state.status.hp)
-        // 超回復判定条件は仮実装
+        // 超回复判定条件为临时实现
         return if (calcSuperRecoveryAvailable(onsenStatus, usedHp)) {
             state.updateOnsenStatus {
                 copy(superRecoveryAvailable = true)

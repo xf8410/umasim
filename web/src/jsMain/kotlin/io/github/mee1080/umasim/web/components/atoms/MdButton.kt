@@ -130,41 +130,41 @@ fun AttrsScope<MdButtonElement>.value(value: String) = attr("value", value)
 fun AttrsScope<MdButtonElement>.name(value: String) = attr("name", value)
 fun AttrsScope<MdButtonElement>.form(value: String) = attr("form", value)
 
-// [1] StyleScopeの拡張関数でCSS変数を設定
-// pros: 使用側は最低限の記述量
-// cons: StyleSheetでは不具合のため設定できない
+// [1] 用StyleScope的扩展函数设置CSS变量
+// pros: 使用方代码量最低限度
+// cons: 在StyleSheet中因故障无法设置
 fun TypedStyleScope<MdElevatedButtonElement>.containerColor(value: CSSColorValue) =
     variable("--md-elevated-button-container-color", value)
 
-// [2] 変数でCSS変数オブジェクトを保持、StyleScopeの拡張プロパティでCSS変数オブジェクトを取得
-// pros: context receiverが使用可能になれば、使用側の記述内容は[1]と同等
-// cons: 名前衝突回避のためライブラリ側の記述量が増える
-//       StyleScopeの拡張プロパティを使用しなければ記述量が少なくなるが、名前衝突回避が使用側に影響する
+// [2] 用变量保持CSS变量对象，用StyleScope的扩展属性获取CSS变量对象
+// pros: 若context receiver可用，使用方代码内容与[1]同等
+// cons: 为避免名称冲突，库方代码量增加
+//       若不使用StyleScope的扩展属性则代码量更少，但避免名称冲突会影响使用方
 val filledButtonContainerColor = CSSVar<CSSColorValue>("--md-filled-button-container-color")
 
 val TypedStyleScope<MdFilledButtonElement>.containerColor get() = filledButtonContainerColor
 
-// [3] publicオブジェクトでCSS変数オブジェクトを保持、StyleScopeの拡張プロパティでCSS変数保持オブジェクトを取得
-// pros: CSS変数保持オブジェクトを使用して、親ElementやStyleSheetで設定可能
-//       1変数あたりのライブラリ側の記述量が少ない
-// cons: 使用側の記述量がやや増える
+// [3] 用public对象保持CSS变量对象，用StyleScope的扩展属性获取CSS变量保持对象
+// pros: 使用CSS变量保持对象，可在父Element或StyleSheet中设置
+//       每个变量在库侧的描述量较少
+// cons: 使用方代码量略有增加
 object MdFilledTonalButtonVariables {
     val containerColor = CSSVar<CSSColorValue>("--md-filled-tonal-button-container-color")
 }
 
 val TypedStyleScope<MdFilledTonalButtonElement>.variables get() = MdFilledTonalButtonVariables
 
-// [4] StyleScopeの拡張プロパティでCSS変数オブジェクトを生成
-// pros: 1変数あたりのライブラリ側の記述量が少ない
-// cons: 毎回オブジェクト生成が必要
+// [4] 用StyleScope的扩展属性生成CSS变量对象
+// pros: 每个变量的库方代码量较少
+// cons: 每次都需要生成对象
 val TypedStyleScope<MdOutlinedButtonElement>.buttonOutlineColor
     get() = ScopedCSSVar<CSSColorValue>(this, "--md-outlined-button-outline-color")
 
-// [5] 使用側で変数名を指定してCSS変数を設定する
-// pros: ライブラリ側の実装不要
-// cons: 使用側でAPI調査が必要
+// [5] 在使用方指定变量名来设置CSS变量
+// pros: 库方无需实现
+// cons: 使用方需要调查API
 
-// [6] StyleScopeの拡張プロパティとしてReadWritePropertyを追加
-// pros: 1変数あたりのライブラリ側の記述量が少ない
-// cons: 通常の記述方法と差がある、トップレベルでメモリを消費する
+// [6] 将ReadWriteProperty作为StyleScope的扩展属性添加
+// pros: 每个变量的库方代码量较少
+// cons: 与通常写法有差异，在顶层消耗内存
 var TypedStyleScope<MdTextButtonElement>.labelTextColor by CSSVarProperty<CSSColorValue>("--md-text-button-label-text-color")

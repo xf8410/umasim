@@ -28,21 +28,21 @@ abstract class ShuntaisaiTrainingTestBase(
     }
 
     /**
-     * ターンを設定（演目稽古の基本値は時期で決まる）
+     * 设置回合（节目练习的基本值由时期决定）
      */
     fun Calculator.CalcInfo.setTurn(turn: Int) = updateShuntaisaiStatus {
         copy(turn = turn)
     }
 
     /**
-     * 編成サポカの担当演目を設定
+     * 设定编成支援卡的负责演目
      */
     fun Calculator.CalcInfo.setPerformance(index: Int, type: StatusType) = setMemberState(index) {
         copy(scenarioState = ShuntaisaiMemberState(type))
     }
 
     /**
-     * 演目Lvを設定（スピード、スタミナ、パワー、根性、賢さの順）
+     * 设定演目Lv（速度、耐力、力量、根性、智力的顺序）
      */
     fun Calculator.CalcInfo.setShuntaisaiLevels(vararg levels: Int) = updateShuntaisaiStatus {
         copy(levels = trainingType.zip(levels.toList()).toMap())
@@ -66,11 +66,11 @@ abstract class ShuntaisaiTrainingTestBase(
     }
 
     /**
-     * 通常トレーニング
+     * 通常训练
      *
-     * @param guests 参加しているゲスト（編成外の演目担当）の担当演目
-     * @param supportIndices 参加している編成サポカのインデックス
-     * @param friends 友情トレーニングが発生している編成サポカのインデックス（絆を100に設定する）
+     * @param guests 参加的嘉宾（编成外的节目负责人）所负责的节目
+     * @param supportIndices 参加的编成支援卡的索引
+     * @param friends 发生友情训练的编成支援卡的索引（将羁绊设为100）
      */
     fun testTraining(
         baseCalcInfo: Calculator.CalcInfo,
@@ -86,9 +86,9 @@ abstract class ShuntaisaiTrainingTestBase(
     }
 
     /**
-     * 演目稽古（対象演目のゲージを最大にして計算）
+     * 演目练习（将对象演目的量表设为最大进行计算）
      *
-     * 基本値は時期（[setTurn]で設定する）、演目Lvは[setShuntaisaiLevels]で設定する
+     * 基本值由时期决定（用[setTurn]设定），演目Lv用[setShuntaisaiLevels]设定
      */
     fun testEnmokuTraining(
         baseCalcInfo: Calculator.CalcInfo,
